@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="rlui_mood_rage">盛怒</text>
+  <text id="rlui_mood_anger">愤怒</text>
+  <text id="rlui_mood_peace">平和</text>
+  <text id="rlui_mood_leisure">悠游</text>
+  <text id="rlui_mood_rage_desc">融毁4生成惨白黄昏或紫色午夜；考验强化，胜利奖励300奇思，并有90%概率从3个二级模因中选2个，10%概率从2个三级模因中选1个。</text>
+  <text id="rlui_mood_anger_desc">融毁4生成惨白黄昏或紫色午夜；胜利奖励200奇思，并从3个随机二级模因中选1个。</text>
+  <text id="rlui_mood_peace_desc">当天不生成考验；当天获得的独立PEbox为200%。</text>
+  <text id="rlui_mood_leisure_desc">当天不生成考验；融毁5商店开启时同时开启异想天开。</text>
+  <text id="rlui_mood_prompt">选择当天情绪，游戏将暂停直到选择完成</text>
+  <text id="rlui_setup_replace_prompt">确认替换当前探索？</text>
+  <text id="rlui_setup_seed_prompt">探索支部
+种子（可留空）</text>
+  <text id="rlui_setup_replace">确认替换本局</text>
+  <text id="rlui_setup_go">前往支部</text>
+  <text id="rlui_close">关闭</text>
+  <text id="rlui_return_title">返回标题</text>
+  <text id="rlui_error_technical">Exploration paused because an operation failed.
+Your save files were preserved.
+See the target log for details.</text>
+  <text id="rlui_minister_fallback">部长随行系统</text>
+  <text id="rlui_shop">商店</text>
+  <text id="rlui_axiom">异想天开</text>
+  <text id="rlui_furnace">熔炉</text>
+  <text id="rlui_furnace_holder">持有者：</text>
+  <text id="rlui_unknown_department">未知部门</text>
+  <text id="rlui_exit">离开</text>
+  <text id="rlui_none">暂无</text>
+  <text id="rlui_shop_open">商店已开启，可以使用奇思购买物品。</text>
+  <text id="rlui_axiom_open">异想天开已开启。</text>
+  <text id="rlui_shop_bought">（已购买）</text>
+  <text id="rlui_shop_inspiration">灵光（暂未开放）</text>
+  <text id="rlui_urgent_task">紧急任务：异想体出逃</text>
+  <text id="rlui_task_failed"> 失败</text>
+  <text id="rlui_task_timeout">超时</text>
+  <text id="rlui_task_seconds">s</text>
+  <text id="rlui_urgent_started">紧急任务：异想体已出逃，请在60秒内镇压目标。</text>
+  <text id="rlui_urgent_failed">紧急任务失败：异想体未在时限内镇压。</text>
+  <text id="rlui_mood_ordeal_complete">情绪考验镇压完成。</text>
+  <text id="rlui_ordeal_reward">考验镇压完成，获得150奇思。</text>
+  <text id="rlui_omen_done">先兆：已完成</text>
+  <text id="rlui_omen_active">先兆：击杀午夜爪牙</text>
+  <text id="rlui_binah_support">Binah支援</text>
+  <text id="rlui_binah_submit">提交给Binah</text>
+  <text id="rlui_result_success">探索成功</text>
+  <text id="rlui_result_failure">探索失败</text>
+  <text id="rlui_result_geburah">战意昂扬</text>
+  <text id="rlui_result_hokma">沉默回响</text>
+  <text id="rlui_result_binah">都市何往</text>
+  <text id="rlui_result_seed">种子：</text>
+  <text id="rlui_result_meta">难度：{0}    随行部长：{1}    完成天数：{2}</text>
+  <text id="rlui_result_lob">LOB：{0}</text>
+  <text id="rlui_result_wonder">奇思：{0}</text>
+  <text id="rlui_result_memes">模因：{0}</text>
+  <text id="rlui_result_employees">员工：{0}</text>
+  <text id="rlui_result_equipment">装备：{0}</text>
+  <text id="rlui_result_damage">伤害：{0}</text>
+  <text id="rlui_announcement">公告</text>
+  <text id="rlui_ann_offline_title">在线公告暂不可用</text>
+  <text id="rlui_ann_offline_body">当前无法获取在线公告；请检查网络或稍后重试。</text>
+  <text id="rlui_ann_offline_state">离线状态</text>
+  <text id="rlui_ann_empty_title">暂无在线公告</text>
+  <text id="rlui_ann_empty_body">当前没有可显示的公告。</text>
+  <text id="rlui_ann_center">公告中心</text>
+  <text id="rlui_ann_link">打开链接</text>
+  <text id="rlui_ann_online_manifest">在线清单已更新</text>
+  <text id="rlui_ann_cache_manifest">使用缓存清单</text>
+  <text id="rlui_ann_online">在线公告</text>
+  <text id="rlui_ann_cache">缓存公告</text>
+  <text id="rlui_update_title">模组更新</text>
+  <text id="rlui_update_found">发现新版本</text>
+  <text id="rlui_update_get_package">请从发布清单获取更新包。</text>
+  <text id="rlui_update_preparing">正在准备更新……</text>
+  <text id="rlui_update_running">正在更新模组</text>
+  <text id="rlui_update_downloading">正在下载……</text>
+  <text id="rlui_update_download_progress">下载进度 {0}%</text>
+  <text id="rlui_update_progress">更新进度：{0}</text>
+  <text id="rlui_update_failed">更新失败</text>
+  <text id="rlui_update_invalid_url">更新地址无效。</text>
+  <text id="rlui_update_download_failed">下载失败：{0}</text>
+  <text id="rlui_update_size_failed">包大小校验失败</text>
+  <text id="rlui_update_hash_failed">SHA256 校验失败</text>
+  <text id="rlui_update_no_key">发布包带签名但客户端未配置公钥</text>
+  <text id="rlui_update_signature_failed">RSA-SHA256 签名校验失败</text>
+  <text id="rlui_update_verified">校验通过，准备交给外部更新器……</text>
+  <text id="rlui_update_no_updater">外部更新器不可用</text>
+  <text id="rlui_update_old_unchanged">{0} 旧版本未修改。</text>
+  <text id="rlui_link">链接</text>
+  <text id="rlui_update_confirm">确认更新</text>
+  <text id="rlui_update_skip">跳过更新
+并复制nexus链接</text>
+  <text id="rlui_update_later">暂不更新</text>
+  <text id="rlui_update_generic">更新模组</text>
+  <text id="rlui_grade_format">{0} - {1}</text>
+  <text id="rlui_difficulty_0">ZAYIN</text>
+  <text id="rlui_difficulty_1">TETH</text>
+  <text id="rlui_difficulty_2">HE</text>
+  <text id="rlui_difficulty_3">WAW</text>
+  <text id="rlui_difficulty_4">ALEPH</text>
+  <text id="rlui_difficulty_letter_0">ז</text>
+  <text id="rlui_difficulty_letter_1">ט</text>
+  <text id="rlui_difficulty_letter_2">ה</text>
+  <text id="rlui_difficulty_letter_3">ו</text>
+  <text id="rlui_difficulty_letter_4">א</text>
+  <text id="rlui_minister_malkuth">MALKUTH</text>
+  <text id="rlui_minister_yesod">YESOD</text>
+  <text id="rlui_minister_hod">HOD</text>
+  <text id="rlui_minister_netzach">NETZACH</text>
+  <text id="rlui_tutorial_0">欢迎游玩脑叶肉鸽！我是作者行光。
+因为朋友在帮忙内测的时候，对着一个大变样的游戏不知所措……
+所以我决定临时加一个游戏内的模组教程，嘿嘿。让我们开始吧！</text>
+  <text id="rlui_tutorial_1">点击主页的“开始探索”按钮，你会看到模组的开始页面。</text>
+  <text id="rlui_tutorial_2">这里显示当前的难度，和难度的具体效果。</text>
+  <text id="rlui_tutorial_3">你身为一位实习主管，可以申请带一位部长与你一同前往L公司分部。
+这里就会显示部长和对应的效果。</text>
+  <text id="rlui_tutorial_4">这里是种子，大部分情况下没什么用。
+不过，如果你想反复体验同一局游戏，就可以记下这一局的种子，然后填在这里。
+右边的小按钮是粘贴按钮，你会喜欢它的。</text>
+  <text id="rlui_tutorial_5">每局游戏的装备和异想体情况都是不同的，我诚挚地建议你开始管理之前好好看看。</text>
+  <text id="rlui_tutorial_6">开始管理的时候，你需要选择当天的“情绪”，不同的情绪有不同的效果，注意查看哦。</text>
+  <text id="rlui_tutorial_7">好消息：分部的能源要求不高，收容单元不会融毁，工作速度超级快，而且到了第7级融毁就会强制你下班。
+怎么样？这可是我为实习主管申请的福利哦。</text>
+  <text id="rlui_tutorial_8">不过，每推进一个融毁等级，会出现一次随机事件。
+异想体突然出逃，发疯的员工撬大门，或者最好的，来自本部的随机任务。</text>
+  <text id="rlui_tutorial_9">别担心，击败异想体或者完成任务后你能得到奖励。
+装备、员工、LOB点，或者特殊的，“模因”与“奇思”。</text>
+  <text id="rlui_tutorial_10">模因是一种可以提供增益的道具，效果多种多样。“奇思”则是分部里的硬通货。
+你可以按下esc后在这里查看你已经获得的模因和奇思数量。
+啊，你问重开？对不起，抠掉啦。分部禁止重开哦。</text>
+  <text id="rlui_tutorial_11">啊，你问重开？对不起，抠掉啦。分部禁止重开哦。</text>
+  <text id="rlui_tutorial_12">别惊讶，分部的情报部不太给力，你每开始一局游戏，都需要从头开始解锁异想体的信息。
+不过，完全解锁异想体信息后，你可以得到不错的奖励。</text>
+  <text id="rlui_tutorial_13">看到这个绿色框框了吗？完全解锁信息后，它就会出现，可以在这个异想体的计数器归零后，让它立刻恢复到1，每天都有一次机会。
+除此之外，你还可以根据异想体的等级获得LOB点与奇思奖励，员工属性也会增加。</text>
+  <text id="rlui_tutorial_14">当你将融毁等级推进到第5级时，“商店”或者“异想天开”就会开启。</text>
+  <text id="rlui_tutorial_15">这是商店，你可以消耗奇思来购买模因。
+点击模因就可以看到它的详细效果和价格。
+你也可以花费奇思刷新商店，不过刷新机会可不多。</text>
+  <text id="rlui_tutorial_16">这是“异想天开”，它只会在你收容的W级和A级异想体较多时出现。
+通常情况下，它和商店是互斥的，如果它开启了，那么商店就不能开启。
+你可以用异想体来交换模因，点击那个红色箭头，你收容的异想体就会消失啦。</text>
+  <text id="rlui_tutorial_17">这是熔炉，它没有开启条件，你什么时候都可以使用它。
+呃……针对它的介绍会比较长，因为它功能实在是太多了。你要听吗？</text>
+  <text id="rlui_tutorial_18">我没有给教程系统加选项，哈哈哈，你没得选！</text>
+  <text id="rlui_tutorial_19">你可以向熔炉中投入模因。
+如果你像图中这样，只投入一个模因，那么熔炉就是“重铸”模式。
+点击熔炉，它就会把你的模因变成另一个同等级的随机模因。</text>
+  <text id="rlui_tutorial_20">如果你先投入一个模因，再投入别的东西……A级武器、A级护甲、同等级的模因……
+那么熔炉就是“雕琢”模式。
+点击熔炉，它会把两样东西合二为一，让你的模因变成更高级的随机模因。</text>
+  <text id="rlui_tutorial_21">如果你投入的是诅咒模因，熔炉就是“燃烧”模式，它会将讨厌的诅咒烧成灰烬！</text>
+  <text id="rlui_tutorial_22">不过，熔炉可是会炸炉的……你绝对不会想看到它炸炉。
+这里显示的是大成功概率、成功概率和炸炉概率。</text>
+  <text id="rlui_tutorial_23">通过投入奇思，你可以降低炸炉概率，或者提升大成功概率。</text>
+  <text id="rlui_tutorial_24">现在，你已经可以轻松地通过这一天了。
+为了检验实习主管的学习成果，在第35天到来时，将会有一位部长现身，与你战斗。
+你也可以多多观察，通过达成不同的条件来进入不同的结局路线。</text>
+  <text id="rlui_tutorial_25">祝你玩得开心！</text>
+  <text id="rlui_compat_title">兼容性检查（测试版）</text>
+  <text id="rlui_compat_status_ok">本机未发现明确冲突（可能漏报）</text>
+  <text id="rlui_compat_status_found">本机发现 {0} 项需要留意</text>
+  <text id="rlui_compat_not_run">尚未检测</text>
+  <text id="rlui_compat_status_failed">检测不可用</text>
+  <text id="rlui_compat_scope">本次检查仅包含已启用的模组，已知冲突模组请查看其它公告。</text>
+  <text id="rlui_compat_none">未发现明确冲突。</text>
+  <text id="rlui_compat_privacy">日志仅包含运行信息、模组列表和关键日志，不含存档。</text>
+  <text id="rlui_compat_close">关闭</text>
+  <text id="rlui_compat_survey">打开问卷反馈</text>
+  <text id="rlui_compat_pack">打包日志</text>
+  <text id="rlui_compat_packed">日志已打包到：{0}</text>
+  <text id="rlui_compat_pack_failed">打包失败：{0}</text>
+  <text id="rlui_compat_survey_failed">无法打开问卷链接。</text>
+  <text id="rlui_compat_error_title">检测到技术错误</text>
+  <text id="rlui_compat_error_conflict">疑似由其它模组引起（模组冲突）</text>
+  <text id="rlui_compat_error_self">疑似本模组的问题</text>
+  <text id="rlui_compat_error_primary">主责模组：{0}</text>
+  <text id="rlui_compat_error_note">请勿继续本局；请点击“打包日志”，并到桌面找到压缩包后提交到问卷。</text>
+  <text id="rlui_compat_reminder_survey">请先点击“打包日志”，再前往桌面找到压缩包，并上传到问卷。</text>
+  <text id="rlui_compat_reminder_tip">感谢反馈。日志仅包含运行信息，不含存档。</text>
+  <text id="rlui_preset_filtered_title">兼容性提示</text>
+  <text id="rlui_preset_filtered_body">由于以下模组的自身原因，这些模组中包含的异想体无法出现在开局随机异想体中：&#10;{0}</text>
+  <text id="rlui_confirm">确认</text>
+  <text id="rlui_preset_filtered_equipment_body">由于以下模组的自身原因，这些模组中包含的装备无法出现在开局随机装备中：&#10;{0}</text>
+</localize>
+
+

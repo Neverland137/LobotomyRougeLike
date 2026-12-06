@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<info>
+<name>뇌엽 로그라이크</name>
+<ID>ykmt.LobotomyRougeLike</ID>
+<descs>
+<desc>이 모드는 《로보토미 코퍼레이션》에 새로운 Rouge 모드를 추가합니다. 타이틀 화면의 "탐색 지부"를 클릭하여 시작하세요.
+
+총괄: ykmt
+아트: Supernova, The myriads, SaFeiRuiYi, SummerNightJade, ykmt
+코드: ykmt, ZengXiaoPi, Plana
+시나리오: Supernova, ykmt, SummerNightJade
+모드 디자인: ykmt, ZengXiaoPi, SummerNightJade, ComicChess, KanNuoTe, HMI 등
+특수 직원 아이디어를 제공한 BuYan에게 감사합니다. 이 아이디어는 랜덤 이벤트의 광란 직원으로 모드에 추가되었습니다.
+내부 테스트로 많은 유용한 제안을 해 준 Fallenstar와 Camellia에게 감사합니다.
+
+AI 콘텐츠 고지: 이 모드의 일부 코드와 중국어 이외의 번역은 AI로 생성되었습니다. 그 외의 콘텐츠에는 AI가 사용되지 않았습니다.
+</desc>
+</descs>
+</info>

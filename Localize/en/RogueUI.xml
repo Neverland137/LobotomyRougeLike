@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="rlui_mood_rage">Rage</text>
+  <text id="rlui_mood_anger">Anger</text>
+  <text id="rlui_mood_peace">Peace</text>
+  <text id="rlui_mood_leisure">Leisure</text>
+  <text id="rlui_mood_rage_desc">Meltdown 4 spawns Pale Dusk or Purple Midnight; Ordeals are strengthened. Victory rewards 300 Wonder and gives a 90% chance to choose 2 of 3 Grade 2 Memes, and a 10% chance to choose 1 of 2 Grade 3 Memes.</text>
+  <text id="rlui_mood_anger_desc">Meltdown 4 spawns Pale Dusk or Purple Midnight; victory rewards 200 Wonder and lets you choose 1 of 3 random Grade 2 Memes.</text>
+  <text id="rlui_mood_peace_desc">No Ordeals spawn today; Independent PE-box gained today is 200%.</text>
+  <text id="rlui_mood_leisure_desc">No Ordeals spawn today; Axiom opens together with the Meltdown 5 shop.</text>
+  <text id="rlui_mood_prompt">Choose today's mood. The game will pause until the choice is made.</text>
+  <text id="rlui_setup_replace_prompt">Confirm replacing the current exploration?</text>
+  <text id="rlui_setup_seed_prompt">Explore Branch
+Seed (may be left blank)</text>
+  <text id="rlui_setup_replace">Confirm replacing this run</text>
+  <text id="rlui_setup_go">Go to Branch</text>
+  <text id="rlui_close">Close</text>
+  <text id="rlui_return_title">Return to Title</text>
+  <text id="rlui_error_technical">Exploration paused because an operation failed.
+Your save files were preserved.
+See the target log for details.</text>
+  <text id="rlui_minister_fallback">Sephirah Escort System</text>
+  <text id="rlui_shop">Shop</text>
+  <text id="rlui_axiom">Axiom</text>
+  <text id="rlui_furnace">Furnace</text>
+  <text id="rlui_furnace_holder">Holder:</text>
+  <text id="rlui_unknown_department">Unknown Department</text>
+  <text id="rlui_exit">Leave</text>
+  <text id="rlui_none">None</text>
+  <text id="rlui_shop_open">The shop is open. You can spend Wonder to buy items.</text>
+  <text id="rlui_axiom_open">Axiom is open.</text>
+  <text id="rlui_shop_bought">(Purchased)</text>
+  <text id="rlui_shop_inspiration">Inspiration (not yet available)</text>
+  <text id="rlui_urgent_task">Urgent Mission: Abnormality Escape</text>
+  <text id="rlui_task_failed"> Failed</text>
+  <text id="rlui_task_timeout">Timeout</text>
+  <text id="rlui_task_seconds">s</text>
+  <text id="rlui_urgent_started">Urgent Mission: An Abnormality has escaped. Suppress the target within 60 seconds.</text>
+  <text id="rlui_urgent_failed">Urgent Mission failed: the Abnormality was not suppressed in time.</text>
+  <text id="rlui_mood_ordeal_complete">Mood Ordeal suppressed.</text>
+  <text id="rlui_ordeal_reward">Ordeal suppressed. Gained 150 Wonder.</text>
+  <text id="rlui_omen_done">Omen: Completed</text>
+  <text id="rlui_omen_active">Omen: Kill Midnight minions</text>
+  <text id="rlui_binah_support">Binah Support</text>
+  <text id="rlui_binah_submit">Submit to Binah</text>
+  <text id="rlui_result_success">Exploration Successful</text>
+  <text id="rlui_result_failure">Exploration Failed</text>
+  <text id="rlui_result_geburah">Blazing Spirit</text>
+  <text id="rlui_result_hokma">Echo of Silence</text>
+  <text id="rlui_result_binah">Whither the City</text>
+  <text id="rlui_result_seed">Seed: </text>
+  <text id="rlui_result_meta">Difficulty: {0}    Escort Sephirah: {1}    Days Completed: {2}</text>
+  <text id="rlui_result_lob">LOB: {0}</text>
+  <text id="rlui_result_wonder">Wonder: {0}</text>
+  <text id="rlui_result_memes">Memes: {0}</text>
+  <text id="rlui_result_employees">Agents: {0}</text>
+  <text id="rlui_result_equipment">Equipment: {0}</text>
+  <text id="rlui_result_damage">Damage: {0}</text>
+  <text id="rlui_announcement">Announcements</text>
+  <text id="rlui_ann_offline_title">Online announcements unavailable</text>
+  <text id="rlui_ann_offline_body">Unable to fetch online announcements right now. Please check your network or try again later.</text>
+  <text id="rlui_ann_offline_state">Offline</text>
+  <text id="rlui_ann_empty_title">No online announcements</text>
+  <text id="rlui_ann_empty_body">There are no announcements to display.</text>
+  <text id="rlui_ann_center">Announcement Center</text>
+  <text id="rlui_ann_link">Open Link</text>
+  <text id="rlui_ann_online_manifest">Online manifest updated</text>
+  <text id="rlui_ann_cache_manifest">Using cached manifest</text>
+  <text id="rlui_ann_online">Online Announcements</text>
+  <text id="rlui_ann_cache">Cached Announcements</text>
+  <text id="rlui_update_title">Mod Update</text>
+  <text id="rlui_update_found">New version found</text>
+  <text id="rlui_update_get_package">Please obtain the update package from the release manifest.</text>
+  <text id="rlui_update_preparing">Preparing update...</text>
+  <text id="rlui_update_running">Updating mod</text>
+  <text id="rlui_update_downloading">Downloading...</text>
+  <text id="rlui_update_download_progress">Download progress {0}%</text>
+  <text id="rlui_update_progress">Update progress: {0}</text>
+  <text id="rlui_update_failed">Update failed</text>
+  <text id="rlui_update_invalid_url">Invalid update URL.</text>
+  <text id="rlui_update_download_failed">Download failed: {0}</text>
+  <text id="rlui_update_size_failed">Package size verification failed</text>
+  <text id="rlui_update_hash_failed">SHA256 verification failed</text>
+  <text id="rlui_update_no_key">The release package is signed, but no public key is configured on the client</text>
+  <text id="rlui_update_signature_failed">RSA-SHA256 signature verification failed</text>
+  <text id="rlui_update_verified">Verification passed. Preparing to hand over to the external updater...</text>
+  <text id="rlui_update_no_updater">External updater unavailable</text>
+  <text id="rlui_update_old_unchanged">{0} old version left unchanged.</text>
+  <text id="rlui_link">Link</text>
+  <text id="rlui_update_confirm">Confirm Update</text>
+  <text id="rlui_update_skip">Skip update
+and copy nexus link</text>
+  <text id="rlui_update_later">Not Now</text>
+  <text id="rlui_update_generic">Update Mod</text>
+  <text id="rlui_grade_format">{0} - {1}</text>
+  <text id="rlui_difficulty_0">ZAYIN</text>
+  <text id="rlui_difficulty_1">TETH</text>
+  <text id="rlui_difficulty_2">HE</text>
+  <text id="rlui_difficulty_3">WAW</text>
+  <text id="rlui_difficulty_4">ALEPH</text>
+  <text id="rlui_difficulty_letter_0">ז</text>
+  <text id="rlui_difficulty_letter_1">ט</text>
+  <text id="rlui_difficulty_letter_2">ה</text>
+  <text id="rlui_difficulty_letter_3">ו</text>
+  <text id="rlui_difficulty_letter_4">א</text>
+  <text id="rlui_minister_malkuth">MALKUTH</text>
+  <text id="rlui_minister_yesod">YESOD</text>
+  <text id="rlui_minister_hod">HOD</text>
+  <text id="rlui_minister_netzach">NETZACH</text>
+  <text id="rlui_tutorial_0">Welcome to Lobotomy Roguelike! I'm ykmt, the author.
+When my friends were helping with the internal test, they had no idea what to do with a game that had changed so much...
+So I decided to add an in-game mod tutorial on the fly, hehe. Let's begin!</text>
+  <text id="rlui_tutorial_1">Click the "Explore Branch" button on the main page and you will see the mod's start screen.</text>
+  <text id="rlui_tutorial_2">This shows the current difficulty and the difficulty's specific effects.</text>
+  <text id="rlui_tutorial_3">As an intern Manager, you may request to bring a Sephirah along to the L Corp branch.
+The Sephirah and their effects are displayed here.</text>
+  <text id="rlui_tutorial_4">This is the seed. Most of the time it is not very useful.
+But if you want to replay the same run, note the seed of that run and enter it here.
+The little button on the right is the paste button. You will like it.</text>
+  <text id="rlui_tutorial_5">Equipment and Abnormalities differ every run. I sincerely suggest you look them over carefully before you start managing.</text>
+  <text id="rlui_tutorial_6">When you start managing, you need to choose the day's "mood". Different moods have different effects, so pay attention.</text>
+  <text id="rlui_tutorial_7">Good news: the branch's Enkephalin requirement is low, Containment Units will not Meltdown, work speed is super fast, and at Meltdown level 7 you are forced to clock out.
+How about that? These are the perks I requested for intern Managers.</text>
+  <text id="rlui_tutorial_8">However, each Meltdown level you advance triggers a random event.
+An Abnormality suddenly escapes, a panicking Agent tries to pry open the door, or, best of all, a random mission from HQ.</text>
+  <text id="rlui_tutorial_9">Don't worry. Defeat the Abnormality or complete the mission and you will be rewarded.
+Equipment, Agents, LOB points, or, special ones, "Memes" and "Wonder".</text>
+  <text id="rlui_tutorial_10">Memes are items that provide buffs, with all kinds of effects. "Wonder" is the hard currency of the branch.
+Press esc and you can check your Memes and Wonder here.
+Ah, you ask about restarting? Sorry, that's been cut out. Restarting is forbidden in the branch.</text>
+  <text id="rlui_tutorial_11">Ah, you ask about restarting? Sorry, that's been cut out. Restarting is forbidden in the branch.</text>
+  <text id="rlui_tutorial_12">Don't be surprised. The branch's Information Department isn't very capable; every run you start, you must unlock Abnormality info from scratch.
+But once an Abnormality's info is fully unlocked, you get a nice reward.</text>
+  <text id="rlui_tutorial_13">See this green box? It appears once the info is fully unlocked. When this Abnormality's counter hits zero, you can instantly restore it to 1. You get one chance per day.
+In addition, you gain LOB points and Wonder based on the Abnormality's grade, and Agent stats also increase.</text>
+  <text id="rlui_tutorial_14">When you advance the Meltdown level to 5, the "Shop" or "Axiom" opens.</text>
+  <text id="rlui_tutorial_15">This is the shop. You can spend Wonder to buy Memes.
+Click a Meme to see its detailed effect and price.
+You can also spend Wonder to refresh the shop, but refresh chances are few.</text>
+  <text id="rlui_tutorial_16">This is "Axiom". It only appears when you contain many WAW-class and ALEPH-class Abnormalities.
+Normally it is mutually exclusive with the shop: if it opens, the shop cannot open.
+You can exchange Abnormalities for Memes. Click that red arrow and the Abnormality you contain will disappear.</text>
+  <text id="rlui_tutorial_17">This is the Furnace. It has no unlock condition; you can use it any time.
+Uh... its introduction will be long, because it has just too many functions. Want to hear it?</text>
+  <text id="rlui_tutorial_18">I didn't add an option to the tutorial system, hahaha. You have no choice!</text>
+  <text id="rlui_tutorial_19">You can insert Memes into the Furnace.
+If you insert only one Meme, as in the picture, the Furnace is in "Reforge" mode.
+Click the Furnace and it turns your Meme into another random Meme of the same grade.</text>
+  <text id="rlui_tutorial_20">If you insert one Meme first and then something else... ALEPH weapons, ALEPH armor, a Meme of the same grade...
+then the Furnace is in "Carve" mode.
+Click the Furnace and it fuses the two into one, turning your Meme into a higher-grade random Meme.</text>
+  <text id="rlui_tutorial_21">If you insert a Cursed Meme, the Furnace is in "Burn" mode, and it burns the nasty curse to ashes!</text>
+  <text id="rlui_tutorial_22">But the Furnace can explode... You definitely don't want to see it explode.
+This shows the great success chance, success chance, and explosion chance.</text>
+  <text id="rlui_tutorial_23">By investing Wonder, you can lower the explosion chance or raise the great success chance.</text>
+  <text id="rlui_tutorial_24">Now you can easily get through this day.
+To test the intern Manager's progress, when Day 35 arrives, a Sephirah will appear and fight you.
+You can also observe more and meet different conditions to enter different ending routes.</text>
+  <text id="rlui_tutorial_25">Have fun!</text>
+  <text id="rlui_compat_title">Compatibility Check (Beta)</text>
+  <text id="rlui_compat_status_ok">No clear conflict found on this machine (may miss some)</text>
+  <text id="rlui_compat_status_found">{0} item(s) need attention</text>
+  <text id="rlui_compat_not_run">Not checked yet</text>
+  <text id="rlui_compat_status_failed">Check unavailable</text>
+  <text id="rlui_compat_scope">This check only includes enabled mods. See other announcements for known conflicts.</text>
+  <text id="rlui_compat_none">No clear conflict found.</text>
+  <text id="rlui_compat_privacy">Logs contain runtime info, mod list and key logs only; no saves.</text>
+  <text id="rlui_compat_close">Close</text>
+  <text id="rlui_compat_survey">Open feedback survey</text>
+  <text id="rlui_compat_pack">Package logs</text>
+  <text id="rlui_compat_packed">Logs packaged to: {0}</text>
+  <text id="rlui_compat_pack_failed">Packaging failed: {0}</text>
+  <text id="rlui_compat_survey_failed">Could not open the survey link.</text>
+  <text id="rlui_compat_error_title">Technical error detected</text>
+  <text id="rlui_compat_error_conflict">Likely caused by another mod (mod conflict)</text>
+  <text id="rlui_compat_error_self">Likely a problem in this mod</text>
+  <text id="rlui_compat_error_primary">Primary mod: {0}</text>
+  <text id="rlui_compat_error_note">Do not continue this run. Click "Package logs", find the archive on your desktop, and submit it with the survey.</text>
+  <text id="rlui_compat_reminder_survey">Click "Package logs" first, then find the archive on your desktop and upload it with the survey.</text>
+  <text id="rlui_compat_reminder_tip">Thanks for the report. Logs contain runtime information only, no saves.</text>
+  <text id="rlui_preset_filtered_title">Compatibility notice</text>
+  <text id="rlui_preset_filtered_body">The following mods did not provide valid abnormality data, so their abnormalities were excluded from the starting random pool:&#10;{0}</text>
+  <text id="rlui_confirm">OK</text>
+  <text id="rlui_preset_filtered_equipment_body">The following mods did not provide valid equipment data, so their equipment was excluded from the starting random pool:&#10;{0}</text>
+</localize>

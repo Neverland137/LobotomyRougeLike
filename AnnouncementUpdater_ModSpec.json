@@ -1,0 +1,54 @@
+{
+  "schema": "lobotomycorp-feature-modspec-v1",
+  "featureId": "S1-R11-ANNOUNCEMENT-UPDATER-V1",
+  "parentModId": "ykmt.LobotomyRougeLike",
+  "designVersion": "DESIGN-20261114-ANNOUNCEMENT-UPDATER-V1",
+  "runtimeContract": "S1-2 / Run2 / Profile1",
+  "modType": "logic",
+  "visualMode": "required",
+  "serverMode": "static-https-cdn",
+  "productionEndpoint": "PENDING_USER_URL",
+  "uploadTransport": "ssh-sftp-key",
+  "packageIntegrity": "https-sha256-rsa-sha256",
+  "acceptanceContract": {
+    "required": true,
+    "questions": "QUESTIONS.md",
+    "userReview": "USER_REVIEW.md",
+    "requirementTrace": "AnnouncementUpdater_RequirementTrace.json",
+    "sourceTextManifest": "AnnouncementUpdater_SourceTextManifest.json",
+    "assetManifest": "AnnouncementUpdater_AssetManifest.json",
+    "failOnUnresolvedQuestions": true
+  },
+  "triggerPaths": [
+    {
+      "id": "announcement.new_title.codex_adjacent",
+      "required": true,
+      "playerEntry": "NewTitleScene 图鉴旁公告按钮",
+      "gameEventOrHook": "NewTitleScript._gadgets/CodexButton -> cloned Button -> AnnouncementRuntime.Open",
+      "expectedTriggerLog": "[LobotomyRougeLike] TRIGGER announcement.entry",
+      "expectedStateChange": "公告窗口打开且不修改原版图鉴按钮",
+      "expectedVisibleResult": "玩家看到公告列表/详情",
+      "status": "IMPLEMENTED_NEW_TITLE_VISUAL_VERIFIED"
+    },
+    {
+      "id": "announcement.alter_title.codex_adjacent",
+      "required": true,
+      "playerEntry": "AlterTitleScene CODEX 按钮旁公告按钮",
+      "gameEventOrHook": "AlterTitleController.TitleActionType.CODEX -> cloned Button -> AnnouncementRuntime.Open",
+      "expectedTriggerLog": "[LobotomyRougeLike] TRIGGER announcement.entry",
+      "expectedStateChange": "公告窗口打开且不误触 Continue/StoryReview",
+      "expectedVisibleResult": "玩家看到公告列表/详情",
+      "status": "IMPLEMENTED_CODE_REVIEW_ALTER_UNVERIFIED"
+    },
+    {
+      "id": "update.download_and_handoff",
+      "required": true,
+      "playerEntry": "更新公告的更新模组按钮",
+      "gameEventOrHook": "UnityWebRequest -> SHA256/RSA verify -> external updater",
+      "expectedTriggerLog": "[LobotomyRougeLike] TRIGGER update.*",
+      "expectedStateChange": "目标模组进入外部更新器 staging，旧目录保留",
+      "expectedVisibleResult": "下载进度、校验结果和重启状态",
+      "status": "IMPLEMENTED_OFFLINE_NOT_RUNTIME_VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meme_list>
+  <meme id="11001">
+    <name>s1r05_silence_name</name>
+    <desc>s1r05_silence_desc</desc>
+    <special_desc>s1r05_silence_effect</special_desc>
+    <sprite>s1r05_silence_route</sprite>
+    <duplicate>false</duplicate>
+    <curse>false</curse>
+    <boss>true</boss>
+    <story_sp>true</story_sp>
+    <suit>0</suit>
+    <script>MemeScriptBase</script>
+    <grade>3</grade>
+    <price>400</price>
+  </meme>
+  <meme id="11002">
+    <name>s1r06_urban_name</name>
+    <desc>s1r06_urban_desc</desc>
+    <special_desc>s1r06_urban_effect</special_desc>
+    <sprite>s1r06_urban_route</sprite>
+    <duplicate>false</duplicate>
+    <curse>false</curse>
+    <boss>true</boss>
+    <story_sp>true</story_sp>
+    <suit>0</suit>
+    <script>MemeScriptBase</script>
+    <grade>3</grade>
+    <price>400</price>
+  </meme>
+</meme_list>
+
+

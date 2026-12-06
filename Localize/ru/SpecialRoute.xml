@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localize>
+  <text id="s1r05_time_name">«Береги время»</text>
+  <text id="s1r05_time_goal">Переключить скорость игры меньше 99 раз</text>
+  <text id="s1r05_silence_name">«Цена тишины»</text>
+  <text id="s1r05_silence_desc">Мем 3-го уровня — без школы</text>
+  <text id="s1r05_silence_effect">Пока у вас есть этот мем, игрок идёт к концовке Hokma. Когда сотрудники получают урон страха от Белой ночи и её апостолов, уровень страха всегда считается «лёгким»; при получении этого мема, если «Один грех и сотня добрых дел» содержится, он удаляется.</text>
+  <text id="s1r05_state_active">В процессе</text>
+  <text id="s1r05_state_failed">Провал</text>
+  <text id="s1r05_state_completed">Выполнено</text>
+  <text id="s1r06_urban_name">«Городской запрет»</text>
+  <text id="s1r06_urban_desc">Мем 3-го уровня — без школы</text>
+  <text id="s1r06_urban_effect">Пока у вас есть этот мем, игрок идёт к концовке Binah.</text>
+</localize>

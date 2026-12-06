@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localize>
+  <text id="Rouge_Title_Start_Button">지부 탐색</text>
+  <text id="Rouge_Title_Continue_Button">탐색 계속</text>
+  <text id="Rouge_EscapeUI_MemeScene">밈 보기</text>
+  <text id="ResultScreen_Title">오늘의 결산</text>
+  <text id="ResultScreen_Text0">획득 직원:</text>
+  <text id="ResultScreen_Text1">획득 ALEPH급 E.G.O.:</text>
+  <text id="ResultScreen_Text2">완료 임무:</text>
+  <text id="ResultScreen_Text3">획득 밈:</text>
+  <text id="ResultScreen_Text4">획득 원더:</text>
+  <text id="RandomEvent_Fail">이 멜트다운 등급에서는 아직 해결하실 사건이 없습니다. 서둘러 엔케팔린을 모아 주세요.</text>
+  <text id="RandomEvent_SuppressHE">HE급 환상체 한 마리가 격리를 뚫고 나왔습니다. 격리 시설을 복구하는 데 60초가 필요합니다.
+그 전에 진압을 완료하시면 밈과 원더를 보상으로 드리겠습니다.</text>
+  <text id="RandomEvent_SuppressWAW">WAW급 환상체 한 마리가 격리를 뚫고 나왔습니다. 격리 시설을 복구하는 데 120초가 필요합니다.
+그 전에 진압을 완료하시면 고급 밈과 더 많은 원더를 보상으로 드리겠습니다.</text>
+  <text id="RandomEvent_PanicAgent">정신이 붕괴되어 배회하는 직원을 발견했습니다.
+즉시 처형하실 수도 있고, 정신을 되찾게 해 부하로 맞이하실 수도 있습니다.</text>
+  <text id="RandomEvent_MissionStart">본부에서 추가 임무를 발표했습니다. 임무 상세는 오른쪽 위를 확인해 주세요.</text>
+  <text id="RandomEvent_MissionStart_Level3">본부에서 매우 어려운 추가 임무를 발표했습니다. 무리하지 마세요.</text>
+  <text id="RandomEvent_MissionEnd">보상을 선택해 주세요.</text>
+  <text id="RandomEvent_AwardEnd">보상이 지급되었습니다. 오늘 하루를 마친 뒤 확인해 주세요.</text>
+  <text id="RandomAward_GetEquipment">연구부의 도움으로 E.G.O.를 추가로 획득했습니다:</text>
+  <text id="RandomAward_GetEquipment_Fail">연구부의 E.G.O. 추출 시도가 실패했습니다.</text>
+  <text id="RandomAward_GetAgent">다른 지부의 직원이 도착했습니다. 획득 직원:</text>
+  <text id="RandomAward_GetLOB">본부에서 인원 교육 매뉴얼이 지급되어 LOB 포인트를 획득했습니다. LOB+</text>
+  <text id="RandomAward_GetWonder">흩어진 사고가 서로 부딪혀 영감을 만들어 냈습니다. 원더를 획득했습니다. 원더+</text>
+  <text id="RandomAward_GetMeme">변덕스러운 영감이 서로 결합해 하나로 응집했습니다. 밈을 획득했습니다:</text>
+  <text id="RandomAward_GetMeme_Fail">영감은 순식간에 사라져 기회를 잡지 못했습니다.</text>
+  <text id="RougeLikeMission">무작위 임무</text>
+  <text id="RougeLikeMissionLevel_1">1급 임무</text>
+  <text id="RougeLikeMissionLevel_2">2급 임무</text>
+  <text id="RougeLikeMissionLevel_3">3급 임무</text>
+  <text id="RougeLikeMissionText_E10">엔케팔린 수집</text>
+  <text id="RougeLikeMissionText_E23">HE급 환상체 진압</text>
+  <text id="RougeLikeMissionText_E24">WAW급 환상체 진압</text>
+  <text id="RougeLikeMissionText_E25">ALEPH급 환상체 진압</text>
+  <text id="RougeLikeMissionText_E30">작업 진행</text>
+  <text id="RougeLikeMissionText_E40">관찰 정보 해금</text>
+  <text id="RougeLikeAwardText_Equipment1">HE급/WAW급 E.G.O</text>
+  <text id="RougeLikeAwardText_Equipment2">WAW급/ALEPH급 E.G.O</text>
+  <text id="RougeLikeAwardText_Agent1">경험 많은 직원</text>
+  <text id="RougeLikeAwardText_Agent2">경험이 매우 풍부한 직원</text>
+  <text id="RougeLikeAwardText_LOB1">약간의 LOB 포인트</text>
+  <text id="RougeLikeAwardText_LOB2">많은 LOB 포인트</text>
+  <text id="RougeLikeAwardText_Wonder1">약간의 원더</text>
+  <text id="RougeLikeAwardText_Wonder2">많은 원더</text>
+  <text id="RougeLikeAwardText_Meme1">저급 밈</text>
+  <text id="RougeLikeAwardText_Meme2">고급 밈</text>
+  <text id="RougeLikeAwardTooltip_Equipment1">30% 확률로 HE급 E.G.O. 1개, 70% 확률로 WAW급 E.G.O. 1개를 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_Equipment2">50% 확률로 WAW급 E.G.O. 1개, 50% 확률로 ALEPH급 E.G.O. 1개를 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_Agent1">모든 능력치가 90~100 사이인 직원 1명을 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_Agent2">네 가지 능력치가 모두 130인 직원 1명을 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_LOB1">LOB 포인트 30을 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_LOB2">LOB 포인트 50을 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_Wonder1">기본 원더 70을 획득하며 현재 수익 배율의 영향을 받습니다.</text>
+  <text id="RougeLikeAwardTooltip_Wonder2">기본 원더 150을 획득하며 현재 수익 배율의 영향을 받습니다.</text>
+  <text id="RougeLikeAwardTooltip_Meme1">70% 확률로 1급 밈 1개, 30% 확률로 2급 밈 1개를 획득합니다.</text>
+  <text id="RougeLikeAwardTooltip_Meme2">2급 밈 1개를 획득합니다.</text>
+  <text id="Meme_ExitButton">페이지 닫기</text>
+  <text id="Meme_Wonder">원더</text>
+  <text id="Shop_ExitButton">상점 나가기</text>
+  <text id="Shop_Buy">구매:</text>
+  <text id="Shop_Refresh">새로고침:</text>
+  <text id="Furnace_ExitButton">용광로 나가기</text>
+  <text id="Furnace_InputMeme">밈을 넣어 주세요</text>
+  <text id="Furnace_InputMemeGrade1">1급</text>
+  <text id="Furnace_InputMemeGrade2">2급</text>
+  <text id="Furnace_InputMemeGrade3">3급</text>
+  <text id="s1ui_seed_label">시드:</text>
+  <text id="s1ui_minister_malkuth_effect">【+】통제 효율 향상: 직원의 이동 속도와 공격 속도 +20%.
+【-】심신 소모: 획득하는 독립 PEBOX -10%.</text>
+  <text id="s1ui_minister_yesod_effect">【+】정보 전달: 어떤 이상체의 상세 정보가 완전히 해금되면, 상세 정보가 완전히 해금되지 않은 수용된 무작위 이상체 3개를 선택하여 각 이상체의 임의 상세 정보 1개를 무작위로 해금합니다.
+【-】팽팽한 신경: 회사에 2등급 이상 경보가 울리면 즉시 1급 밈 1개를 파괴합니다. 이 효과는 하루에 1회만 발동합니다.</text>
+  <text id="s1ui_minister_hod_effect">【+】교육 계획: 초기 직원 3명을 추가로 획득합니다.
+【-】고발자: 모든 공황 직원의 공황 유형을 강제로 신중 공황으로 변경합니다. 신중 공황의 자살 카운트다운이 30~59초에서 20초로 줄어들지만, 자살 시 더 이상 정신 피해를 주지 않습니다.</text>
+  <text id="s1ui_minister_netzach_effect">【+】보안 강화: 복도의 재생 반응로 효율이 부서 메인 휴게실 재생 반응로 효율의 75%가 됩니다.
+【-】사고 혼란: 획득하는 원더 -10%.</text>
+  <text id="s1ui_difficulty_01_effect">· 엔케팔린 상한 -75%
+· 작업 속도 +200%
+· 장비 추출에 필요한 독립 PEBOX -25%</text>
+  <text id="s1ui_difficulty_02_effect">· 상점 상품 가격 +10%</text>
+  <text id="s1ui_difficulty_03_effect">· 장비 추출에 필요한 독립 PEBOX -15%
+· 상점 상품 가격 +10%</text>
+  <text id="s1ui_difficulty_04_effect">· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -15%
+· 상점 상품 가격 +10%</text>
+  <text id="s1ui_difficulty_05_effect">· 직원이 받는 피해 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -15%
+· 상점 상품 가격 +10%</text>
+  <text id="s1ui_difficulty_06_effect">· 직원이 받는 피해 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -15%
+· 상점 상품 가격 +10%
+· 용광로 폭발 확률 +5%, 성공 확률 -5%</text>
+  <text id="s1ui_difficulty_07_effect">· 직원이 받는 피해 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -15%
+· 상점 상품 가격 +10%
+· 용광로 폭발 확률 +5%, 성공 확률 -5%
+· "액시엄" 교환 항목 -1</text>
+  <text id="s1ui_difficulty_08_effect">· 직원이 받는 피해 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +10%
+· 용광로 폭발 확률 +5%, 성공 확률 -5%
+· "액시엄" 교환 항목 -1</text>
+  <text id="s1ui_difficulty_09_effect">· 직원이 받는 피해 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+용광로 폭발 확률 +5%, 성공 확률 -5%
+"액시엄" 교환 항목 -1</text>
+  <text id="s1ui_difficulty_10_effect">· 직원이 받는 피해 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+· 용광로 폭발 확률 +15%, 성공 확률 -10%, 대성공 확률 -5%, 원더 투입으로 폭발 확률을 최저 10%까지 낮출 수 있음
+· "액시엄" 교환 항목 -1</text>
+  <text id="s1ui_difficulty_11_effect">· 직원이 받는 피해 +20%
+· 환상체, 시련, 세피라의 체력과 체력 상한 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+· 용광로 폭발 확률 +15%, 성공 확률 -10%, 대성공 확률 -5%, 원더 투입으로 폭발 확률을 최저 10%까지 낮출 수 있음
+· "액시엄" 교환 항목 -1</text>
+  <text id="s1ui_difficulty_12_effect">· 초기 직원 수 -2
+· 직원이 받는 피해 +20%
+· 환상체, 시련, 세피라의 체력과 체력 상한 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+· 용광로 폭발 확률 +15%, 성공 확률 -10%, 대성공 확률 -5%, 원더 투입으로 폭발 확률을 최저 10%까지 낮출 수 있음
+· "액시엄" 교환 항목 -1</text>
+  <text id="s1ui_difficulty_13_effect">· 초기 직원 수 -2
+· 직원이 받는 피해 +20%
+· 환상체, 시련, 세피라의 체력과 체력 상한 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+· 용광로 폭발 확률 +15%, 성공 확률 -10%, 대성공 확률 -5%, 원더 투입으로 폭발 확률을 최저 10%까지 낮출 수 있음
+· "액시엄" 교환 항목 -2</text>
+  <text id="s1ui_difficulty_14_effect">· 초기 직원 수 -4
+· 직원이 받는 피해 +20%
+· 환상체, 시련, 세피라의 체력과 체력 상한 +20%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+· 용광로 폭발 확률 +15%, 성공 확률 -10%, 대성공 확률 -5%, 원더 투입으로 폭발 확률을 최저 10%까지 낮출 수 있음
+· "액시엄" 교환 항목 -2</text>
+  <text id="s1ui_difficulty_15_effect">· 초기 직원 수 -4
+· 직원이 받는 피해 +30%
+· 환상체, 시련, 세피라의 체력과 체력 상한 +30%
+· 상점에서 1급 밈 등장 확률 +10%, 2급 밈 -10%
+· 장비 추출에 필요한 독립 PEBOX -0%
+· 상점 상품 가격 +20%
+· 용광로 폭발 확률 +15%, 성공 확률 -10%, 대성공 확률 -5%, 원더 투입으로 폭발 확률을 최저 10%까지 낮출 수 있음
+· "액시엄" 교환 항목 -2</text>
+  <text id="s1ui_start">출발</text>
+  <text id="s1ui_start_replace">교체 확인</text>
+  <text id="s1ui_start_unavailable">미개방</text>
+  <text id="rlui_meme_dice4">사면체 주사위의 결과는 {0}입니다.</text>
+  <text id="rlui_meme_dice6">육면체 주사위의 결과는 {0}입니다.</text>
+  <text id="rlui_meme_dice8">팔면체 주사위의 결과는 {0}입니다.</text>
+  <text id="rlui_meme_roulette_blank">러시안 룰렛의 결과는 공탄입니다.</text>
+  <text id="rlui_meme_roulette_hit">러시안 룰렛의 결과는 실탄입니다.</text>
+  <text id="rlui_meme_bone_destroyed">골격 재구성이 파괴되어 모든 직원의 영구 능력치가 두 배가 되었습니다.</text>
+  <text id="Rouge_Title_Tutorial_Button">튜토리얼 보기</text>
+  <text id="rlui_tutorial_author">ykmt</text>
+  <text id="Rouge_Title_Compat_Button">호환성 검사</text>
+</localize>

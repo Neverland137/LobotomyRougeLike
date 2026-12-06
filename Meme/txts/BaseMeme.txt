@@ -1,0 +1,919 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<meme_list>
+
+<!--以下为对于“模因”的注释-->
+
+<meme id="1">
+    <name>random_weapon_name</name>
+    <desc>random_weapon_desc</desc>
+    <special_desc>random_weapon_special_desc</special_desc>
+    <sprite>random_weapon</sprite>
+
+    <duplicate>true</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>RandomWeapon</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="2">
+    <name>random_armor_name</name>
+    <desc>random_armor_desc</desc>
+    <special_desc>random_armor_special_desc</special_desc>
+    <sprite>random_armor</sprite>
+
+    <duplicate>true</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>RandomArmor</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="3">
+    <name>random_agent_name</name>
+    <desc>random_agent_desc</desc>
+    <special_desc>random_agent_special_desc</special_desc>
+    <sprite>random_agent</sprite>
+
+    <duplicate>true</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>RandomAgent</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="10001">
+    <name>meme_10001_name</name>
+    <desc>meme_10001_desc</desc>
+    <special_desc>meme_10001_special_desc</special_desc>
+    <sprite>10001</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10001</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="10002">
+    <name>meme_10002_name</name>
+    <desc>meme_10002_desc</desc>
+    <special_desc>meme_10002_special_desc</special_desc>
+    <sprite>10002</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10002</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="10003">
+    <name>meme_10003_name</name>
+    <desc>meme_10003_desc</desc>
+    <special_desc>meme_10003_special_desc</special_desc>
+    <sprite>10003</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10003</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10004">
+    <name>meme_10004_name</name>
+    <desc>meme_10004_desc</desc>
+    <special_desc>meme_10004_special_desc</special_desc>
+    <sprite>10004</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10004</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10005">
+    <name>meme_10005_name</name>
+    <desc>meme_10005_desc</desc>
+    <special_desc>meme_10005_special_desc</special_desc>
+    <sprite>10005</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10005</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10006">
+    <name>meme_10006_name</name>
+    <desc>meme_10006_desc</desc>
+    <special_desc>meme_10006_special_desc</special_desc>
+    <sprite>10006</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10006</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10007">
+    <name>meme_10007_name</name>
+    <desc>meme_10007_desc</desc>
+    <special_desc>meme_10007_special_desc</special_desc>
+    <sprite>10007</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10007</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10008">
+    <name>meme_10008_name</name>
+    <desc>meme_10008_desc</desc>
+    <special_desc>meme_10008_special_desc</special_desc>
+    <sprite>10008</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10008</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10009">
+    <name>meme_10009_name</name>
+    <desc>meme_10009_desc</desc>
+    <special_desc>meme_10009_special_desc</special_desc>
+    <sprite>10009</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10009</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10011">
+    <name>meme_10011_name</name>
+    <desc>meme_10011_desc</desc>
+    <special_desc>meme_10011_special_desc</special_desc>
+    <sprite>10011</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10011</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10012">
+    <name>meme_10012_name</name>
+    <desc>meme_10012_desc</desc>
+    <special_desc>meme_10012_special_desc</special_desc>
+    <sprite>10012</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10012</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10013">
+    <name>meme_10013_name</name>
+    <desc>meme_10013_desc</desc>
+    <special_desc>meme_10013_special_desc</special_desc>
+    <sprite>10013</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10013</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10014">
+    <name>meme_10014_name</name>
+    <desc>meme_10014_desc</desc>
+    <special_desc>meme_10014_special_desc</special_desc>
+    <sprite>10014</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10014</script>
+
+    <grade>3</grade>
+    <price>400</price>
+</meme>
+
+<meme id="10015">
+    <name>meme_10015_name</name>
+    <desc>meme_10015_desc</desc>
+    <special_desc>meme_10015_special_desc</special_desc>
+    <sprite>10015</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10015</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10017">
+    <name>meme_10017_name</name>
+    <desc>meme_10017_desc</desc>
+    <special_desc>meme_10017_special_desc</special_desc>
+    <sprite>10017</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10017</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10018">
+    <name>meme_10018_name</name>
+    <desc>meme_10018_desc</desc>
+    <special_desc>meme_10018_special_desc</special_desc>
+    <sprite>10018</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10018</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10019">
+    <name>meme_10019_name</name>
+    <desc>meme_10019_desc</desc>
+    <special_desc>meme_10019_special_desc</special_desc>
+    <sprite>10019</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10019</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10020">
+    <name>meme_10020_name</name>
+    <desc>meme_10020_desc</desc>
+    <special_desc>meme_10020_special_desc</special_desc>
+    <sprite>10020</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10020</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+
+<meme id="10023">
+    <name>meme_10023_name</name>
+    <desc>meme_10023_desc</desc>
+    <special_desc>meme_10023_special_desc</special_desc>
+    <sprite>10023</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10023</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10024">
+    <name>meme_10024_name</name>
+    <desc>meme_10024_desc</desc>
+    <special_desc>meme_10024_special_desc</special_desc>
+    <sprite>10024</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10024</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+
+<meme id="10026">
+    <name>meme_10026_name</name>
+    <desc>meme_10026_desc</desc>
+    <special_desc>meme_10026_special_desc</special_desc>
+    <sprite>10026</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10026</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10027">
+    <name>meme_10027_name</name>
+    <desc>meme_10027_desc</desc>
+    <special_desc>meme_10027_special_desc</special_desc>
+    <sprite>10027</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10027</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10028">
+    <name>meme_10028_name</name>
+    <desc>meme_10028_desc</desc>
+    <special_desc>meme_10028_special_desc</special_desc>
+    <sprite>10028</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10028</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10034">
+    <name>meme_10034_name</name>
+    <desc>meme_10034_desc</desc>
+    <special_desc>meme_10034_special_desc</special_desc>
+    <sprite>10034</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10034</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10035">
+    <name>meme_10035_name</name>
+    <desc>meme_10035_desc</desc>
+    <special_desc>meme_10035_special_desc</special_desc>
+    <sprite>10035</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10035</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10036">
+    <name>meme_10036_name</name>
+    <desc>meme_10036_desc</desc>
+    <special_desc>meme_10036_special_desc</special_desc>
+    <sprite>10036</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10036</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10037">
+    <name>meme_10037_name</name>
+    <desc>meme_10037_desc</desc>
+    <special_desc>meme_10037_special_desc</special_desc>
+    <sprite>10037</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10037</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10038">
+    <name>meme_10038_name</name>
+    <desc>meme_10038_desc</desc>
+    <special_desc>meme_10038_special_desc</special_desc>
+    <sprite>10038</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10038</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10039">
+    <name>meme_10039_name</name>
+    <desc>meme_10039_desc</desc>
+    <special_desc>meme_10039_special_desc</special_desc>
+    <sprite>10039</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10039</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10030">
+    <name>meme_10030_name</name>
+    <desc>meme_10030_desc</desc>
+    <special_desc>meme_10030_special_desc</special_desc>
+    <sprite>10030</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10030</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10031">
+    <name>meme_10031_name</name>
+    <desc>meme_10031_desc</desc>
+    <special_desc>meme_10031_special_desc</special_desc>
+    <sprite>10031</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10031</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10032">
+    <name>meme_10032_name</name>
+    <desc>meme_10032_desc</desc>
+    <special_desc>meme_10032_special_desc</special_desc>
+    <sprite>10032</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10032</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10033">
+    <name>meme_10033_name</name>
+    <desc>meme_10033_desc</desc>
+    <special_desc>meme_10033_special_desc</special_desc>
+    <sprite>10033</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10033</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10040">
+    <name>meme_10040_name</name>
+    <desc>meme_10040_desc</desc>
+    <special_desc>meme_10040_special_desc</special_desc>
+    <sprite>10040</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10040</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10041">
+    <name>meme_10041_name</name>
+    <desc>meme_10041_desc</desc>
+    <special_desc>meme_10041_special_desc</special_desc>
+    <sprite>10041</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10041</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="10042">
+    <name>meme_10042_name</name>
+    <desc>meme_10042_desc</desc>
+    <special_desc>meme_10042_special_desc</special_desc>
+    <sprite>10042</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10042</script>
+
+    <grade>2</grade>
+    <price>150</price>
+</meme>
+
+<meme id="10043">
+    <name>meme_10043_name</name>
+    <desc>meme_10043_desc</desc>
+    <special_desc>meme_10043_special_desc</special_desc>
+    <sprite>10043</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>0</suit>
+    <script>Meme_10043</script>
+
+    <grade>1</grade>
+    <price>80</price>
+</meme>
+
+<meme id="102">
+    <name>meme_102_name</name>
+    <desc>meme_102_desc</desc>
+    <special_desc>meme_102_special_desc</special_desc>
+    <sprite>102</sprite>
+
+    <duplicate>true</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>1</suit>
+    <script>Meme_102</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="101">
+    <name>meme_101_name</name>
+    <desc>meme_101_desc</desc>
+    <special_desc>meme_101_special_desc</special_desc>
+    <sprite>101</sprite>
+
+    <duplicate>true</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>1</suit>
+    <script>Meme_101</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="103">
+    <name>meme_103_name</name>
+    <desc>meme_103_desc</desc>
+    <special_desc>meme_103_special_desc</special_desc>
+    <sprite>103</sprite>
+
+    <duplicate>true</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>1</suit>
+    <script>Meme_103</script>
+
+    <grade>1</grade>
+    <price>80</price>
+  </meme>
+
+<meme id="104">
+    <name>meme_104_name</name>
+    <desc>meme_104_desc</desc>
+    <special_desc>meme_104_special_desc</special_desc>
+    <sprite>104</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>1</suit>
+    <script>Meme_104</script>
+
+    <grade>2</grade>
+    <price>150</price>
+  </meme>
+
+<meme id="105">
+    <name>meme_105_name</name>
+    <desc>meme_105_desc</desc>
+    <special_desc>meme_105_special_desc</special_desc>
+    <sprite>105</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>true</boss>
+
+    <suit>1</suit>
+    <script>Meme_105</script>
+
+    <grade>3</grade>
+    <price>400</price>
+  </meme>
+
+<meme id="106">
+    <name>meme_106_name</name>
+    <desc>meme_106_desc</desc>
+    <special_desc>meme_106_special_desc</special_desc>
+    <sprite>106</sprite>
+
+    <duplicate>false</duplicate>
+
+    <curse>false</curse>
+    <boss>false</boss>
+
+    <suit>1</suit>
+    <script>Meme_106</script>
+
+    <grade>2</grade>
+    <price>150</price>
+  </meme>
+
+<meme id="10044"><name>meme_10044_name</name><desc>meme_10044_desc</desc><special_desc>meme_10044_special_desc</special_desc><sprite>10044</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_10044</script><grade>2</grade><price>150</price></meme>
+<meme id="10045"><name>meme_10045_name</name><desc>meme_10045_desc</desc><special_desc>meme_10045_special_desc</special_desc><sprite>10045</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_10045</script><grade>1</grade><price>80</price></meme>
+
+<meme id="501"><name>meme_501_name</name><desc>meme_501_desc</desc><special_desc>meme_501_special_desc</special_desc><sprite>501</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>5</suit><script>Meme_501</script><grade>1</grade><price>80</price></meme>
+<meme id="502"><name>meme_502_name</name><desc>meme_502_desc</desc><special_desc>meme_502_special_desc</special_desc><sprite>502</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>5</suit><script>Meme_502</script><grade>1</grade><price>80</price></meme>
+<meme id="503"><name>meme_503_name</name><desc>meme_503_desc</desc><special_desc>meme_503_special_desc</special_desc><sprite>503</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>5</suit><script>Meme_503</script><grade>1</grade><price>80</price></meme>
+<meme id="504"><name>meme_504_name</name><desc>meme_504_desc</desc><special_desc>meme_504_special_desc</special_desc><sprite>504</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>5</suit><script>Meme_504</script><grade>2</grade><price>150</price></meme>
+<meme id="505"><name>meme_505_name</name><desc>meme_505_desc</desc><special_desc>meme_505_special_desc</special_desc><sprite>505</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>5</suit><script>Meme_505</script><grade>3</grade><price>400</price></meme>
+<meme id="601"><name>meme_601_name</name><desc>meme_601_desc</desc><special_desc>meme_601_special_desc</special_desc><sprite>601</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>6</suit><script>Meme_601</script><grade>1</grade><price>80</price></meme>
+<meme id="602"><name>meme_602_name</name><desc>meme_602_desc</desc><special_desc>meme_602_special_desc</special_desc><sprite>602</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>6</suit><script>Meme_602</script><grade>1</grade><price>80</price></meme>
+<meme id="603"><name>meme_603_name</name><desc>meme_603_desc</desc><special_desc>meme_603_special_desc</special_desc><sprite>603</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>6</suit><script>Meme_603</script><grade>2</grade><price>150</price></meme>
+<meme id="604"><name>meme_604_name</name><desc>meme_604_desc</desc><special_desc>meme_604_special_desc</special_desc><sprite>604</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>6</suit><script>Meme_604</script><grade>2</grade><price>150</price></meme>
+<meme id="605"><name>meme_605_name</name><desc>meme_605_desc</desc><special_desc>meme_605_special_desc</special_desc><sprite>605</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>6</suit><script>Meme_605</script><grade>3</grade><price>400</price></meme>
+<meme id="606"><name>meme_606_name</name><desc>meme_606_desc</desc><special_desc>meme_606_special_desc</special_desc><sprite>606</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>6</suit><script>Meme_606</script><grade>3</grade><price>400</price></meme>
+<meme id="10047"><name>meme_1047_name</name><desc>meme_1047_desc</desc><special_desc>meme_1047_special_desc</special_desc><sprite>1047</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1047</script><grade>1</grade><price>80</price></meme>
+<meme id="10048"><name>meme_1048_name</name><desc>meme_1048_desc</desc><special_desc>meme_1048_special_desc</special_desc><sprite>1048</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1048</script><grade>2</grade><price>150</price></meme>
+<meme id="10049"><name>meme_1049_name</name><desc>meme_1049_desc</desc><special_desc>meme_1049_special_desc</special_desc><sprite>1049</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1049</script><grade>2</grade><price>150</price></meme>
+<meme id="10050"><name>meme_1050_name</name><desc>meme_1050_desc</desc><special_desc>meme_1050_special_desc</special_desc><sprite>1050</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1050</script><grade>3</grade><price>400</price></meme>
+<meme id="9801"><name>meme_1064_name</name><desc>meme_1064_desc</desc><special_desc>meme_1064_special_desc</special_desc><sprite>1064</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1064</script><grade>2</grade><price>150</price></meme>
+<meme id="9802"><name>meme_1065_name</name><desc>meme_1065_desc</desc><special_desc>meme_1065_special_desc</special_desc><sprite>1065</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1065</script><grade>2</grade><price>150</price></meme>
+<meme id="9803"><name>meme_1066_name</name><desc>meme_1066_desc</desc><special_desc>meme_1066_special_desc</special_desc><sprite>1066</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1066</script><grade>2</grade><price>150</price></meme>
+<meme id="9804"><name>meme_1067_name</name><desc>meme_1067_desc</desc><special_desc>meme_1067_special_desc</special_desc><sprite>1067</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_1067</script><grade>2</grade><price>150</price></meme>
+<meme id="9901"><name>meme_9901_name</name><desc>meme_9901_desc</desc><special_desc>meme_9901_special_desc</special_desc><sprite>9901</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9901</script><grade>2</grade><price>-150</price></meme>
+<meme id="9902"><name>meme_9902_name</name><desc>meme_9902_desc</desc><special_desc>meme_9902_special_desc</special_desc><sprite>9902</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9902</script><grade>2</grade><price>-150</price></meme>
+<meme id="9903"><name>meme_9903_name</name><desc>meme_9903_desc</desc><special_desc>meme_9903_special_desc</special_desc><sprite>9903</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9903</script><grade>1</grade><price>-80</price></meme>
+<meme id="9904"><name>meme_9904_name</name><desc>meme_9904_desc</desc><special_desc>meme_9904_special_desc</special_desc><sprite>9904</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9904</script><grade>1</grade><price>-80</price></meme>
+<meme id="9905"><name>meme_9905_name</name><desc>meme_9905_desc</desc><special_desc>meme_9905_special_desc</special_desc><sprite>9905</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9905</script><grade>1</grade><price>-80</price></meme>
+<meme id="9906"><name>meme_9906_name</name><desc>meme_9906_desc</desc><special_desc>meme_9906_special_desc</special_desc><sprite>9906</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9906</script><grade>2</grade><price>-150</price></meme>
+<meme id="9907"><name>meme_9907_name</name><desc>meme_9907_desc</desc><special_desc>meme_9907_special_desc</special_desc><sprite>9907</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9907</script><grade>2</grade><price>-150</price></meme>
+<meme id="9908"><name>meme_9908_name</name><desc>meme_9908_desc</desc><special_desc>meme_9908_special_desc</special_desc><sprite>9908</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9908</script><grade>1</grade><price>-80</price></meme>
+<meme id="9909"><name>meme_9909_name</name><desc>meme_9909_desc</desc><special_desc>meme_9909_special_desc</special_desc><sprite>9909</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9909</script><grade>2</grade><price>-150</price></meme>
+<meme id="9910"><name>meme_9910_name</name><desc>meme_9910_desc</desc><special_desc>meme_9910_special_desc</special_desc><sprite>9910</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9910</script><grade>3</grade><price>-400</price></meme>
+<meme id="9911"><name>meme_9911_name</name><desc>meme_9911_desc</desc><special_desc>meme_9911_special_desc</special_desc><sprite>9911</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9911</script><grade>1</grade><price>-80</price></meme>
+<meme id="9913"><name>meme_9913_name</name><desc>meme_9913_desc</desc><special_desc>meme_9913_special_desc</special_desc><sprite>9913</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9913</script><grade>2</grade><price>-150</price></meme>
+<meme id="9914"><name>meme_9914_name</name><desc>meme_9914_desc</desc><special_desc>meme_9914_special_desc</special_desc><sprite>9914</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9914</script><grade>2</grade><price>-150</price></meme>
+<meme id="9915"><name>meme_9915_name</name><desc>meme_9915_desc</desc><special_desc>meme_9915_special_desc</special_desc><sprite>9915</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9915</script><grade>1</grade><price>-80</price></meme>
+<meme id="9917"><name>meme_9917_name</name><desc>meme_9917_desc</desc><special_desc>meme_9917_special_desc</special_desc><sprite>9917</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9917</script><grade>1</grade><price>-80</price></meme>
+<meme id="9918"><name>meme_9918_name</name><desc>meme_9918_desc</desc><special_desc>meme_9918_special_desc</special_desc><sprite>9918</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9918</script><grade>1</grade><price>-80</price></meme>
+
+<meme id="10010"><name>meme_10010_name</name><desc>meme_10010_desc</desc><special_desc>meme_10010_special_desc</special_desc><sprite>10010</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_10010</script><grade>1</grade><price>80</price></meme>
+<meme id="10016"><name>meme_10016_name</name><desc>meme_10016_desc</desc><special_desc>meme_10016_special_desc</special_desc><sprite>10016</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_10016</script><grade>1</grade><price>80</price></meme>
+<meme id="10029"><name>meme_10029_name</name><desc>meme_10029_desc</desc><special_desc>meme_10029_special_desc</special_desc><sprite>10029</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_10029</script><grade>2</grade><price>150</price></meme>
+<meme id="10046"><name>meme_10046_name</name><desc>meme_10046_desc</desc><special_desc>meme_10046_special_desc</special_desc><sprite>10046</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>0</suit><script>Meme_10046</script><grade>3</grade><price>400</price></meme>
+<meme id="701"><name>meme_701_name</name><desc>meme_701_desc</desc><special_desc>meme_701_special_desc</special_desc><sprite>701</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>7</suit><script>Meme_701</script><grade>1</grade><price>80</price></meme>
+<meme id="702"><name>meme_702_name</name><desc>meme_702_desc</desc><special_desc>meme_702_special_desc</special_desc><sprite>702</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>7</suit><script>Meme_702</script><grade>1</grade><price>80</price></meme>
+<meme id="703"><name>meme_703_name</name><desc>meme_703_desc</desc><special_desc>meme_703_special_desc</special_desc><sprite>703</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>7</suit><script>Meme_703</script><grade>1</grade><price>80</price></meme>
+<meme id="704"><name>meme_704_name</name><desc>meme_704_desc</desc><special_desc>meme_704_special_desc</special_desc><sprite>704</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>7</suit><script>Meme_704</script><grade>2</grade><price>150</price></meme>
+<meme id="705"><name>meme_705_name</name><desc>meme_705_desc</desc><special_desc>meme_705_special_desc</special_desc><sprite>705</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>7</suit><script>Meme_705</script><grade>2</grade><price>150</price></meme>
+<meme id="706"><name>meme_706_name</name><desc>meme_706_desc</desc><special_desc>meme_706_special_desc</special_desc><sprite>706</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>7</suit><script>Meme_706</script><grade>3</grade><price>400</price></meme>
+<meme id="801"><name>meme_801_name</name><desc>meme_801_desc</desc><special_desc>meme_801_special_desc</special_desc><sprite>801</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>8</suit><script>Meme_801</script><grade>1</grade><price>80</price></meme>
+<meme id="802"><name>meme_802_name</name><desc>meme_802_desc</desc><special_desc>meme_802_special_desc</special_desc><sprite>802</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>8</suit><script>Meme_802</script><grade>1</grade><price>80</price></meme>
+<meme id="803"><name>meme_803_name</name><desc>meme_803_desc</desc><special_desc>meme_803_special_desc</special_desc><sprite>803</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>8</suit><script>Meme_803</script><grade>1</grade><price>80</price></meme>
+<meme id="804"><name>meme_804_name</name><desc>meme_804_desc</desc><special_desc>meme_804_special_desc</special_desc><sprite>804</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>8</suit><script>Meme_804</script><grade>2</grade><price>150</price></meme>
+<meme id="805"><name>meme_805_name</name><desc>meme_805_desc</desc><special_desc>meme_805_special_desc</special_desc><sprite>805</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>8</suit><script>Meme_805</script><grade>2</grade><price>150</price></meme>
+<meme id="806"><name>meme_806_name</name><desc>meme_806_desc</desc><special_desc>meme_806_special_desc</special_desc><sprite>806</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>8</suit><script>Meme_806</script><grade>3</grade><price>400</price></meme>
+<meme id="901"><name>meme_901_name</name><desc>meme_901_desc</desc><special_desc>meme_901_special_desc</special_desc><sprite>901</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>9</suit><script>Meme_901</script><grade>1</grade><price>80</price></meme>
+<meme id="902"><name>meme_902_name</name><desc>meme_902_desc</desc><special_desc>meme_902_special_desc</special_desc><sprite>902</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>9</suit><script>Meme_902</script><grade>1</grade><price>80</price></meme>
+<meme id="903"><name>meme_903_name</name><desc>meme_903_desc</desc><special_desc>meme_903_special_desc</special_desc><sprite>903</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>9</suit><script>Meme_903</script><grade>1</grade><price>80</price></meme>
+<meme id="904"><name>meme_904_name</name><desc>meme_904_desc</desc><special_desc>meme_904_special_desc</special_desc><sprite>904</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>9</suit><script>Meme_904</script><grade>2</grade><price>150</price></meme>
+<meme id="905"><name>meme_905_name</name><desc>meme_905_desc</desc><special_desc>meme_905_special_desc</special_desc><sprite>905</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>9</suit><script>Meme_905</script><grade>2</grade><price>150</price></meme>
+<meme id="906"><name>meme_906_name</name><desc>meme_906_desc</desc><special_desc>meme_906_special_desc</special_desc><sprite>906</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>9</suit><script>Meme_906</script><grade>3</grade><price>400</price></meme>
+<meme id="1001"><name>meme_1001_name</name><desc>meme_1001_desc</desc><special_desc>meme_1001_special_desc</special_desc><sprite>1001</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>10</suit><script>Meme_1001</script><grade>1</grade><price>80</price></meme>
+<meme id="1002"><name>meme_1002_name</name><desc>meme_1002_desc</desc><special_desc>meme_1002_special_desc</special_desc><sprite>1002</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>10</suit><script>Meme_1002</script><grade>1</grade><price>80</price></meme>
+<meme id="1003"><name>meme_1003_name</name><desc>meme_1003_desc</desc><special_desc>meme_1003_special_desc</special_desc><sprite>1003</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>10</suit><script>Meme_1003</script><grade>1</grade><price>80</price></meme>
+<meme id="1004"><name>meme_1004_name</name><desc>meme_1004_desc</desc><special_desc>meme_1004_special_desc</special_desc><sprite>1004</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>10</suit><script>Meme_1004</script><grade>2</grade><price>150</price></meme>
+<meme id="1005"><name>meme_1005_name</name><desc>meme_1005_desc</desc><special_desc>meme_1005_special_desc</special_desc><sprite>1005</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>10</suit><script>Meme_1005</script><grade>2</grade><price>150</price></meme>
+<meme id="1006"><name>meme_1006_name</name><desc>meme_1006_desc</desc><special_desc>meme_1006_special_desc</special_desc><sprite>1006</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>10</suit><script>Meme_1006</script><grade>3</grade><price>400</price></meme>
+<meme id="9912"><name>meme_9912_name</name><desc>meme_9912_desc</desc><special_desc>meme_9912_special_desc</special_desc><sprite>9912</sprite><duplicate>false</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9912</script><grade>2</grade><price>-150</price></meme>
+<meme id="9916"><name>meme_9916_name</name><desc>meme_9916_desc</desc><special_desc>meme_9916_special_desc</special_desc><sprite>9916</sprite><duplicate>true</duplicate><curse>true</curse><boss>false</boss><suit>0</suit><script>Meme_9916</script><grade>2</grade><price>-150</price></meme>
+
+<meme id="201"><name>meme_201_name</name><desc>meme_201_desc</desc><special_desc>meme_201_special_desc</special_desc><sprite>201</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>2</suit><script>Meme_201</script><grade>1</grade><price>80</price></meme>
+<meme id="202"><name>meme_202_name</name><desc>meme_202_desc</desc><special_desc>meme_202_special_desc</special_desc><sprite>202</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>2</suit><script>Meme_202</script><grade>1</grade><price>80</price></meme>
+<meme id="203"><name>meme_203_name</name><desc>meme_203_desc</desc><special_desc>meme_203_special_desc</special_desc><sprite>203</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>2</suit><script>Meme_203</script><grade>1</grade><price>80</price></meme>
+<meme id="204"><name>meme_204_name</name><desc>meme_204_desc</desc><special_desc>meme_204_special_desc</special_desc><sprite>204</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>2</suit><script>Meme_204</script><grade>2</grade><price>150</price></meme>
+<meme id="205"><name>meme_205_name</name><desc>meme_205_desc</desc><special_desc>meme_205_special_desc</special_desc><sprite>205</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>2</suit><script>Meme_205</script><grade>3</grade><price>400</price></meme>
+<meme id="206"><name>meme_206_name</name><desc>meme_206_desc</desc><special_desc>meme_206_special_desc</special_desc><sprite>206</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>2</suit><script>Meme_206</script><grade>2</grade><price>150</price></meme>
+<meme id="301"><name>meme_301_name</name><desc>meme_301_desc</desc><special_desc>meme_301_special_desc</special_desc><sprite>301</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>3</suit><script>Meme_301</script><grade>1</grade><price>80</price></meme>
+<meme id="302"><name>meme_302_name</name><desc>meme_302_desc</desc><special_desc>meme_302_special_desc</special_desc><sprite>302</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>3</suit><script>Meme_302</script><grade>1</grade><price>80</price></meme>
+<meme id="303"><name>meme_303_name</name><desc>meme_303_desc</desc><special_desc>meme_303_special_desc</special_desc><sprite>303</sprite><duplicate>true</duplicate><curse>false</curse><boss>false</boss><suit>3</suit><script>Meme_303</script><grade>1</grade><price>80</price></meme>
+<meme id="304"><name>meme_304_name</name><desc>meme_304_desc</desc><special_desc>meme_304_special_desc</special_desc><sprite>304</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>3</suit><script>Meme_304</script><grade>2</grade><price>150</price></meme>
+<meme id="305"><name>meme_305_name</name><desc>meme_305_desc</desc><special_desc>meme_305_special_desc</special_desc><sprite>305</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>3</suit><script>Meme_305</script><grade>3</grade><price>400</price></meme>
+<meme id="306"><name>meme_306_name</name><desc>meme_306_desc</desc><special_desc>meme_306_special_desc</special_desc><sprite>306</sprite><duplicate>false</duplicate><curse>false</curse><boss>false</boss><suit>3</suit><script>Meme_306</script><grade>2</grade><price>150</price></meme>
+</meme_list>
+

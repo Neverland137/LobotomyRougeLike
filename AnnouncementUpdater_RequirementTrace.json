@@ -1,0 +1,160 @@
+{
+  "featureId": "S1-R11-ANNOUNCEMENT-UPDATER-V1",
+  "status": "IMPLEMENTED_OFFLINE_VISUAL_WARN",
+  "failureHistory": [
+    {
+      "date": "2026-11-14",
+      "report": "用户反馈公告按钮未出现",
+      "failedAssertion": "NewTitleScene 图鉴旁入口可见",
+      "triggerLog": "announcement.entry entry_failed=InvalidOperationException",
+      "rootCause": "图鉴容器没有根 Button 组件，克隆后入口绑定抛异常",
+      "repair": "缺少根 Button 时补建并设置 targetGraphic；移除 PointerClick 触发器；TitleReady 直接确保入口"
+    },
+    {
+      "date": "2026-11-14",
+      "report": "用户再次反馈公告按钮不存在且旧错误按钮残留",
+      "failedAssertion": "截图中回想/图鉴左侧可见公告图标并可点击",
+      "triggerLog": "announcement.entry entry_ready source=codex 但 entry_geometry 位于错误位置",
+      "rootCause": "NewTitleScene 的图鉴实际位于 _gadgets/CodexButton，GetObject(6) 是 Tutorial；旧失败克隆未清理，世界单位/屏幕单位换算也会把克隆放到画面外",
+      "repair": "按 _gadgets 中 CODEX 文本定位 CodexButton；用屏幕点转换到父 RectTransform；清理同场景旧公告克隆",
+      "recheck": "屏幕复核看到公告图标/文字位于回想与图鉴左侧，点击后打开 AnnouncementPage AB"
+    },
+    {
+      "date": "2026-11-14",
+      "report": "用户反馈旧按钮位于图鉴上方、公告与回想重叠且公告页显示占位内容",
+      "failedAssertion": "单一公告入口位于回想左侧；公告页铺满屏幕并显示运行时内容",
+      "triggerLog": "assets_loaded source=AnnouncementUI+UpdateUI；AB 根节点 localScale=0，ShowError 未覆盖 Header/List",
+      "rootCause": "旧克隆名称不固定；入口只避让图鉴未避让 StoryButton；AnnouncementPage.prefab 根 scale 为 0；离线错误只写 RuntimeStatus",
+      "repair": "按名称/公告标签清理旧克隆；计算 StoryButton 左边界；规范化 AB 根 RectTransform；离线错误改为完整 ShowMessage 并隐藏默认列表",
+      "recheck": "已编译、安装和包校验通过；待下一次标题页启动做最终视觉复核"
+    },
+    {
+      "date": "2026-11-15",
+      "report": "用户反馈公告页仍显示默认标题/列表且背景未覆盖原场景",
+      "failedAssertion": "公告页标题、列表和背景均为运行时界面",
+      "triggerLog": "announcement_bind header=true body=true list=true close=true；默认列表根节点仍可见",
+      "rootCause": "AB 存在内层 AnnouncementPage；列表项根节点没有 Button，旧代码只隐藏了内部 Button；背景 Canvas 排序低于原版标题",
+      "repair": "递归绑定内层节点；按列表项根节点隐藏/显示；新增独立背景 Canvas sortingOrder=31019",
+      "recheck": "构建、安装、包内容和安装哈希全部通过"
+    },
+    {
+      "date": "2026-11-15",
+      "report": "用户再次反馈背景图片仍不显示",
+      "failedAssertion": "公告背景覆盖原版标题画面",
+      "triggerLog": "公告内容可见但原版标题仍透出",
+      "rootCause": "背景 Image 仍依赖公告宿主的嵌套 Canvas 排序",
+      "repair": "背景改为独立 ScreenSpaceOverlay Canvas sortingOrder=31019，内容 Canvas 为 31020",
+      "recheck": "构建、安装、包内容和安装哈希全部通过"
+    },
+    {
+      "date": "2026-11-15",
+      "report": "用户反馈旧按钮未删除且回想/图鉴/公告全部消失",
+      "failedAssertion": "原版回想、图鉴和唯一公告入口同时可见",
+      "triggerLog": "入口清理逻辑误删原版按钮父节点",
+      "rootCause": "按公告文字扫描父节点并 Destroy，误伤原版按钮容器",
+      "repair": "删除整段旧按钮运行时清理代码，保留唯一公告入口创建路径",
+      "recheck": "最新日志 entry_ready/title.entry_ready；无 stale_removed 和技术错误"
+    },
+    {
+      "date": "2026-11-14",
+      "report": "用户反馈不能进入标题页",
+      "failedAssertion": "启动后可进入 NewTitleScene",
+      "triggerLog": "启动期间反复 announcement.entry entry_missing；入口扫描使用全局 Resources.FindObjectsOfTypeAll",
+      "rootCause": "公告入口在标题初始化阶段每帧扫描全场景 Transform/Text，阻塞标题初始化",
+      "repair": "只在没有当前入口时执行一次旧对象清理；仅从 NewTitleScript._gadgets 查找 CODEX，移除全局 Text 回退扫描",
+      "recheck": "最新启动日志出现 entry_ready 和 title.entry_ready，未再出现持续 entry_missing"
+    },
+    {
+      "date": "2026-11-15",
+      "report": "用户确认公告页视觉恢复",
+      "failedAssertion": "公告页背景、MainFrame、CloseIcon 可见",
+      "triggerLog": "announcement.ui page_layer Background/MainFrame/CloseIcon native=0（修复前）",
+      "rootCause": "LoadPrefab 实例化后立即 AssetBundle.Unload(false)，部分 UI 纹理尚未上传到 GPU 就失去资源来源",
+      "repair": "保留公告页和更新页 AssetBundle 到宿主生命周期结束，并保留图层诊断日志",
+      "recheck": "用户最新截图确认公告页背景、边框、列表、标题和 CloseIcon 均可见；修复后 page_layer 日志全部 native 非零"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R11-01",
+      "source": "用户需求1",
+      "required": true,
+      "positive": "静态 HTTPS CDN 可提供公告清单和完整更新包",
+      "negative": "未备案大陆端点不得被标记为生产通过",
+      "status": "WARN_PRODUCTION_URL_PENDING",
+      "evidence": "AnnouncementEndpoint.ManifestUrl 仍为本地 fixture；未宣称生产通过"
+    },
+    {
+      "id": "R11-02",
+      "source": "用户需求2",
+      "required": true,
+      "positive": "小版本显示更新模组/暂不更新；大版本自动下载",
+      "negative": "延期不能触发下载；强制更新不能绕过",
+      "status": "IMPLEMENTED_OFFLINE_NOT_RUNTIME_VERIFIED",
+      "evidence": "AnnouncementRuntime.ShowAvailable/StartDownload；真实下载重启未覆盖"
+    },
+    {
+      "id": "R11-03",
+      "source": "用户需求3",
+      "required": true,
+      "positive": "标题/副标题/正文字号不同",
+      "negative": "正文和标题不能共用同一字号",
+      "status": "IMPLEMENTED_AB_VISUAL_VERIFIED",
+      "evidence": "AnnouncementPage AB；用户 2026-11-15 截图确认 Background/MainFrame/ListFrame/CloseIcon/标题可见"
+    },
+    {
+      "id": "R11-04",
+      "source": "用户需求3",
+      "required": true,
+      "positive": "update/permanent/timed 三类公告按时间筛选",
+      "negative": "过期 timed 公告不可见",
+      "status": "IMPLEMENTED_OFFLINE_NOT_RUNTIME_VERIFIED",
+      "evidence": "AnnouncementRuntime.IsVisible"
+    },
+    {
+      "id": "R11-05",
+      "source": "用户需求3",
+      "required": true,
+      "positive": "合法 http/https 链接可打开",
+      "negative": "file/javascript/data 链接拒绝",
+      "status": "IMPLEMENTED_STATIC_CHECK",
+      "evidence": "AnnouncementRuntime.IsSafeUrl"
+    },
+    {
+      "id": "R11-06",
+      "source": "用户需求4",
+      "required": true,
+      "positive": "NewTitleScene/AlterTitleScene 分别找到 CODEX 旁入口",
+      "negative": "不误触原版图鉴、继续或剧情按钮",
+      "status": "IMPLEMENTED_NEW_TITLE_VISUAL_VERIFIED_ALTER_UNVERIFIED",
+      "evidence": "NewTitleScene _gadgets/CodexButton；屏幕复核看到公告入口位于回想/图鉴左侧并成功打开 AnnouncementPage AB；AlterTitleScene 未覆盖"
+    },
+    {
+      "id": "R11-07",
+      "source": "设计稿4",
+      "required": true,
+      "positive": "下载大小/SHA256/RSA 校验通过后交给外部更新器",
+      "negative": "校验失败不替换旧目录",
+      "status": "IMPLEMENTED_OFFLINE_NOT_RUNTIME_VERIFIED",
+      "evidence": "DownloadPackage/AnnouncementUpdateBridge；真实包下载未覆盖"
+    },
+    {
+      "id": "R11-08",
+      "source": "设计稿4",
+      "required": true,
+      "positive": "失败时只恢复目标模组目录",
+      "negative": "不移动/删除其它 BaseMods 和原版 DLL",
+      "status": "IMPLEMENTED_STATIC_REVIEW",
+      "evidence": "Updater 仅对目标目录做 backup/staging/swap"
+    },
+    {
+      "id": "R11-09",
+      "source": "设计稿8",
+      "required": true,
+      "positive": "publish_lobotomyrougelike.ps1 生成 channel.json/包/hash",
+      "negative": "未配置远程上传时不假装发布",
+      "status": "IMPLEMENTED_OFFLINE_STATIC",
+      "evidence": "本地发布脚本和 package payload check 通过；未配置远程上传"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+ManifestFileVersion: 0
+CRC: 1578646004
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 5995cbc64ca3b071412c67b1803dd7b3
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 44d731aae1d9ad16cc77fd64f6a1ce6f
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 82
+  Script: {instanceID: 0}
+- Class: 83
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 1392445389, guid: f70555f144d8491a825f0804e09c671c, type: 3}
+- Class: 114
+  Script: {fileID: -765806418, guid: f70555f144d8491a825f0804e09c671c, type: 3}
+- Class: 114
+  Script: {fileID: 708705254, guid: f70555f144d8491a825f0804e09c671c, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 32be160dc88e75247b19de53a17d2f91, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 128
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+Assets:
+- Assets/Prefabs/SingleMemeButton.prefab
+Dependencies:
+- "D:/\u7F16\u7A0B\u5B66\u4E60/New Unity Project (3)/AssetsAB/universal_meme_scene"

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localize>
+  <text id="rlui_mood_rage">격노</text>
+  <text id="rlui_mood_anger">분노</text>
+  <text id="rlui_mood_peace">평온</text>
+  <text id="rlui_mood_leisure">유유자적</text>
+  <text id="rlui_mood_rage_desc">멜트다운 4에서 창백한 황혼 또는 보라빛 자정을 생성합니다. 시련이 강화되며, 승리 보상은 원더 300이고 90% 확률로 2급 밈 3개 중 2개를, 10% 확률로 3급 밈 2개 중 1개를 선택합니다.</text>
+  <text id="rlui_mood_anger_desc">멜트다운 4에서 창백한 황혼 또는 보라빛 자정을 생성합니다. 승리 보상은 원더 200이며 무작위 2급 밈 3개 중 1개를 선택합니다.</text>
+  <text id="rlui_mood_peace_desc">당일 시련이 생성되지 않습니다. 당일 획득하는 독립 PEbox가 200%가 됩니다.</text>
+  <text id="rlui_mood_leisure_desc">당일 시련이 생성되지 않습니다. 멜트다운 5에서 상점이 열릴 때 액시엄도 함께 열립니다.</text>
+  <text id="rlui_mood_prompt">당일의 감정을 선택하세요. 선택이 끝날 때까지 게임이 일시정지됩니다.</text>
+  <text id="rlui_setup_replace_prompt">현재 탐색을 교체하시겠습니까?</text>
+  <text id="rlui_setup_seed_prompt">지부 탐색
+시드(비워 둘 수 있음)</text>
+  <text id="rlui_setup_replace">이번 판 교체 확인</text>
+  <text id="rlui_setup_go">지부로 이동</text>
+  <text id="rlui_close">닫기</text>
+  <text id="rlui_return_title">타이틀로 돌아가기</text>
+  <text id="rlui_error_technical">작업 실패로 탐색이 일시정지되었습니다.
+저장 파일은 보존되었습니다.
+자세한 내용은 대상 로그를 확인하세요.</text>
+  <text id="rlui_minister_fallback">세피라 동행 시스템</text>
+  <text id="rlui_shop">상점</text>
+  <text id="rlui_axiom">액시엄</text>
+  <text id="rlui_furnace">용광로</text>
+  <text id="rlui_furnace_holder">소지자:</text>
+  <text id="rlui_unknown_department">알 수 없는 부서</text>
+  <text id="rlui_exit">나가기</text>
+  <text id="rlui_none">없음</text>
+  <text id="rlui_shop_open">상점이 열렸습니다. 원더로 물품을 구매할 수 있습니다.</text>
+  <text id="rlui_axiom_open">액시엄이 열렸습니다.</text>
+  <text id="rlui_shop_bought">(구매 완료)</text>
+  <text id="rlui_shop_inspiration">영감(미개방)</text>
+  <text id="rlui_urgent_task">긴급 임무: 환상체 탈출</text>
+  <text id="rlui_task_failed"> 실패</text>
+  <text id="rlui_task_timeout">시간 초과</text>
+  <text id="rlui_task_seconds">초</text>
+  <text id="rlui_urgent_started">긴급 임무: 환상체가 탈출했습니다. 60초 안에 대상을 진압하세요.</text>
+  <text id="rlui_urgent_failed">긴급 임무 실패: 환상체를 제한 시간 안에 진압하지 못했습니다.</text>
+  <text id="rlui_mood_ordeal_complete">감정 시련 진압 완료.</text>
+  <text id="rlui_ordeal_reward">시련 진압 완료, 원더 150 획득.</text>
+  <text id="rlui_omen_done">전조: 완료</text>
+  <text id="rlui_omen_active">전조: 자정의 수하 처치</text>
+  <text id="rlui_binah_support">Binah 지원</text>
+  <text id="rlui_binah_submit">Binah에게 제출</text>
+  <text id="rlui_result_success">탐색 성공</text>
+  <text id="rlui_result_failure">탐색 실패</text>
+  <text id="rlui_result_geburah">투지 충만</text>
+  <text id="rlui_result_hokma">침묵의 메아리</text>
+  <text id="rlui_result_binah">도시는 어디로</text>
+  <text id="rlui_result_seed">시드:</text>
+  <text id="rlui_result_meta">난이도: {0}    동행 세피라: {1}    완료 일수: {2}</text>
+  <text id="rlui_result_lob">LOB: {0}</text>
+  <text id="rlui_result_wonder">원더: {0}</text>
+  <text id="rlui_result_memes">밈: {0}</text>
+  <text id="rlui_result_employees">직원: {0}</text>
+  <text id="rlui_result_equipment">장비: {0}</text>
+  <text id="rlui_result_damage">피해: {0}</text>
+  <text id="rlui_announcement">공지</text>
+  <text id="rlui_ann_offline_title">온라인 공지를 사용할 수 없습니다</text>
+  <text id="rlui_ann_offline_body">현재 온라인 공지를 가져올 수 없습니다. 네트워크를 확인하거나 나중에 다시 시도하세요.</text>
+  <text id="rlui_ann_offline_state">오프라인 상태</text>
+  <text id="rlui_ann_empty_title">온라인 공지 없음</text>
+  <text id="rlui_ann_empty_body">현재 표시할 공지가 없습니다.</text>
+  <text id="rlui_ann_center">공지 센터</text>
+  <text id="rlui_ann_link">링크 열기</text>
+  <text id="rlui_ann_online_manifest">온라인 목록이 갱신되었습니다</text>
+  <text id="rlui_ann_cache_manifest">캐시 목록 사용</text>
+  <text id="rlui_ann_online">온라인 공지</text>
+  <text id="rlui_ann_cache">캐시 공지</text>
+  <text id="rlui_update_title">모드 업데이트</text>
+  <text id="rlui_update_found">새 버전 발견</text>
+  <text id="rlui_update_get_package">배포 목록에서 업데이트 패키지를 받아 주세요.</text>
+  <text id="rlui_update_preparing">업데이트 준비 중……</text>
+  <text id="rlui_update_running">모드 업데이트 중</text>
+  <text id="rlui_update_downloading">다운로드 중……</text>
+  <text id="rlui_update_download_progress">다운로드 진행률 {0}%</text>
+  <text id="rlui_update_progress">업데이트 진행률: {0}</text>
+  <text id="rlui_update_failed">업데이트 실패</text>
+  <text id="rlui_update_invalid_url">업데이트 주소가 올바르지 않습니다.</text>
+  <text id="rlui_update_download_failed">다운로드 실패: {0}</text>
+  <text id="rlui_update_size_failed">패키지 크기 검증 실패</text>
+  <text id="rlui_update_hash_failed">SHA256 검증 실패</text>
+  <text id="rlui_update_no_key">배포 패키지에 서명이 있지만 클라이언트에 공개 키가 설정되지 않았습니다</text>
+  <text id="rlui_update_signature_failed">RSA-SHA256 서명 검증 실패</text>
+  <text id="rlui_update_verified">검증 통과, 외부 업데이터로 넘길 준비 중……</text>
+  <text id="rlui_update_no_updater">외부 업데이터를 사용할 수 없습니다</text>
+  <text id="rlui_update_old_unchanged">{0} 이전 버전은 수정되지 않았습니다.</text>
+  <text id="rlui_link">링크</text>
+  <text id="rlui_update_confirm">업데이트 확인</text>
+  <text id="rlui_update_skip">업데이트 건너뛰기
+및 넥서스 링크 복사</text>
+  <text id="rlui_update_later">나중에 업데이트</text>
+  <text id="rlui_update_generic">모드 업데이트</text>
+  <text id="rlui_grade_format">{0} - {1}</text>
+  <text id="rlui_difficulty_0">ZAYIN</text>
+  <text id="rlui_difficulty_1">TETH</text>
+  <text id="rlui_difficulty_2">HE</text>
+  <text id="rlui_difficulty_3">WAW</text>
+  <text id="rlui_difficulty_4">ALEPH</text>
+  <text id="rlui_difficulty_letter_0">ז</text>
+  <text id="rlui_difficulty_letter_1">ט</text>
+  <text id="rlui_difficulty_letter_2">ה</text>
+  <text id="rlui_difficulty_letter_3">ו</text>
+  <text id="rlui_difficulty_letter_4">א</text>
+  <text id="rlui_minister_malkuth">MALKUTH</text>
+  <text id="rlui_minister_yesod">YESOD</text>
+  <text id="rlui_minister_hod">HOD</text>
+  <text id="rlui_minister_netzach">NETZACH</text>
+  <text id="rlui_tutorial_0">로보토미 로그라이크에 오신 것을 환영합니다! 저는 제작자 ykmt입니다.
+친구가 내부 테스트를 도우면서 완전히 달라진 게임 앞에서 어쩔 줄 몰라 하길래……
+그래서 급하게 게임 내 모드 튜토리얼을 추가하기로 했습니다, 히히. 시작해 볼까요!</text>
+  <text id="rlui_tutorial_1">홈 화면의 '탐색 시작' 버튼을 클릭하면 모드의 시작 페이지가 나타납니다.</text>
+  <text id="rlui_tutorial_2">여기에는 현재 난이도와 난이도의 구체적인 효과가 표시됩니다.</text>
+  <text id="rlui_tutorial_3">당신은 인턴 관리자로서 세피라 한 명을 데리고 L사 지부로 함께 갈 수 있습니다.
+여기에 세피라와 해당 효과가 표시됩니다.</text>
+  <text id="rlui_tutorial_4">여기는 시드입니다. 대부분의 경우 별 쓸모는 없습니다.
+하지만 같은 판을 반복해서 체험하고 싶다면 이번 판의 시드를 적어 두었다가 여기에 입력하면 됩니다.
+오른쪽의 작은 버튼은 붙여넣기 버튼입니다. 마음에 들 거예요.</text>
+  <text id="rlui_tutorial_5">매 판 장비와 환상체 상황은 모두 다릅니다. 관리 시작 전에 잘 살펴보시길 진심으로 권합니다.</text>
+  <text id="rlui_tutorial_6">관리를 시작할 때 당일의 '감정'을 선택해야 합니다. 감정마다 다른 효과가 있으니 꼭 확인하세요.</text>
+  <text id="rlui_tutorial_7">좋은 소식: 지부의 엔케팔린 요구량은 높지 않고, 격리실은 멜트다운되지 않으며, 작업 속도는 매우 빠릅니다. 게다가 7등급 멜트다운에 도달하면 강제로 퇴근하게 됩니다.
+어때요? 인턴 관리자를 위해 신청한 복지입니다.</text>
+  <text id="rlui_tutorial_8">다만 멜트다운 등급이 오를 때마다 무작위 사건이 한 번 발생합니다.
+환상체가 갑자기 탈출하거나, 미쳐 버린 직원이 대문을 부수거나, 아니면 가장 좋은 경우로 본부에서 오는 무작위 임무가 발생합니다.</text>
+  <text id="rlui_tutorial_9">걱정 마세요. 환상체를 쓰러뜨리거나 임무를 완료하면 보상을 받습니다.
+장비, 직원, LOB 포인트, 또는 특별한 '밈'과 '원더'까지요.</text>
+  <text id="rlui_tutorial_10">밈은 이로운 효과를 제공하는 아이템으로 효과가 매우 다양합니다. '원더'는 지부의 경화 통화입니다.
+ESC를 누른 뒤 여기에서 획득한 밈과 원더 수를 확인할 수 있습니다.
+아, 재시작이냐고요? 죄송합니다, 잘라 버렸어요. 지부에서는 재시작 금지입니다.</text>
+  <text id="rlui_tutorial_11">아, 재시작이냐고요? 죄송합니다, 잘라 버렸어요. 지부에서는 재시작 금지입니다.</text>
+  <text id="rlui_tutorial_12">놀라지 마세요. 지부의 정보부는 별로 힘이 없어서 게임을 시작할 때마다 환상체 정보를 처음부터 해금해야 합니다.
+다만 환상체 정보를 완전히 해금하면 괜찮은 보상을 받을 수 있습니다.</text>
+  <text id="rlui_tutorial_13">이 초록색 상자가 보이나요? 정보를 완전히 해금하면 나타나며, 해당 환상체의 카운터가 0이 되었을 때 즉시 1로 되돌릴 수 있습니다. 하루에 한 번 기회가 있습니다.
+그 외에도 환상체 등급에 따라 LOB 포인트와 원더 보상을 받을 수 있고, 직원 능력치도 증가합니다.</text>
+  <text id="rlui_tutorial_14">멜트다운 등급을 5등급까지 올리면 '상점' 또는 '액시엄'이 열립니다.</text>
+  <text id="rlui_tutorial_15">여기는 상점입니다. 원더를 소모해 밈을 구매할 수 있습니다.
+밈을 클릭하면 상세 효과와 가격을 볼 수 있습니다.
+원더를 써서 상점을 새로고침할 수도 있지만, 새로고침 기회는 그리 많지 않습니다.</text>
+  <text id="rlui_tutorial_16">여기는 '액시엄'입니다. 격리 중인 W급과 A급 환상체가 많을 때만 나타납니다.
+보통 상점과 상호 배타적이라, 액시엄이 열리면 상점은 열 수 없습니다.
+환상체를 밈과 교환할 수 있습니다. 저 빨간 화살표를 클릭하면 격리 중인 환상체가 사라집니다.</text>
+  <text id="rlui_tutorial_17">여기는 용광로입니다. 개방 조건이 없어 언제든 사용할 수 있습니다.
+음…… 기능이 워낙 많아서 설명이 좀 길어집니다. 들으시겠어요?</text>
+  <text id="rlui_tutorial_18">튜토리얼 시스템에 선택지를 추가하지 않았습니다, 하하하, 선택권이 없어요!</text>
+  <text id="rlui_tutorial_19">용광로에 밈을 넣을 수 있습니다.
+그림처럼 밈 하나만 넣으면 용광로는 '재주조' 모드가 됩니다.
+용광로를 클릭하면 당신의 밈이 같은 등급의 다른 무작위 밈으로 바뀝니다.</text>
+  <text id="rlui_tutorial_20">밈을 하나 넣은 뒤 다른 것을 더 넣으면…… A급 무기, A급 방어구, 같은 등급의 밈……
+용광로는 '조각' 모드가 됩니다.
+용광로를 클릭하면 두 물건이 하나로 합쳐져 당신의 밈이 더 높은 등급의 무작위 밈이 됩니다.</text>
+  <text id="rlui_tutorial_21">저주 밈을 넣으면 용광로는 '연소' 모드가 되어, 성가신 저주를 잿더미로 태워 버립니다!</text>
+  <text id="rlui_tutorial_22">다만 용광로는 폭발할 수 있습니다…… 폭발하는 모습은 절대 보고 싶지 않으실 겁니다.
+여기에는 대성공 확률, 성공 확률, 폭발 확률이 표시됩니다.</text>
+  <text id="rlui_tutorial_23">원더를 투입하면 폭발 확률을 낮추거나 대성공 확률을 높일 수 있습니다.</text>
+  <text id="rlui_tutorial_24">이제 이 하루를 수월하게 넘길 수 있습니다.
+인턴 관리자의 학습 성과를 확인하기 위해, 35일째가 되면 세피라 한 명이 나타나 당신과 싸웁니다.
+여러 조건을 달성해 다양한 결말 루트로 진입할 수도 있으니 많이 관찰해 보세요.</text>
+  <text id="rlui_tutorial_25">즐겁게 플레이하세요!</text>
+  <text id="rlui_compat_title">호환성 검사(베타)</text>
+  <text id="rlui_compat_status_ok">이 컴퓨터에서 명확한 충돌을 찾지 못했습니다(누락될 수 있음)</text>
+  <text id="rlui_compat_status_found">{0}개 항목을 확인해야 합니다</text>
+  <text id="rlui_compat_not_run">아직 검사하지 않음</text>
+  <text id="rlui_compat_status_failed">검사를 사용할 수 없음</text>
+  <text id="rlui_compat_scope">이 검사는 활성화된 모드만 포함합니다. 알려진 충돌은 다른 공지를 확인하세요.</text>
+  <text id="rlui_compat_none">명확한 충돌을 찾지 못했습니다.</text>
+  <text id="rlui_compat_privacy">로그에는 실행 정보, 모드 목록, 핵심 로그만 포함되며 저장 파일은 포함되지 않습니다.</text>
+  <text id="rlui_compat_close">닫기</text>
+  <text id="rlui_compat_survey">설문 열기</text>
+  <text id="rlui_compat_pack">로그 묶기</text>
+  <text id="rlui_compat_packed">로그를 묶었습니다: {0}</text>
+  <text id="rlui_compat_pack_failed">로그 묶기 실패: {0}</text>
+  <text id="rlui_compat_survey_failed">설문 링크를 열 수 없습니다.</text>
+  <text id="rlui_compat_error_title">기술 오류 감지</text>
+  <text id="rlui_compat_error_conflict">다른 모드가 원인일 가능성(모드 충돌)</text>
+  <text id="rlui_compat_error_self">이 모드의 문제일 가능성</text>
+  <text id="rlui_compat_error_primary">주요 모드: {0}</text>
+  <text id="rlui_compat_error_note">이번 플레이를 계속하지 마세요. "로그 묶기"를 누르고 바탕 화면의 압축 파일을 설문에 제출하세요.</text>
+  <text id="rlui_compat_reminder_survey">먼저 "로그 묶기"를 누른 뒤 바탕 화면의 압축 파일을 설문에 업로드하세요.</text>
+  <text id="rlui_compat_reminder_tip">제보해 주셔서 감사합니다. 로그에는 실행 정보만 포함되며 저장 파일은 포함되지 않습니다.</text>
+  <text id="rlui_preset_filtered_title">호환성 알림</text>
+  <text id="rlui_preset_filtered_body">다음 모드의 이상체 데이터가 불완전하여 시작 무작위 이상체에서 제외되었습니다:&#10;{0}</text>
+  <text id="rlui_confirm">확인</text>
+  <text id="rlui_preset_filtered_equipment_body">다음 모드의 장비 데이터가 불완전하여 시작 무작위 장비에서 제외되었습니다:&#10;{0}</text>
+</localize>

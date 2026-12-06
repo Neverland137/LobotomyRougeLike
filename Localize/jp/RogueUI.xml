@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="rlui_mood_rage">激怒</text>
+  <text id="rlui_mood_anger">怒り</text>
+  <text id="rlui_mood_peace">平穏</text>
+  <text id="rlui_mood_leisure">悠遊</text>
+  <text id="rlui_mood_rage_desc">融解4で惨白の黄昏または紫の真夜中を生成する。試練が強化され、勝利報酬はワンダー300、さらに90%の確率でレベル2ミーム3つから2つ、10%の確率でレベル3ミーム2つから1つを選べる。</text>
+  <text id="rlui_mood_anger_desc">融解4で惨白の黄昏または紫の真夜中を生成する。勝利報酬はワンダー200、さらにランダムなレベル2ミーム3つから1つを選べる。</text>
+  <text id="rlui_mood_peace_desc">その日は試練が生成されない。その日に獲得する独立PEboxが200%になる。</text>
+  <text id="rlui_mood_leisure_desc">その日は試練が生成されない。融解5でショップが開く時、同時にアクシオムも開く。</text>
+  <text id="rlui_mood_prompt">その日の感情を選択してください。選択が完了するまでゲームは停止します。</text>
+  <text id="rlui_setup_replace_prompt">現在の探索を置き換えますか？</text>
+  <text id="rlui_setup_seed_prompt">支部を探索
+シード(空欄可)</text>
+  <text id="rlui_setup_replace">本プレイの置き換えを確認</text>
+  <text id="rlui_setup_go">支部へ向かう</text>
+  <text id="rlui_close">閉じる</text>
+  <text id="rlui_return_title">タイトルへ戻る</text>
+  <text id="rlui_error_technical">操作が失敗したため探索を一時停止しました。
+セーブデータは保存されています。
+詳細は対象のログを参照してください。</text>
+  <text id="rlui_minister_fallback">セフィラ同行システム</text>
+  <text id="rlui_shop">ショップ</text>
+  <text id="rlui_axiom">アクシオム</text>
+  <text id="rlui_furnace">炉</text>
+  <text id="rlui_furnace_holder">所持者：</text>
+  <text id="rlui_unknown_department">不明な部門</text>
+  <text id="rlui_exit">退出</text>
+  <text id="rlui_none">N/A</text>
+  <text id="rlui_shop_open">ショップが開きました。ワンダーを使ってアイテムを購入できます。</text>
+  <text id="rlui_axiom_open">アクシオムが開きました。</text>
+  <text id="rlui_shop_bought">(購入済み)</text>
+  <text id="rlui_shop_inspiration">インスピレーション(未実装)</text>
+  <text id="rlui_urgent_task">緊急任務：アブノーマリティ脱走</text>
+  <text id="rlui_task_failed"> 失敗</text>
+  <text id="rlui_task_timeout">タイムアウト</text>
+  <text id="rlui_task_seconds">秒</text>
+  <text id="rlui_urgent_started">緊急任務：アブノーマリティが脱走しました。60秒以内に目標を鎮圧してください。</text>
+  <text id="rlui_urgent_failed">緊急任務失敗：アブノーマリティを制限時間内に鎮圧できませんでした。</text>
+  <text id="rlui_mood_ordeal_complete">感情試練の鎮圧が完了しました。</text>
+  <text id="rlui_ordeal_reward">試練の鎮圧が完了し、ワンダーを150獲得しました。</text>
+  <text id="rlui_omen_done">前兆：完了</text>
+  <text id="rlui_omen_active">前兆：真夜中の爪牙を撃破</text>
+  <text id="rlui_binah_support">Binah支援</text>
+  <text id="rlui_binah_submit">Binahに提出</text>
+  <text id="rlui_result_success">探索成功</text>
+  <text id="rlui_result_failure">探索失敗</text>
+  <text id="rlui_result_geburah">戦意高揚</text>
+  <text id="rlui_result_hokma">沈黙の残響</text>
+  <text id="rlui_result_binah">都市はどこへ</text>
+  <text id="rlui_result_seed">シード：</text>
+  <text id="rlui_result_meta">難易度：{0}    同行セフィラ：{1}    完了日数：{2}</text>
+  <text id="rlui_result_lob">LOB：{0}</text>
+  <text id="rlui_result_wonder">ワンダー：{0}</text>
+  <text id="rlui_result_memes">ミーム：{0}</text>
+  <text id="rlui_result_employees">エージェント：{0}</text>
+  <text id="rlui_result_equipment">装備：{0}</text>
+  <text id="rlui_result_damage">ダメージ：{0}</text>
+  <text id="rlui_announcement">お知らせ</text>
+  <text id="rlui_ann_offline_title">オンラインお知らせは現在利用できません</text>
+  <text id="rlui_ann_offline_body">現在オンラインお知らせを取得できません。ネットワークを確認するか、しばらくしてから再試行してください。</text>
+  <text id="rlui_ann_offline_state">オフライン状態</text>
+  <text id="rlui_ann_empty_title">オンラインお知らせはありません</text>
+  <text id="rlui_ann_empty_body">現在表示できるお知らせはありません。</text>
+  <text id="rlui_ann_center">お知らせセンター</text>
+  <text id="rlui_ann_link">リンクを開く</text>
+  <text id="rlui_ann_online_manifest">オンラインリストを更新しました</text>
+  <text id="rlui_ann_cache_manifest">キャッシュリストを使用</text>
+  <text id="rlui_ann_online">オンラインお知らせ</text>
+  <text id="rlui_ann_cache">キャッシュお知らせ</text>
+  <text id="rlui_update_title">MODアップデート</text>
+  <text id="rlui_update_found">新しいバージョンを検出</text>
+  <text id="rlui_update_get_package">リリースリストから更新パッケージを取得してください。</text>
+  <text id="rlui_update_preparing">アップデートを準備中……</text>
+  <text id="rlui_update_running">MODを更新中</text>
+  <text id="rlui_update_downloading">ダウンロード中……</text>
+  <text id="rlui_update_download_progress">ダウンロード進捗 {0}%</text>
+  <text id="rlui_update_progress">アップデート進捗：{0}</text>
+  <text id="rlui_update_failed">アップデート失敗</text>
+  <text id="rlui_update_invalid_url">アップデート先のURLが無効です。</text>
+  <text id="rlui_update_download_failed">ダウンロード失敗：{0}</text>
+  <text id="rlui_update_size_failed">パッケージサイズの検証に失敗</text>
+  <text id="rlui_update_hash_failed">SHA256検証に失敗</text>
+  <text id="rlui_update_no_key">配布パッケージに署名がありますが、クライアントに公開鍵が設定されていません</text>
+  <text id="rlui_update_signature_failed">RSA-SHA256署名の検証に失敗</text>
+  <text id="rlui_update_verified">検証に成功しました。外部アップデータに引き渡す準備をしています……</text>
+  <text id="rlui_update_no_updater">外部アップデータが利用できません</text>
+  <text id="rlui_update_old_unchanged">{0} 旧バージョンは変更されていません。</text>
+  <text id="rlui_link">リンク</text>
+  <text id="rlui_update_confirm">アップデートを確認</text>
+  <text id="rlui_update_skip">アップデートをスキップ
+しnexusリンクをコピー</text>
+  <text id="rlui_update_later">後で更新</text>
+  <text id="rlui_update_generic">MODを更新</text>
+  <text id="rlui_grade_format">{0} - {1}</text>
+  <text id="rlui_difficulty_0">ZAYIN</text>
+  <text id="rlui_difficulty_1">TETH</text>
+  <text id="rlui_difficulty_2">HE</text>
+  <text id="rlui_difficulty_3">WAW</text>
+  <text id="rlui_difficulty_4">ALEPH</text>
+  <text id="rlui_difficulty_letter_0">ז</text>
+  <text id="rlui_difficulty_letter_1">ט</text>
+  <text id="rlui_difficulty_letter_2">ה</text>
+  <text id="rlui_difficulty_letter_3">ו</text>
+  <text id="rlui_difficulty_letter_4">א</text>
+  <text id="rlui_minister_malkuth">MALKUTH</text>
+  <text id="rlui_minister_yesod">YESOD</text>
+  <text id="rlui_minister_hod">HOD</text>
+  <text id="rlui_minister_netzach">NETZACH</text>
+  <text id="rlui_tutorial_0">脳葉ローグライクへようこそ！作者のykmtです。
+友人がクローズドテストで大きく変わったゲームに途方に暮れていたので……
+急遽ゲーム内MODチュートリアルを追加することにしました、へへ。さあ始めましょう！</text>
+  <text id="rlui_tutorial_1">ホーム画面の「探索開始」ボタンをクリックすると、MODの開始画面が表示されます。</text>
+  <text id="rlui_tutorial_2">ここには現在の難易度と、難易度の具体的な効果が表示されます。</text>
+  <text id="rlui_tutorial_3">あなたは実習主管として、セフィラを1人連れてL社支部へ向かうことができます。
+ここにセフィラと対応する効果が表示されます。</text>
+  <text id="rlui_tutorial_4">ここはシードです。ほとんどの場合あまり役に立ちません。
+ただし、同じプレイを繰り返し体験したい場合は、このプレイのシードを控えてここに入力してください。
+右側の小さなボタンはペーストボタンです。きっと気に入るはずです。</text>
+  <text id="rlui_tutorial_5">プレイごとに装備とアブノーマリティの状況は異なります。管理を始める前にしっかり確認することを心からおすすめします。</text>
+  <text id="rlui_tutorial_6">管理を始める時、その日の「感情」を選ぶ必要があります。感情ごとに効果が異なるので、よく確認してくださいね。</text>
+  <text id="rlui_tutorial_7">良い知らせ：支部のエンケファリン要求は高くなく、収容ユニットは融解せず、作業速度は超高速です。しかも融解レベル7になると強制的に退勤させられます。
+どうです？これは実習主管のために申請した福利ですよ。</text>
+  <text id="rlui_tutorial_8">ただし、融解レベルが1つ進むごとにランダムイベントが1回発生します。
+アブノーマリティが突然脱走したり、発狂したエージェントが扉をこじ開けたり、あるいは最高の、本部からのランダム任務だったり。</text>
+  <text id="rlui_tutorial_9">心配しないでください。アブノーマリティを倒すか任務を完了すれば報酬が得られます。
+装備、エージェント、LOBポイント、あるいは特別な「ミーム」と「ワンダー」。</text>
+  <text id="rlui_tutorial_10">ミームは強化を提供するアイテムで、効果は多種多様です。「ワンダー」は支部のハードカレンシーです。
+escを押すとここで獲得済みのミームとワンダーの数を確認できます。
+あ、リスタートはどこかって？ごめんなさい、削除しました。支部ではリスタート禁止です。</text>
+  <text id="rlui_tutorial_11">あ、リスタートはどこかって？ごめんなさい、削除しました。支部ではリスタート禁止です。</text>
+  <text id="rlui_tutorial_12">驚かないでください。支部の情報部はあまり力になれません。ゲームを始めるたびに、アブノーマリティの情報を最初から解放する必要があります。
+ただし、アブノーマリティの情報を完全に解放すると、良い報酬が得られます。</text>
+  <text id="rlui_tutorial_13">この緑の枠が見えますか？情報を完全に解放すると表示され、このアブノーマリティのカウンターが0になった後、即座に1に戻すことができます。1日1回のチャンスがあります。
+さらに、アブノーマリティのレベルに応じてLOBポイントとワンダーの報酬が得られ、エージェントのステータスも上昇します。</text>
+  <text id="rlui_tutorial_14">融解レベルを5に進めると、「ショップ」または「アクシオム」が開きます。</text>
+  <text id="rlui_tutorial_15">ここはショップです。ワンダーを消費してミームを購入できます。
+ミームをクリックすると、その詳細な効果と価格が表示されます。
+ワンダーを消費してショップを更新することもできますが、更新できる回数は多くありません。</text>
+  <text id="rlui_tutorial_16">ここは「アクシオム」です。収容しているW級とA級アブノーマリティが多い時だけ出現します。
+通常、ショップとは排他的で、こちらが開くとショップは開けません。
+アブノーマリティとミームを交換できます。あの赤い矢印をクリックすると、収容しているアブノーマリティが消えますよ。</text>
+  <text id="rlui_tutorial_17">ここは炉です。解放条件はなく、いつでも使用できます。
+ええと……説明がかなり長くなります。機能が多すぎるので。聞きますか？</text>
+  <text id="rlui_tutorial_18">チュートリアルシステムに選択肢は付けていません、ははは、選べませんよ！</text>
+  <text id="rlui_tutorial_19">炉にミームを投入できます。
+画像のようにミームを1つだけ投入すると、炉は「再鋳造」モードになります。
+炉をクリックすると、あなたのミームが同レベルのランダムな別のミームに変わります。</text>
+  <text id="rlui_tutorial_20">まずミームを1つ投入し、次に別のものを投入すると……A級武器、A級防具、同レベルのミーム……
+炉は「彫琢」モードになります。
+炉をクリックすると、2つを1つに合成し、あなたのミームがより高レベルのランダムなミームになります。</text>
+  <text id="rlui_tutorial_21">呪いミームを投入した場合、炉は「燃焼」モードになり、厄介な呪いを灰に変えてくれます！</text>
+  <text id="rlui_tutorial_22">ただし、炉は暴発することがあります……暴発なんて絶対に見たくないでしょう。
+ここには大成功確率、成功確率、暴発確率が表示されます。</text>
+  <text id="rlui_tutorial_23">ワンダーを投入することで、暴発確率を下げたり、大成功確率を上げたりできます。</text>
+  <text id="rlui_tutorial_24">これで、この日を楽に乗り越えられるようになりました。
+実習主管の学習成果を確認するため、35日目が来ると、1人のセフィラが現れてあなたと戦います。
+また、さまざまな条件を達成して異なる結末ルートに入るために、よく観察するのもよいでしょう。</text>
+  <text id="rlui_tutorial_25">楽しんでください！</text>
+  <text id="rlui_compat_title">互換性チェック（ベータ版）</text>
+  <text id="rlui_compat_status_ok">明確な競合は見つかりませんでした（見落とす可能性があります）</text>
+  <text id="rlui_compat_status_found">{0} 件の注意項目があります</text>
+  <text id="rlui_compat_not_run">未チェック</text>
+  <text id="rlui_compat_status_failed">チェックを利用できません</text>
+  <text id="rlui_compat_scope">このチェックは有効なMODのみを対象としています。既知の競合は他の告知を確認してください。</text>
+  <text id="rlui_compat_none">明確な競合は見つかりませんでした。</text>
+  <text id="rlui_compat_privacy">ログには実行情報、MOD一覧、主要ログのみ含まれ、セーブデータは含まれません。</text>
+  <text id="rlui_compat_close">閉じる</text>
+  <text id="rlui_compat_survey">アンケートを開く</text>
+  <text id="rlui_compat_pack">ログをまとめる</text>
+  <text id="rlui_compat_packed">ログを出力しました：{0}</text>
+  <text id="rlui_compat_pack_failed">ログの出力に失敗しました：{0}</text>
+  <text id="rlui_compat_survey_failed">アンケートリンクを開けませんでした。</text>
+  <text id="rlui_compat_error_title">技術エラーを検出しました</text>
+  <text id="rlui_compat_error_conflict">他のMODが原因の可能性（MOD競合）</text>
+  <text id="rlui_compat_error_self">本MODの問題の可能性</text>
+  <text id="rlui_compat_error_primary">主なMOD：{0}</text>
+  <text id="rlui_compat_error_note">このプレイを続けないでください。「ログをまとめる」を押し、デスクトップの圧縮ファイルをアンケートに添付してください。</text>
+  <text id="rlui_compat_reminder_survey">先に「ログをまとめる」を押し、デスクトップの圧縮ファイルをアンケートにアップロードしてください。</text>
+  <text id="rlui_compat_reminder_tip">ご報告ありがとうございます。ログには実行情報のみ含まれ、セーブデータは含まれません。</text>
+  <text id="rlui_preset_filtered_title">互換性のお知らせ</text>
+  <text id="rlui_preset_filtered_body">以下のMODは異想体データが不完全なため、開始時のランダム異想体から除外されました：&#10;{0}</text>
+  <text id="rlui_confirm">確認</text>
+  <text id="rlui_preset_filtered_equipment_body">以下のMODは装備データが不完全なため、開始時のランダム装備から除外されました：&#10;{0}</text>
+</localize>

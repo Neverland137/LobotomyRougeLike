@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="Rouge_Title_Start_Button">支部を探索</text>
+  <text id="Rouge_Title_Continue_Button">探索を続ける</text>
+  <text id="Rouge_EscapeUI_MemeScene">ミームを見る</text>
+  <text id="ResultScreen_Title">今日のまとめ</text>
+  <text id="ResultScreen_Text0">獲得エージェント：</text>
+  <text id="ResultScreen_Text1">獲得ALEPH級E.G.O.：</text>
+  <text id="ResultScreen_Text2">任務完了：</text>
+  <text id="ResultScreen_Text3">獲得ミーム：</text>
+  <text id="ResultScreen_Text4">獲得ワンダー：</text>
+  <text id="RandomEvent_Fail">この融解レベルでは今のところ対応が必要なイベントはありません。急いでエンケファリンを集めてください。</text>
+  <text id="RandomEvent_SuppressHE">HE級アブノーマリティが1体収容違反を起こしました。収容施設の修復に60秒必要です。
+それまでに鎮圧を完了していただければ、ミームとワンダーを報酬として提供します。</text>
+  <text id="RandomEvent_SuppressWAW">WAW級アブノーマリティが1体収容違反を起こしました。収容施設の修復に120秒必要です。
+それまでに鎮圧を完了していただければ、高級ミームとより多くのワンダーを報酬として提供します。</text>
+  <text id="RandomEvent_PanicAgent">精神が崩壊し、徘徊しているエージェントを1名発見しました。
+そのまま処刑することも、正気に戻して仲間に加えることもできます。</text>
+  <text id="RandomEvent_MissionStart">本部から追加任務が発令されました。任務の詳細は右上を確認してください。</text>
+  <text id="RandomEvent_MissionStart_Level3">本部から極めて困難な追加任務が発令されました。無理はなさらないでください。</text>
+  <text id="RandomEvent_MissionEnd">報酬を選択してください。</text>
+  <text id="RandomEvent_AwardEnd">報酬を配布しました。この日を終了した後に受け取ってください。</text>
+  <text id="RandomAward_GetEquipment">研究開発部の協力により、追加でE.G.O.を獲得しました：</text>
+  <text id="RandomAward_GetEquipment_Fail">研究開発部によるE.G.O.抽出の試みは失敗しました。</text>
+  <text id="RandomAward_GetAgent">他の支部からエージェントが到着しました。獲得エージェント：</text>
+  <text id="RandomAward_GetLOB">本部から人材育成マニュアルが配布され、LOBポイントを獲得しました。LOB+</text>
+  <text id="RandomAward_GetWonder">散逸した思考がぶつかり合い、インスピレーションが生まれ、ワンダーを獲得しました。ワンダー+</text>
+  <text id="RandomAward_GetMeme">儚いインスピレーションが組み合わさって1つになり、ミームを獲得しました：</text>
+  <text id="RandomAward_GetMeme_Fail">インスピレーションは一瞬で消え、機会を掴めませんでした。</text>
+  <text id="RougeLikeMission">ランダム任務</text>
+  <text id="RougeLikeMissionLevel_1">レベル1任務</text>
+  <text id="RougeLikeMissionLevel_2">レベル2任務</text>
+  <text id="RougeLikeMissionLevel_3">レベル3任務</text>
+  <text id="RougeLikeMissionText_E10">エンケファリン収集</text>
+  <text id="RougeLikeMissionText_E23">HE級アブノーマリティの鎮圧</text>
+  <text id="RougeLikeMissionText_E24">WAW級アブノーマリティの鎮圧</text>
+  <text id="RougeLikeMissionText_E25">ALEPH級アブノーマリティの鎮圧</text>
+  <text id="RougeLikeMissionText_E30">作業を行う</text>
+  <text id="RougeLikeMissionText_E40">観察情報を解放</text>
+  <text id="RougeLikeAwardText_Equipment1">HE級/WAW級E.G.O</text>
+  <text id="RougeLikeAwardText_Equipment2">WAW級/ALEPH級E.G.O</text>
+  <text id="RougeLikeAwardText_Agent1">経験豊富なエージェント</text>
+  <text id="RougeLikeAwardText_Agent2">非常に経験豊富なエージェント</text>
+  <text id="RougeLikeAwardText_LOB1">少しのLOBポイント</text>
+  <text id="RougeLikeAwardText_LOB2">大量のLOBポイント</text>
+  <text id="RougeLikeAwardText_Wonder1">少しのワンダー</text>
+  <text id="RougeLikeAwardText_Wonder2">大量のワンダー</text>
+  <text id="RougeLikeAwardText_Meme1">低級ミーム</text>
+  <text id="RougeLikeAwardText_Meme2">高級ミーム</text>
+  <text id="RougeLikeAwardTooltip_Equipment1">30%の確率でHE級E.G.O.を1つ、70%の確率でWAW級E.G.O.を1つ獲得する。</text>
+  <text id="RougeLikeAwardTooltip_Equipment2">50%の確率でWAW級E.G.O.を1つ、50%の確率でALEPH級E.G.O.を1つ獲得する。</text>
+  <text id="RougeLikeAwardTooltip_Agent1">各ステータスが90～100のエージェントを1名獲得する。</text>
+  <text id="RougeLikeAwardTooltip_Agent2">4つのステータスがすべて130のエージェントを1名獲得する。</text>
+  <text id="RougeLikeAwardTooltip_LOB1">LOBポイントを30獲得する。</text>
+  <text id="RougeLikeAwardTooltip_LOB2">LOBポイントを50獲得する。</text>
+  <text id="RougeLikeAwardTooltip_Wonder1">基礎ワンダーを70獲得する。現在の獲得倍率の影響を受ける。</text>
+  <text id="RougeLikeAwardTooltip_Wonder2">基礎ワンダーを150獲得する。現在の獲得倍率の影響を受ける。</text>
+  <text id="RougeLikeAwardTooltip_Meme1">70%の確率でレベル1ミームを1つ、30%の確率でレベル2ミームを1つ獲得する。</text>
+  <text id="RougeLikeAwardTooltip_Meme2">レベル2ミームを1つ獲得する。</text>
+  <text id="Meme_ExitButton">ページを閉じる</text>
+  <text id="Meme_Wonder">ワンダー</text>
+  <text id="Shop_ExitButton">ショップを出る</text>
+  <text id="Shop_Buy">購入：</text>
+  <text id="Shop_Refresh">更新：</text>
+  <text id="Furnace_ExitButton">炉を出る</text>
+  <text id="Furnace_InputMeme">ミームを入れてください</text>
+  <text id="Furnace_InputMemeGrade1">レベル1</text>
+  <text id="Furnace_InputMemeGrade2">レベル2</text>
+  <text id="Furnace_InputMemeGrade3">レベル3</text>
+  <text id="s1ui_seed_label">シード：</text>
+  <text id="s1ui_minister_malkuth_effect">【+】制御効率化：エージェントの移動速度と攻撃速度+20%。
+【-】心身消耗：獲得する独立PEBOX-10%。</text>
+  <text id="s1ui_minister_yesod_effect">【+】情報伝達：あるアブノーマリティの詳細情報が完全に解放された時、詳細情報が未完全解放の収容済みアブノーマリティを3体選び、それぞれの任意の詳細情報を1つランダムに解放する。
+【-】張り詰めた神経：社内でレベル2以上の警報が鳴った時、即座にレベル1ミームを1つ破壊する。この効果は1日に1回のみ発動する。</text>
+  <text id="s1ui_minister_hod_effect">【+】研修計画：初期エージェントを3名追加で獲得する。
+【-】密告者：すべてのパニック状態のエージェントのパニック種類を強制的に慎重パニックに変更する。慎重パニックの自殺カウントダウンが30～59秒から20秒に短縮されるが、自殺時に精神ダメージを与えなくなる。</text>
+  <text id="s1ui_minister_netzach_effect">【+】警備強化：廊下の再生リアクター効率が部署メイン休憩室の再生リアクター効率の75%になる。
+【-】思考混乱：獲得するワンダー-10%。</text>
+  <text id="s1ui_difficulty_01_effect">· エンケファリン上限-75%
+· 作業速度+200%
+· 装備抽出に必要な独立PEBOX-25%
+</text>
+  <text id="s1ui_difficulty_02_effect">· ショップ商品価格+10%</text>
+  <text id="s1ui_difficulty_03_effect">· 装備抽出に必要な独立PEBOX-15%
+· ショップ商品価格+10%</text>
+  <text id="s1ui_difficulty_04_effect">· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-15%
+· ショップ商品価格+10%</text>
+  <text id="s1ui_difficulty_05_effect">· エージェントが受けるダメージ+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-15%
+· ショップ商品価格+10%</text>
+  <text id="s1ui_difficulty_06_effect">· エージェントが受けるダメージ+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-15%
+· ショップ商品価格+10%
+· 炉の暴発確率+5%、成功確率-5%</text>
+  <text id="s1ui_difficulty_07_effect">· エージェントが受けるダメージ+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-15%
+· ショップ商品価格+10%
+· 炉の暴発確率+5%、成功確率-5%
+· 「アクシオム」交換枠-1</text>
+  <text id="s1ui_difficulty_08_effect">· エージェントが受けるダメージ+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+10%
+· 炉の暴発確率+5%、成功確率-5%
+· 「アクシオム」交換枠-1</text>
+  <text id="s1ui_difficulty_09_effect">· エージェントが受けるダメージ+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+炉の暴発確率+5%、成功確率-5%
+「アクシオム」交換枠-1</text>
+  <text id="s1ui_difficulty_10_effect">· エージェントが受けるダメージ+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+· 炉の暴発確率+15%、成功確率-10%、大成功確率-5%、ワンダー投入により最低でも暴発確率を10%まで下げられる
+· 「アクシオム」交換枠-1</text>
+  <text id="s1ui_difficulty_11_effect">· エージェントが受けるダメージ+20%
+· アブノーマリティ、試練、セフィラのHPとHP上限+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+· 炉の暴発確率+15%、成功確率-10%、大成功確率-5%、ワンダー投入により最低でも暴発確率を10%まで下げられる
+· 「アクシオム」交換枠-1</text>
+  <text id="s1ui_difficulty_12_effect">· 初期エージェント数-2
+· エージェントが受けるダメージ+20%
+· アブノーマリティ、試練、セフィラのHPとHP上限+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+· 炉の暴発確率+15%、成功確率-10%、大成功確率-5%、ワンダー投入により最低でも暴発確率を10%まで下げられる
+· 「アクシオム」交換枠-1</text>
+  <text id="s1ui_difficulty_13_effect">· 初期エージェント数-2
+· エージェントが受けるダメージ+20%
+· アブノーマリティ、試練、セフィラのHPとHP上限+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+· 炉の暴発確率+15%、成功確率-10%、大成功確率-5%、ワンダー投入により最低でも暴発確率を10%まで下げられる
+· 「アクシオム」交換枠-2</text>
+  <text id="s1ui_difficulty_14_effect">· 初期エージェント数-4
+· エージェントが受けるダメージ+20%
+· アブノーマリティ、試練、セフィラのHPとHP上限+20%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+· 炉の暴発確率+15%、成功確率-10%、大成功確率-5%、ワンダー投入により最低でも暴発確率を10%まで下げられる
+· 「アクシオム」交換枠-2</text>
+  <text id="s1ui_difficulty_15_effect">· 初期エージェント数-4
+· エージェントが受けるダメージ+30%
+· アブノーマリティ、試練、セフィラのHPとHP上限+30%
+· ショップでレベル1ミームが出現する確率+10%、レベル2ミーム-10%
+· 装備抽出に必要な独立PEBOX-0%
+· ショップ商品価格+20%
+· 炉の暴発確率+15%、成功確率-10%、大成功確率-5%、ワンダー投入により最低でも暴発確率を10%まで下げられる
+· 「アクシオム」交換枠-2</text>
+  <text id="s1ui_start">出発</text>
+  <text id="s1ui_start_replace">置き換えを確認</text>
+  <text id="s1ui_start_unavailable">未開放</text>
+  <text id="rlui_meme_dice4">四面ダイスの結果は{0}。</text>
+  <text id="rlui_meme_dice6">六面ダイスの結果は{0}。</text>
+  <text id="rlui_meme_dice8">八面ダイスの結果は{0}。</text>
+  <text id="rlui_meme_roulette_blank">ロシアンルーレットの結果は空砲。</text>
+  <text id="rlui_meme_roulette_hit">ロシアンルーレットの結果は実弾。</text>
+  <text id="rlui_meme_bone_destroyed">骨格再構築は破壊され、全エージェントの永続ステータスが2倍になった。</text>
+  <text id="Rouge_Title_Tutorial_Button">チュートリアルを見る</text>
+  <text id="rlui_tutorial_author">ykmt</text>
+  <text id="Rouge_Title_Compat_Button">互換性チェック</text>
+</localize>

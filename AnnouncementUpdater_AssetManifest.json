@@ -1,0 +1,11 @@
+{
+  "featureId": "S1-R11-ANNOUNCEMENT-UPDATER-V1",
+  "status": "PLANNED",
+  "assets": [
+    {"id":"announcement.ui.bundle","source":"D:/Unity工程/肉鸽UI/ExportedAssetBundles/AnnouncementUI/announcementpage.assetbundle","target":"AssetsBundle/announcementpage.assetbundle","xmlReference":"AnnouncementPanel -> AnnouncementPage.prefab","forbidPaths":["src","build","AIHELP"]},
+    {"id":"update.ui.bundle","source":"D:/Unity工程/肉鸽UI/ExportedAssetBundles/UpdateUI/updatepage.assetbundle","target":"AssetsBundle/updatepage.assetbundle","xmlReference":"AnnouncementPanel -> UpdatePage.prefab","forbidPaths":["src","build","AIHELP"]},
+    {"id":"announcement.button","source":"E:/Steam/steamapps/common/LobotomyCorp/脑叶编程项目/脑叶肉鸽AI工作区/肉鸽素材暂存/UI/公告按钮.png","target":"Sprite/announcement_button.png","xmlReference":"AnnouncementEntry -> announcement icon Image","forbidPaths":["remote-script","old-button"]},
+    {"id":"updater.exe","source":"Mods/LobotomyRougeLike/Updater/LobotomyRougeLikeUpdater.exe","target":"Updater/LobotomyRougeLikeUpdater.exe","xmlReference":"AnnouncementUpdateBridge -> temp updater copy","forbidPaths":["Assembly-CSharp.dll","other BaseMods"]},
+    {"id":"channel.json","source":"PENDING_CDN_PUBLISH_OUTPUT","target":"remote:/roguelike/channel.json","xmlReference":"AnnouncementEndpoint.ManifestUrl","forbidPaths":["http:// if production HTTPS is required"]}
+  ]
+}

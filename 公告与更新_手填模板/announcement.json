@@ -1,0 +1,24 @@
+{
+  "id": "notice-001",
+  "type": "permanent",
+  "locales": [
+    {
+      "code": "cn",
+      "title": "欢迎",
+      "subtitle": "公告示例",
+      "content": [
+        { "subtitle": "公告示例" },
+        { "text": "这里填写公告正文。\n这里是第二行。" }
+      ]
+    },
+    {
+      "code": "en",
+      "title": "Welcome",
+      "subtitle": "Announcement example",
+      "content": [
+        { "subtitle": "Example" },
+        { "text": "Put the announcement body here.\nThis is the second line." }
+      ]
+    }
+  ]
+}

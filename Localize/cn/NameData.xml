@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="Rouge_Title_Start_Button">探索支部</text>
+  <text id="Rouge_Title_Continue_Button">继续探索</text>
+  <text id="Rouge_EscapeUI_MemeScene">查看模因</text>
+  <text id="ResultScreen_Title">今日总结</text>
+  <text id="ResultScreen_Text0">获得员工：</text>
+  <text id="ResultScreen_Text1">获得ALEPH级E.G.O.：</text>
+  <text id="ResultScreen_Text2">完成任务：</text>
+  <text id="ResultScreen_Text3">获得模因：</text>
+  <text id="ResultScreen_Text4">获得奇思：</text>
+  <text id="RandomEvent_Fail">这一融毁等级暂且没有需要您解决的事件，请抓紧时间收集能源。</text>
+  <text id="RandomEvent_SuppressHE">一只HE级异想体突破了收容，我需要60秒来修复收容设施。
+如果您在那之前完成镇压，我将提供模因和奇思作为奖励。</text>
+  <text id="RandomEvent_SuppressWAW">一只WAW级异想体突破了收容，我需要120秒来修复收容设施。
+如果您在那之前完成镇压，我将提供高级模因和更多奇思作为奖励。</text>
+  <text id="RandomEvent_PanicAgent">我们发现了一名神智崩溃，四处游荡的员工。
+您可以直截了当地处决他，也可以让他清醒过来，收入麾下。</text>
+  <text id="RandomEvent_MissionStart">总部发布了额外任务，任务详情请查看右上角。</text>
+  <text id="RandomEvent_MissionStart_Level3">总部发布了一项极为困难的额外任务，请您量力而行。</text>
+  <text id="RandomEvent_MissionEnd">请选择奖励。</text>
+  <text id="RandomEvent_AwardEnd">奖励已发放，请在结束这一天后查收。</text>
+  <text id="RandomAward_GetEquipment">在研发部的帮助下，我们额外获得了E.G.O.：</text>
+  <text id="RandomAward_GetEquipment_Fail">研发部提取E.G.O.的尝试失败了。</text>
+  <text id="RandomAward_GetAgent">来自其它分部的员工已抵达。获得员工：</text>
+  <text id="RandomAward_GetLOB">来自总部的人员培训手册已发放，我们获得了一些LOB点。LOB+</text>
+  <text id="RandomAward_GetWonder">逸散的思绪互相碰撞，激发出灵感，我们获得了一些奇思。奇思+</text>
+  <text id="RandomAward_GetMeme">飘忽不定的灵感互相组合，凝成一体，我们获得了模因：</text>
+  <text id="RandomAward_GetMeme_Fail">灵感稍纵即逝，我们没有抓住机会。</text>
+  <text id="RougeLikeMission">随机任务</text>
+  <text id="RougeLikeMissionLevel_1">1级任务</text>
+  <text id="RougeLikeMissionLevel_2">2级任务</text>
+  <text id="RougeLikeMissionLevel_3">3级任务</text>
+  <text id="RougeLikeMissionText_E10">收集能源</text>
+  <text id="RougeLikeMissionText_E23">镇压HE级异想体</text>
+  <text id="RougeLikeMissionText_E24">镇压WAW级异想体</text>
+  <text id="RougeLikeMissionText_E25">镇压ALEPH级异想体</text>
+  <text id="RougeLikeMissionText_E30">进行工作</text>
+  <text id="RougeLikeMissionText_E40">解锁观察信息</text>
+  <text id="RougeLikeAwardText_Equipment1">HE级/WAW级E.G.O</text>
+  <text id="RougeLikeAwardText_Equipment2">WAW级/ALEPH级E.G.O</text>
+  <text id="RougeLikeAwardText_Agent1">经验丰富的员工</text>
+  <text id="RougeLikeAwardText_Agent2">经验非常丰富的员工</text>
+  <text id="RougeLikeAwardText_LOB1">一些LOB点</text>
+  <text id="RougeLikeAwardText_LOB2">很多LOB点</text>
+  <text id="RougeLikeAwardText_Wonder1">一些奇思</text>
+  <text id="RougeLikeAwardText_Wonder2">很多奇思</text>
+  <text id="RougeLikeAwardText_Meme1">低级模因</text>
+  <text id="RougeLikeAwardText_Meme2">高级模因</text>
+  <text id="RougeLikeAwardTooltip_Equipment1">30%概率获得一件HE级E.G.O.，70%概率获得一件WAW级E.G.O.。</text>
+  <text id="RougeLikeAwardTooltip_Equipment2">50%概率获得一件WAW级E.G.O.，50%概率获得一件ALEPH级E.G.O.。</text>
+  <text id="RougeLikeAwardTooltip_Agent1">获得一个各项属性在90-100之间的员工。</text>
+  <text id="RougeLikeAwardTooltip_Agent2">获得一个四项属性均为130的员工。</text>
+  <text id="RougeLikeAwardTooltip_LOB1">获得30点LOB点。</text>
+  <text id="RougeLikeAwardTooltip_LOB2">获得50点LOB点。</text>
+  <text id="RougeLikeAwardTooltip_Wonder1">获得70基础奇思，受现有收益倍率影响。</text>
+  <text id="RougeLikeAwardTooltip_Wonder2">获得150基础奇思，受现有收益倍率影响。</text>
+  <text id="RougeLikeAwardTooltip_Meme1">70%概率获得一个1级模因，30%概率获得一个2级模因。</text>
+  <text id="RougeLikeAwardTooltip_Meme2">获得一个2级模因。</text>
+  <text id="Meme_ExitButton">关闭页面</text>
+  <text id="Meme_Wonder">奇思</text>
+  <text id="Shop_ExitButton">离开商店</text>
+  <text id="Shop_Buy">购买：</text>
+  <text id="Shop_Refresh">刷新：</text>
+  <text id="Furnace_ExitButton">退出熔炉</text>
+  <text id="Furnace_InputMeme">请放入模因</text>
+  <text id="Furnace_InputMemeGrade1">1级</text>
+  <text id="Furnace_InputMemeGrade2">2级</text>
+  <text id="Furnace_InputMemeGrade3">3级</text>
+  <text id="s1ui_seed_label">种子：</text>
+  <text id="s1ui_minister_malkuth_effect">【+】控制提效：员工的移动速度与攻击速度+20%。
+【-】劳神劳力：获得的独立PEBOX-10%。</text>
+  <text id="s1ui_minister_yesod_effect">【+】情报传递：当一个异想体的详细信息完全解锁时，选取3个详细信息未完全解锁的、已收容的随机异想体，每个异想体随机解锁1条任意详细信息。
+【-】紧绷神经：当公司内响起2级及以上的警报时，立刻摧毁1个1级模因，该效果一天仅触发1次。</text>
+  <text id="s1ui_minister_hod_effect">【+】培训计划：额外获得3个初始员工。
+【-】告密者：所有恐慌员工的恐慌类型强制修改为谨慎恐慌，谨慎恐慌的自杀倒计时由30-59秒降低到20秒，但自杀时不再造成精神伤害。</text>
+  <text id="s1ui_minister_netzach_effect">【+】安保升级：走廊的再生反应堆效率变为部门主休息室再生反应堆效率的75%。
+【-】思维混乱：获得的奇思-10%。</text>
+  <text id="s1ui_difficulty_01_effect">· 能源上限-75%
+· 工作速度+200%
+· 提取装备所需独立PEBOX-25%
+</text>
+  <text id="s1ui_difficulty_02_effect">· 商店商品价格+10%</text>
+  <text id="s1ui_difficulty_03_effect">· 提取装备所需独立PEBOX-15%
+· 商店商品价格+10%</text>
+  <text id="s1ui_difficulty_04_effect">· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-15%
+· 商店商品价格+10%</text>
+  <text id="s1ui_difficulty_05_effect">· 员工受到的伤害+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-15%
+· 商店商品价格+10%</text>
+  <text id="s1ui_difficulty_06_effect">· 员工受到的伤害+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-15%
+· 商店商品价格+10%
+· 熔炉炸炉概率+5%，成功概率-5%</text>
+  <text id="s1ui_difficulty_07_effect">· 员工受到的伤害+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-15%
+· 商店商品价格+10%
+· 熔炉炸炉概率+5%，成功概率-5%
+“异想天开”交换项-1</text>
+  <text id="s1ui_difficulty_08_effect">· 员工受到的伤害+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+10%
+· 熔炉炸炉概率+5%，成功概率-5%
+· “异想天开”交换项-1</text>
+  <text id="s1ui_difficulty_09_effect">· 员工受到的伤害+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+熔炉炸炉概率+5%，成功概率-5%
+“异想天开”交换项-1</text>
+  <text id="s1ui_difficulty_10_effect">· 员工受到的伤害+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+· 熔炉炸炉概率+15%，成功概率-10%，大成功概率-5%，通过投入奇思最低可将炸炉概率降低至10%
+· “异想天开”交换项-1</text>
+  <text id="s1ui_difficulty_11_effect">· 员工受到的伤害+20%
+· 异想体、考验与部长的血量和血量上限+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+· 熔炉炸炉概率+15%，成功概率-10%，大成功概率-5%，通过投入奇思最低可将炸炉概率降低至10%
+· “异想天开”交换项-1</text>
+  <text id="s1ui_difficulty_12_effect">· 初始员工数量-2
+· 员工受到的伤害+20%
+· 异想体、考验与部长的血量和血量上限+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+· 熔炉炸炉概率+15%，成功概率-10%，大成功概率-5%，通过投入奇思最低可将炸炉概率降低至10%
+· “异想天开”交换项-1</text>
+  <text id="s1ui_difficulty_13_effect">· 初始员工数量-2
+· 员工受到的伤害+20%
+· 异想体、考验与部长的血量和血量上限+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+· 熔炉炸炉概率+15%，成功概率-10%，大成功概率-5%，通过投入奇思最低可将炸炉概率降低至10%
+· “异想天开”交换项-2</text>
+  <text id="s1ui_difficulty_14_effect">· 初始员工数量-4
+· 员工受到的伤害+20%
+· 异想体、考验与部长的血量和血量上限+20%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+· 熔炉炸炉概率+15%，成功概率-10%，大成功概率-5%，通过投入奇思最低可将炸炉概率降低至10%
+· “异想天开”交换项-2</text>
+  <text id="s1ui_difficulty_15_effect">· 初始员工数量-4
+· 员工受到的伤害+30%
+· 异想体、考验与部长的血量和血量上限+30%
+· 商店中，刷出1级模因的概率+10%，2级模因-10%
+· 提取装备所需独立PEBOX-0%
+· 商店商品价格+20%
+· 熔炉炸炉概率+15%，成功概率-10%，大成功概率-5%，通过投入奇思最低可将炸炉概率降低至10%
+· “异想天开”交换项-2</text>
+  <text id="s1ui_start">出发</text>
+  <text id="s1ui_start_replace">确认替换</text>
+  <text id="s1ui_start_unavailable">未开放</text>
+  <text id="rlui_meme_dice4">四面骰的结果为 {0}。</text>
+  <text id="rlui_meme_dice6">六面骰的结果为 {0}。</text>
+  <text id="rlui_meme_dice8">八面骰的结果为 {0}。</text>
+  <text id="rlui_meme_roulette_blank">轮盘赌的结果是空弹。</text>
+  <text id="rlui_meme_roulette_hit">轮盘赌的结果是实弹。</text>
+  <text id="rlui_meme_bone_destroyed">骨骼重塑已摧毁，全体员工的永久属性翻倍。</text>
+
+  <text id="Rouge_Title_Tutorial_Button">查看教程</text>
+  <text id="rlui_tutorial_author">行光</text>
+  <text id="Rouge_Title_Compat_Button">兼容性检查</text>
+</localize>

@@ -1,0 +1,11 @@
+{
+  "featureId": "S1-R11-ANNOUNCEMENT-UPDATER-V1",
+  "status": "PLANNED",
+  "sourceTexts": [
+    {"id":"user.update.button","source":"用户需求2","exactText":"更新模组","target":"AnnouncementPanel.UpdateButton","status":"PLANNED"},
+    {"id":"user.defer.button","source":"用户需求2","exactText":"暂不更新","target":"AnnouncementPanel.DeferButton","status":"PLANNED"},
+    {"id":"user.announcement.types","source":"用户需求3","exactText":"更新公告、常驻公告、限时公告","target":"AnnouncementRecord.type","status":"PLANNED"},
+    {"id":"fallback.offline","source":"AI fallback","exactText":"当前无法获取在线公告；请检查网络或稍后重试。","target":"AnnouncementPanel","status":"PLANNED"}
+  ],
+  "remoteUserText": "公告正文、标题和问卷文字由 channel.json 发布时提供，当前没有用户原文，不得由 AI 擅自扩写。"
+}

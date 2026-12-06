@@ -1,0 +1,12 @@
+{
+  "id": "notice-003",
+  "title": "大标题",
+  "content": [
+    { "subtitle": "小标题1" },
+    { "text": "正文1：", "link": "https://example.com/1", "linkText": "打开链接1" },
+    { "text": "正文2：", "link": "https://example.com/2", "linkText": "打开链接2" },
+    { "subtitle": "小标题2" },
+    { "text": "正文3：", "link": "https://example.com/3", "linkText": "打开链接3" },
+    { "text": "这里也可以写没有链接的正文。\n这是下一行。" }
+  ]
+}

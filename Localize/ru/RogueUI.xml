@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localize>
+  <text id="rlui_mood_rage">Ярость</text>
+  <text id="rlui_mood_anger">Гнев</text>
+  <text id="rlui_mood_peace">Покой</text>
+  <text id="rlui_mood_leisure">Безмятежность</text>
+  <text id="rlui_mood_rage_desc">Расплавление 4 создаёт Бледные сумерки или Пурпурную полночь; испытания усилены. За победу — 300 Чудес, а также шанс 90% выбрать 2 из 3 мемов 2-го уровня и шанс 10% выбрать 1 из 2 мемов 3-го уровня.</text>
+  <text id="rlui_mood_anger_desc">Расплавление 4 создаёт Бледные сумерки или Пурпурную полночь; за победу — 200 Чудес и выбор 1 из 3 случайных мемов 2-го уровня.</text>
+  <text id="rlui_mood_peace_desc">В этот день испытания не появляются; получаемый независимый PEBOX — 200%.</text>
+  <text id="rlui_mood_leisure_desc">В этот день испытания не появляются; когда на расплавлении 5 открывается магазин, одновременно открывается «Аксиома».</text>
+  <text id="rlui_mood_prompt">Выберите настроение дня. Игра приостановлена до завершения выбора.</text>
+  <text id="rlui_setup_replace_prompt">Заменить текущее исследование?</text>
+  <text id="rlui_setup_seed_prompt">Исследовать филиал
+Сид (можно оставить пустым)</text>
+  <text id="rlui_setup_replace">Подтвердить замену забега</text>
+  <text id="rlui_setup_go">Отправиться в филиал</text>
+  <text id="rlui_close">Закрыть</text>
+  <text id="rlui_return_title">Вернуться в меню</text>
+  <text id="rlui_error_technical">Исследование приостановлено из-за ошибки операции.
+Файлы сохранения не повреждены.
+Подробности — в целевом журнале.</text>
+  <text id="rlui_minister_fallback">Система сопровождения Сефиры</text>
+  <text id="rlui_shop">Магазин</text>
+  <text id="rlui_axiom">Аксиома</text>
+  <text id="rlui_furnace">Горнило</text>
+  <text id="rlui_furnace_holder">Владелец:</text>
+  <text id="rlui_unknown_department">Неизвестный отдел</text>
+  <text id="rlui_exit">Выйти</text>
+  <text id="rlui_none">Н/Д</text>
+  <text id="rlui_shop_open">Магазин открыт. Вы можете покупать предметы за Чудеса.</text>
+  <text id="rlui_axiom_open">«Аксиома» открыта.</text>
+  <text id="rlui_shop_bought">(Куплено)</text>
+  <text id="rlui_shop_inspiration">Вдохновение (пока недоступно)</text>
+  <text id="rlui_urgent_task">Срочное задание: побег абнормальности</text>
+  <text id="rlui_task_failed"> Провал</text>
+  <text id="rlui_task_timeout">Время вышло</text>
+  <text id="rlui_task_seconds">с</text>
+  <text id="rlui_urgent_started">Срочное задание: абнормальность сбежала. Подавите цель в течение 60 секунд.</text>
+  <text id="rlui_urgent_failed">Срочное задание провалено: абнормальность не подавлена вовремя.</text>
+  <text id="rlui_mood_ordeal_complete">Испытание настроения подавлено.</text>
+  <text id="rlui_ordeal_reward">Испытание подавлено. Получено 150 Чудес.</text>
+  <text id="rlui_omen_done">Предзнаменование: выполнено</text>
+  <text id="rlui_omen_active">Предзнаменование: убить прислужников Полночи</text>
+  <text id="rlui_binah_support">Поддержка Binah</text>
+  <text id="rlui_binah_submit">Передать Binah</text>
+  <text id="rlui_result_success">Исследование успешно</text>
+  <text id="rlui_result_failure">Исследование провалено</text>
+  <text id="rlui_result_geburah">Боевой подъём</text>
+  <text id="rlui_result_hokma">Эхо тишины</text>
+  <text id="rlui_result_binah">Куда идёт Город</text>
+  <text id="rlui_result_seed">Сид:</text>
+  <text id="rlui_result_meta">Сложность: {0}    Сефира-спутник: {1}    Пройдено дней: {2}</text>
+  <text id="rlui_result_lob">LOB: {0}</text>
+  <text id="rlui_result_wonder">Чудо: {0}</text>
+  <text id="rlui_result_memes">Мемы: {0}</text>
+  <text id="rlui_result_employees">Сотрудники: {0}</text>
+  <text id="rlui_result_equipment">Снаряжение: {0}</text>
+  <text id="rlui_result_damage">Урон: {0}</text>
+  <text id="rlui_announcement">Объявления</text>
+  <text id="rlui_ann_offline_title">Онлайн-объявления недоступны</text>
+  <text id="rlui_ann_offline_body">Сейчас невозможно получить онлайн-объявления. Проверьте сеть или повторите попытку позже.</text>
+  <text id="rlui_ann_offline_state">Автономный режим</text>
+  <text id="rlui_ann_empty_title">Онлайн-объявлений нет</text>
+  <text id="rlui_ann_empty_body">Сейчас нет объявлений для отображения.</text>
+  <text id="rlui_ann_center">Центр объявлений</text>
+  <text id="rlui_ann_link">Открыть ссылку</text>
+  <text id="rlui_ann_online_manifest">Онлайн-список обновлён</text>
+  <text id="rlui_ann_cache_manifest">Используется кэшированный список</text>
+  <text id="rlui_ann_online">Онлайн-объявления</text>
+  <text id="rlui_ann_cache">Кэшированные объявления</text>
+  <text id="rlui_update_title">Обновление мода</text>
+  <text id="rlui_update_found">Найдена новая версия</text>
+  <text id="rlui_update_get_package">Получите пакет обновления из списка релизов.</text>
+  <text id="rlui_update_preparing">Подготовка обновления…</text>
+  <text id="rlui_update_running">Обновление мода</text>
+  <text id="rlui_update_downloading">Загрузка…</text>
+  <text id="rlui_update_download_progress">Загрузка: {0}%</text>
+  <text id="rlui_update_progress">Ход обновления: {0}</text>
+  <text id="rlui_update_failed">Обновление не удалось</text>
+  <text id="rlui_update_invalid_url">Неверный адрес обновления.</text>
+  <text id="rlui_update_download_failed">Ошибка загрузки: {0}</text>
+  <text id="rlui_update_size_failed">Проверка размера пакета не пройдена</text>
+  <text id="rlui_update_hash_failed">Проверка SHA256 не пройдена</text>
+  <text id="rlui_update_no_key">Пакет релиза подписан, но в клиенте не настроен открытый ключ</text>
+  <text id="rlui_update_signature_failed">Проверка подписи RSA-SHA256 не пройдена</text>
+  <text id="rlui_update_verified">Проверка пройдена, передача внешнему обновщику…</text>
+  <text id="rlui_update_no_updater">Внешний обновщик недоступен</text>
+  <text id="rlui_update_old_unchanged">{0} старая версия не изменена.</text>
+  <text id="rlui_link">Ссылка</text>
+  <text id="rlui_update_confirm">Подтвердить обновление</text>
+  <text id="rlui_update_skip">Пропустить обновление
+и скопировать ссылку Nexus</text>
+  <text id="rlui_update_later">Позже</text>
+  <text id="rlui_update_generic">Обновить мод</text>
+  <text id="rlui_grade_format">{0} - {1}</text>
+  <text id="rlui_difficulty_0">ZAYIN</text>
+  <text id="rlui_difficulty_1">TETH</text>
+  <text id="rlui_difficulty_2">HE</text>
+  <text id="rlui_difficulty_3">WAW</text>
+  <text id="rlui_difficulty_4">ALEPH</text>
+  <text id="rlui_difficulty_letter_0">ז</text>
+  <text id="rlui_difficulty_letter_1">ט</text>
+  <text id="rlui_difficulty_letter_2">ה</text>
+  <text id="rlui_difficulty_letter_3">ו</text>
+  <text id="rlui_difficulty_letter_4">א</text>
+  <text id="rlui_minister_malkuth">MALKUTH</text>
+  <text id="rlui_minister_yesod">YESOD</text>
+  <text id="rlui_minister_hod">HOD</text>
+  <text id="rlui_minister_netzach">NETZACH</text>
+  <text id="rlui_tutorial_0">Добро пожаловать в Lobotomy Roguelike! Я автор, ykmt.
+Когда друзья помогали с закрытым тестом, они растерялись перед сильно изменившейся игрой…
+Поэтому я решил временно добавить внутриигровое обучение по моду, хе-хе. Давайте начнём!</text>
+  <text id="rlui_tutorial_1">Нажмите кнопку «Исследовать филиал» на главной странице — откроется стартовый экран мода.</text>
+  <text id="rlui_tutorial_2">Здесь показаны текущая сложность и её конкретные эффекты.</text>
+  <text id="rlui_tutorial_3">Как управляющий-стажёр, вы можете взять с собой одну Сефиру в филиал компании L.
+Здесь показаны Сефира и её эффекты.</text>
+  <text id="rlui_tutorial_4">Здесь сид — в большинстве случаев он бесполезен.
+Но если вы хотите пережить один и тот же забег снова, запишите сид и введите его здесь.
+Маленькая кнопка справа — вставка, она вам понравится.</text>
+  <text id="rlui_tutorial_5">Снаряжение и абнормальности в каждом забеге разные. Искренне советую внимательно всё изучить перед началом управления.</text>
+  <text id="rlui_tutorial_6">В начале управления нужно выбрать «настроение» дня. У разных настроений разные эффекты — обязательно проверяйте.</text>
+  <text id="rlui_tutorial_7">Хорошая новость: в филиале небольшие требования по энергии, камеры содержания не расплавляются, работа идёт очень быстро, а на 7-м уровне расплавления вас принудительно отправят домой.
+Ну как? Это льготы, которые я выбил для управляющих-стажёров.</text>
+  <text id="rlui_tutorial_8">Однако с каждым новым уровнем расплавления происходит случайное событие.
+Абнормальность внезапно сбегает, обезумевший сотрудник ломает дверь — или, что лучше всего, случайное задание из штаб-квартиры.</text>
+  <text id="rlui_tutorial_9">Не волнуйтесь: победив абнормальность или выполнив задание, вы получите награду.
+Снаряжение, сотрудников, очки LOB или, что особенно ценно, «мемы» и «Чудеса».</text>
+  <text id="rlui_tutorial_10">Мемы — это предметы, дающие бонусы, с самыми разными эффектами. «Чудеса» же — твёрдая валюта филиала.
+Нажмите Esc и здесь посмотрите свои мемы и количество Чудес.
+А, вы про перезапуск? Извините, его вырезали. В филиале перезапуск запрещён.</text>
+  <text id="rlui_tutorial_11">А, вы про перезапуск? Извините, его вырезали. В филиале перезапуск запрещён.</text>
+  <text id="rlui_tutorial_12">Не удивляйтесь: Отдел информации филиала не слишком силён, поэтому в каждом забеге информацию об абнормальностях приходится открывать с нуля.
+Но за полное открытие информации вы получите неплохую награду.</text>
+  <text id="rlui_tutorial_13">Видите эту зелёную рамку? Она появится после полного открытия информации и позволит сразу восстановить счётчик абнормальности до 1 после его обнуления — один раз в день.
+Кроме того, за класс абнормальности вы получите очки LOB и Чудеса, а характеристики сотрудников вырастут.</text>
+  <text id="rlui_tutorial_14">Когда уровень расплавления достигает 5-го, открывается «Магазин» или «Аксиома».</text>
+  <text id="rlui_tutorial_15">Это магазин: здесь можно тратить Чудеса на мемы.
+Нажмите на мем, чтобы увидеть его подробный эффект и цену.
+Магазин можно обновить за Чудеса, но возможностей обновления немного.</text>
+  <text id="rlui_tutorial_16">Это «Аксиома». Она появляется, только если вы содержите много абнормальностей классов W и A.
+Обычно она исключает магазин: если открылась она, магазин открыться не может.
+Здесь можно обменивать абнормальности на мемы. Нажмите на красную стрелку — и содержащаяся абнормальность исчезнет.</text>
+  <text id="rlui_tutorial_17">Это Горнило. У него нет условий открытия, пользоваться им можно когда угодно.
+Э-э… рассказ о нём будет долгим, потому что функций у него слишком много. Слушаете?</text>
+  <text id="rlui_tutorial_18">Я не добавил в обучение опцию пропуска, ха-ха-ха, выбора у вас нет!</text>
+  <text id="rlui_tutorial_19">В Горнило можно вставлять мемы.
+Если, как на картинке, вставить только один мем, Горнило переходит в режим «Переплавка».
+Нажмите на Горнило — и ваш мем превратится в другой случайный мем того же уровня.</text>
+  <text id="rlui_tutorial_20">Если сначала вставить мем, а затем что-то ещё… оружие класса A, броню класса A, мем того же уровня…
+Горнило переходит в режим «Огранка».
+Нажмите на Горнило — оно сольёт два предмета в один, и ваш мем станет случайным мемом более высокого уровня.</text>
+  <text id="rlui_tutorial_21">Если вставить проклятый мем, Горнило переходит в режим «Сожжение» и сжигает ненавистное проклятие в пепел!</text>
+  <text id="rlui_tutorial_22">Но Горнило может взорваться… и вы точно не хотите этого увидеть.
+Здесь показаны шансы большого успеха, успеха и взрыва.</text>
+  <text id="rlui_tutorial_23">Вкладывая Чудеса, можно снизить шанс взрыва или повысить шанс большого успеха.</text>
+  <text id="rlui_tutorial_24">Теперь вы легко проживёте этот день.
+Чтобы проверить знания управляющего-стажёра, на 35-й день появится одна Сефира и сразится с вами.
+Также наблюдайте и выполняйте разные условия, чтобы попасть на разные маршруты концовок.</text>
+  <text id="rlui_tutorial_25">Приятной игры!</text>
+  <text id="rlui_compat_title">Проверка совместимости (бета)</text>
+  <text id="rlui_compat_status_ok">Явных конфликтов не найдено (возможны пропуски)</text>
+  <text id="rlui_compat_status_found">Требуют внимания: {0}</text>
+  <text id="rlui_compat_not_run">Ещё не проверялось</text>
+  <text id="rlui_compat_status_failed">Проверка недоступна</text>
+  <text id="rlui_compat_scope">Проверка включает только включённые моды. Известные конфликты см. в других объявлениях.</text>
+  <text id="rlui_compat_none">Явных конфликтов не найдено.</text>
+  <text id="rlui_compat_privacy">Логи содержат только сведения о запуске, список модов и ключевые логи; сохранения не включаются.</text>
+  <text id="rlui_compat_close">Закрыть</text>
+  <text id="rlui_compat_survey">Открыть опрос</text>
+  <text id="rlui_compat_pack">Упаковать логи</text>
+  <text id="rlui_compat_packed">Логи упакованы: {0}</text>
+  <text id="rlui_compat_pack_failed">Не удалось упаковать логи: {0}</text>
+  <text id="rlui_compat_survey_failed">Не удалось открыть ссылку опроса.</text>
+  <text id="rlui_compat_error_title">Обнаружена техническая ошибка</text>
+  <text id="rlui_compat_error_conflict">Вероятно, причина в другом моде (конфликт модов)</text>
+  <text id="rlui_compat_error_self">Вероятно, проблема в этом моде</text>
+  <text id="rlui_compat_error_primary">Основной мод: {0}</text>
+  <text id="rlui_compat_error_note">Не продолжайте этот забег. Нажмите «Упаковать логи», найдите архив на рабочем столе и приложите его к опросу.</text>
+  <text id="rlui_compat_reminder_survey">Сначала нажмите «Упаковать логи», затем найдите архив на рабочем столе и загрузите его в опрос.</text>
+  <text id="rlui_compat_reminder_tip">Спасибо за отчёт. Логи содержат только сведения о запуске, без сохранений.</text>
+  <text id="rlui_preset_filtered_title">Уведомление о совместимости</text>
+  <text id="rlui_preset_filtered_body">Следующие моды не предоставили корректные данные аномалий, поэтому их аномалии исключены из стартового случайного пула:&#10;{0}</text>
+  <text id="rlui_confirm">ОК</text>
+  <text id="rlui_preset_filtered_equipment_body">Следующие моды не предоставили корректные данные снаряжения, поэтому их снаряжение исключено из стартового случайного пула:&#10;{0}</text>
+</localize>

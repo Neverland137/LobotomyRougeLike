@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<localize>
+  <text id="dummy_name">第一个模因</text>
+  <text id="dummy_desc">1级模因-无流派</text>
+  <text id="dummy_special_desc">开始管理时，获得100能源。员工受到致命伤害不会立刻死亡，而是延迟30秒死亡，啊啊啊啊在此之前结束这一天可拯救该员工。</text>
+
+  <text id="random_weapon_name">随机ALEPH武器</text>
+  <text id="random_weapon_desc">1级模因-无流派</text>
+  <text id="random_weapon_special_desc">立刻获得一件ALEPH武器。</text>
+
+  <text id="random_armor_name">随机ALEPH护甲</text>
+  <text id="random_armor_desc">1级模因-无流派</text>
+  <text id="random_armor_special_desc">立刻获得一件ALEPH护甲。</text>
+
+  <text id="random_agent_name">随机员工</text>
+  <text id="random_agent_desc">1级模因-无流派</text>
+  <text id="random_agent_special_desc">进入下一天后获得一名员工。</text>
+
+  <text id="meme_10001_name">降灵术</text>
+  <text id="meme_10001_desc">1级模因-无流派</text>
+  <text id="meme_10001_special_desc">职员受到的灵魂伤害变为物理伤害。</text>
+
+  <text id="meme_10002_name">观灵术</text>
+  <text id="meme_10002_desc">1级模因-无流派</text>
+  <text id="meme_10002_special_desc">职员受到的侵蚀伤害变为精神伤害。</text>
+
+<text id="meme_10003_name">意见领袖</text>
+<text id="meme_10003_desc">1级模因-无流派</text>
+<text id="meme_10003_special_desc">综合属性最高的员工所有属性再提高30%。如果他死亡，所有员工会受到一次“绝望”级的恐惧伤害。</text>
+
+<text id="meme_10004_name">一视同仁</text>
+<text id="meme_10004_desc">2级模因-无流派</text>
+<text id="meme_10004_special_desc">监控屏幕不能再缩放，但处于屏幕内的员工全属性提升50％。</text>
+
+<text id="meme_10005_name">十万火急</text>
+<text id="meme_10005_desc">1级模因-无流派</text>
+<text id="meme_10005_special_desc">游戏倍速越高，员工造成的伤害越高。（最高在2倍速下达到30%）</text>
+
+<text id="meme_10006_name">走投无路</text>
+<text id="meme_10006_desc">1级模因-无流派</text>
+<text id="meme_10006_special_desc">员工将不再对恐慌的员工造成任何伤害，所有员工除勇气以外的属性提升50％。</text>
+
+<text id="meme_10007_name">现状保存匣</text>
+<text id="meme_10007_desc">2级模因-无流派</text>
+<text id="meme_10007_special_desc">员工受到致命伤害时，不会立刻死亡且仍能正常行动，如果在30秒内结束这一天则可以存活。</text>
+
+<text id="meme_10008_name">人为财死</text>
+<text id="meme_10008_desc">2级模因-无流派</text>
+<text id="meme_10008_special_desc">每拥有50奇思，员工造成的伤害提升2%，受到的伤害降低2%。</text>
+
+<text id="meme_10009_name">TT2协议失调</text>
+<text id="meme_10009_desc">1级模因-无流派</text>
+<text id="meme_10009_special_desc">游戏速度被锁定为一倍速，但员工受到的所有伤害降低20％。</text>
+
+<text id="meme_10011_name">对赌协议</text>
+<text id="meme_10011_desc">2级模因-无流派</text>
+<text id="meme_10011_special_desc">若护甲的四项抗性之和不大于2.5，则其每项抗性-0.2，结果不低于0.1；反之，则其每项抗性+0.3，结果不高于1.5。</text>
+
+<text id="meme_10012_name">扶摇直上</text>
+<text id="meme_10012_desc">2级模因-无流派</text>
+<text id="meme_10012_special_desc">职员造成伤害时，若低于8点，则将其【补正】到8点；若高于25点，则将其【增幅】至3倍。</text>
+
+<text id="meme_10013_name">黑闪</text>
+<text id="meme_10013_desc">2级模因-无流派</text>
+<text id="meme_10013_special_desc">职员造成【特殊伤害】时，恢复伤害量10%的血量和精神值。特殊伤害：附加伤害，暴击伤害，反击伤害。</text>
+
+<text id="meme_10014_name">岂曰无衣</text>
+<text id="meme_10014_desc">3级模因-无流派</text>
+<text id="meme_10014_special_desc">每经过10秒钟，同一区域内的员工将均分血量和精神值。</text>
+
+<text id="meme_10015_name">众志成城</text>
+<text id="meme_10015_desc">2级模因-无流派</text>
+<text id="meme_10015_special_desc">若一天中没有任何职员死亡（注意包括文职），则下一天开始时，可以在1件随机A级装备和2个随机2级模因中选择一个获得。</text>
+
+<text id="PerfectionismAwardText_Equipment">几件ALEPH级EGO</text>
+<text id="PerfectionismAwardTooltip_Equipment">获得2件随机ALEPH级装备。</text>
+<text id="PerfectionismAwardText_Meme">几个高级模因</text>
+<text id="PerfectionismAwardTooltip_Meme">获得2个随机2级模因。</text>
+
+<text id="meme_10017_name">守望</text>
+<text id="meme_10017_desc">2级模因-无流派</text>
+<text id="meme_10017_special_desc">职员勇气属性和谨慎属性降低50%，每隔6秒获得一层可以免疫任何伤害的护盾，护盾生效后破碎，层数不能叠加。</text>
+
+<text id="meme_10018_name">绩效工资</text>
+<text id="meme_10018_desc">1级模因-无流派</text>
+<text id="meme_10018_special_desc">若一天中在3分钟前收集满能源，则立刻获得1件WAW级装备。</text>
+
+<text id="meme_10019_name">坚韧意志</text>
+<text id="meme_10019_desc">1级模因-无流派</text>
+<text id="meme_10019_special_desc">职员受到针对弱点抗性的攻击时，不再减速。(TakeDmg里两个UnderAttackBuf)</text>
+
+<text id="meme_10020_name">降本增效</text>
+<text id="meme_10020_desc">2级模因-无流派</text>
+<text id="meme_10020_special_desc">每拥有一个诅咒模因，职员受到的红/白/黑色伤害减免10%，受到的蓝色伤害减免15%。免伤上限为60%。</text>
+
+<text id="meme_10021_name">扁平化管理</text>
+<text id="meme_10021_desc">没填文本</text>
+<text id="meme_10021_special_desc">由逆卡巴拉等级提升而产生的融毁数量-1。</text>
+
+<text id="meme_10022_name">事件应急预案</text>
+<text id="meme_10022_desc">没填文本</text>
+<text id="meme_10022_special_desc">所有融毁时间延长30秒。</text>
+
+<text id="meme_10023_name">爆点金币！</text>
+<text id="meme_10023_desc">1级模因-无流派</text>
+<text id="meme_10023_special_desc">可以通过镇压异想体获取能源。异想体等级越高，获取的能源越多。重复镇压不能获得能源。</text>
+
+<text id="meme_10024_name">躺平！</text>
+<text id="meme_10024_desc">1级模因-无流派</text>
+<text id="meme_10024_special_desc">能源未满时，随时间缓慢获得能源。</text>
+
+<text id="meme_10025_name">情报滞涩</text>
+<text id="meme_10025_desc">没填文本</text>
+<text id="meme_10025_special_desc">解锁图鉴所需的独立PEBOX增加50%，但工作成功率提升10%。</text>
+
+<text id="meme_10026_name">模因扩散</text>
+<text id="meme_10026_desc">1级模因-无流派</text>
+<text id="meme_10026_special_desc">完成2级任务时，奖励中出现模因的概率提升10%。</text>
+
+<text id="meme_10027_name">又是类魂……</text>
+<text id="meme_10027_desc">2级模因-无流派</text>
+<text id="meme_10027_special_desc">若一天中没有任何员工死亡，则开始下一天时获得1个随机1级模因。反之，则使1个随机员工恐慌。</text>
+
+<text id="meme_10028_name">心惊胆战</text>
+<text id="meme_10028_desc">2级模因-无流派</text>
+<text id="meme_10028_special_desc">开始一天时，生成一个血量和精神值均为1的西装员工。如果结束一天时该员工存活，则开始下一天时获得1个随机2级模因。</text>
+
+<text id="InnerChildText">内在孩童</text>
+
+<text id="meme_10030_name">进步思想</text>
+<text id="meme_10030_desc">1级模因-无流派</text>
+<text id="meme_10030_special_desc">2级任务产生的概率提升10%。</text>
+
+<text id="meme_10031_name">医者仁心</text>
+<text id="meme_10031_desc">2级模因-无流派</text>
+<text id="meme_10031_special_desc">随机事件生成的恐慌员工的精神值为满。</text>
+
+<text id="meme_10032_name">认清现实</text>
+<text id="meme_10032_desc">1级模因-无流派</text>
+<text id="meme_10032_special_desc">如果未完成2级任务，则下一天开始时会立刻获得1个1级任务。</text>
+
+<text id="meme_10033_name">寻觅</text>
+<text id="meme_10033_desc">2级模因-无流派</text>
+<text id="meme_10033_special_desc">完成1级任务后，奖励增加1个可选项。</text>
+
+<text id="meme_10040_name">物美价廉</text>
+<text id="meme_10040_desc">1级模因-无流派</text>
+<text id="meme_10040_special_desc">商店内不再刷出诅咒模因。</text>
+
+<text id="meme_10041_name">薄利多销</text>
+<text id="meme_10041_desc">1级模因-无流派</text>
+<text id="meme_10041_special_desc">商店至少刷出2个特殊模因。特殊模因：随机A武器、随机A甲、随机员工、诅咒模因。</text>
+
+<text id="meme_10042_name">新品上市</text>
+<text id="meme_10042_desc">2级模因-无流派</text>
+<text id="meme_10042_special_desc">商店刷新次数增加1次。</text>
+
+<text id="meme_10043_name">清仓大甩卖</text>
+<text id="meme_10043_desc">1级模因-无流派</text>
+<text id="meme_10043_special_desc">商店售价降低50%，但出售的模因数量减少3个。</text>
+
+<text id="meme_10044_name">稳赚不赔</text>
+<text id="meme_10044_desc">2级模因-无流派</text>
+<text id="meme_10044_special_desc">在熔炉中合成模因时，有30%概率额外获得一个1级模因。</text>
+
+<text id="meme_10045_name">买定离手</text>
+<text id="meme_10045_desc">1级模因-无流派</text>
+<text id="meme_10045_special_desc">在熔炉中合成模因时，有1%概率额外获得1个4级模因。</text>
+
+<text id="meme_10034_name">复利</text>
+<text id="meme_10034_desc">1级模因-无流派</text>
+<text id="meme_10034_special_desc">结束一天时，现有的奇思数量*1.2。</text>
+
+<text id="meme_10035_name">价值计量</text>
+<text id="meme_10035_desc">2级模因-无流派</text>
+<text id="meme_10035_special_desc">溢出的能源将按2:1的比例转化为奇思。</text>
+
+<text id="meme_10036_name">资产确认</text>
+<text id="meme_10036_desc">1级模因-无流派</text>
+<text id="meme_10036_special_desc">员工死亡时获得其总【永久属性】/4 点奇思，上限70点。</text>
+
+<text id="meme_10037_name">财务杠杆</text>
+<text id="meme_10037_desc">2级模因-无流派</text>
+<text id="meme_10037_special_desc">结束一天时，每拥有一个诅咒模因，获得50奇思。</text>
+
+<text id="meme_10038_name">有效前沿</text>
+<text id="meme_10038_desc">1级模因-无流派</text>
+<text id="meme_10038_special_desc">结束一天时，如果当天从未使用暂停，则获得50奇思。</text>
+
+<text id="meme_10039_name">风险溢价</text>
+<text id="meme_10039_desc">1级模因-无流派</text>
+<text id="meme_10039_special_desc">结束一天时，每收容1个ALEPH级异想体，获得50奇思。</text>
+
+  <text id="meme_102_name">反应选择性</text>
+  <text id="meme_102_desc">1级模因-附伤流派</text>
+  <text id="meme_102_special_desc">附伤流派-职员造成伤害时，15%概率额外造成一次相同的【附加伤害】。</text>
+
+  <text id="meme_101_name">级联</text>
+  <text id="meme_101_desc">1级模因-附伤流派</text>
+  <text id="meme_101_special_desc">附伤流派-职员造成伤害时，额外造成1-2点与本次伤害类型相同的【附加伤害】。附加伤害：不能触发附加伤害、暴击伤害等机制，但可以触发真伤。</text>
+
+  <text id="meme_103_name">反应前沿</text>
+  <text id="meme_103_desc">1级模因-附伤流派</text>
+  <text id="meme_103_special_desc">附伤流派-职员造成伤害5秒后，造成一次7点且伤害类型随机的【附加伤害】。</text>
+
+  <text id="meme_104_name">活化</text>
+  <text id="meme_104_desc">2级模因-附伤流派</text>
+  <text id="meme_104_special_desc">附伤流派-所有【附加伤害】提升5点。</text>
+
+  <text id="meme_105_name">自持反应</text>
+  <text id="meme_105_desc">3级模因-附伤流派</text>
+  <text id="meme_105_special_desc">附伤流派-职员造成伤害时，必定额外造成一次同类型的【附加伤害】。伤害越高，此次附加伤害的倍率越高，最高300%。（最大最小伤害相加平均值达30时倍率达到上限）</text>
+
+  <text id="meme_106_name">协同催化</text>
+  <text id="meme_106_desc">2级模因-附伤流派</text>
+  <text id="meme_106_special_desc">附伤流派-职员造成伤害时，将有奇思*0.05%概率额外造成奇思*0.05点真实【附加伤害】。</text>
+
+
+  <text id="meme_201_name">瞬态载荷</text>
+  <text id="meme_201_desc">1级模因-暴击流派</text>
+  <text id="meme_201_special_desc">暴击流派-职员造成伤害时，有30%的概率将本次伤害变为【暴击伤害】。暴击伤害：不能触发附加伤害、暴击伤害等机制，但可以触发真伤。</text>
+
+  <text id="meme_202_name">峰值过压</text>
+  <text id="meme_202_desc">1级模因-暴击流派</text>
+  <text id="meme_202_special_desc">暴击流派-【暴击伤害】的暴击倍率提升至300%。</text>
+
+  <text id="meme_203_name">峰值冲击力</text>
+  <text id="meme_203_desc">1级模因-暴击流派</text>
+  <text id="meme_203_special_desc">暴击流派-职员造成伤害时如果未暴击，则使全体职员的暴击倍率下降1%。职员造成【暴击伤害】时，使全体职员的暴击倍率上升2%。</text>
+
+  <text id="meme_204_name">动态过载</text>
+  <text id="meme_204_desc">2级模因-暴击流派</text>
+  <text id="meme_204_special_desc">暴击流派-全体职员的暴击概率将跟随暴击倍率自动提升。</text>
+
+  <text id="meme_205_name">压力脉冲</text>
+  <text id="meme_205_desc">3级模因-暴击流派</text>
+  <text id="meme_205_special_desc">暴击流派-职员造成伤害时如果未暴击，则提升全体职员的暴击概率。职员造成【暴击伤害】时，伤害类型将转为目标的弱点抗性。</text>
+
+  <text id="meme_206_name">峰值接触力</text>
+  <text id="meme_206_desc">2级模因-暴击流派</text>
+  <text id="meme_206_special_desc">暴击流派-职员未造成暴击伤害时，将消耗【奇思】并提升暴击概率。职员造成【暴击伤害】时，根据暴击倍率获得【奇思】，每日上限100点。</text>
+
+
+  <text id="meme_301_name">祖先化</text>
+  <text id="meme_301_desc">1级模因-献祭流派</text>
+  <text id="meme_301_special_desc">尸山狂喜流派（不）献祭流派-本局游戏中每有一名【永久属性】总和超过450的员工死亡，其余员工的所有【永久属性】提升6点。</text>
+
+  <text id="meme_302_name">神圣化</text>
+  <text id="meme_302_desc">1级模因-献祭流派</text>
+  <text id="meme_302_special_desc">献祭流派-本局游戏中每有一名【永久属性】总和超过450的员工死亡，其余员工的伤害提升5%。</text>
+
+  <text id="meme_303_name">象征性再生</text>
+  <text id="meme_303_desc">1级模因-献祭流派</text>
+  <text id="meme_303_special_desc">献祭流派-本局游戏中每有一名【永久属性】总和超过450的员工死亡，进入下一天时，当前【奇思】翻倍的概率提升2%。</text>
+
+  <text id="meme_304_name">社会再生</text>
+  <text id="meme_304_desc">2级模因-献祭流派</text>
+  <text id="meme_304_special_desc">献祭流派-通过模因和随机事件获得员工时，额外获得2个属性相近的员工。</text>
+
+  <text id="meme_305_name">互惠原则</text>
+  <text id="meme_305_desc">3级模因-献祭流派</text>
+  <text id="meme_305_special_desc">献祭流派-每经过一天，视为有x个【永久属性】总和超过450的员工死亡，x是当前拥有的模因数量。</text>
+
+  <text id="meme_306_name">集体整合</text>
+  <text id="meme_306_desc">2级模因-献祭流派</text>
+  <text id="meme_306_special_desc">献祭流派-每过1分钟，消耗100点【奇思】并获得1个综合属性超过450的员工。</text>
+
+
+<text id="meme_10010_name">药物成瘾</text><text id="meme_10010_desc">1级模因-无流派</text><text id="meme_10010_special_desc">每隔60秒消耗20脑啡肽，消耗脑啡肽后30秒内全体员工勇气提升30％。</text>
+
+<text id="meme_10016_name">此面向敌</text><text id="meme_10016_desc">1级模因-无流派</text><text id="meme_10016_special_desc">职员和异想体的抗性均变为全抗2.0。</text>
+
+<text id="meme_10029_name">物以类聚</text><text id="meme_10029_desc">2级模因-无流派</text><text id="meme_10029_special_desc">拥有的流派模因越多，越易获得同一流派的模因。</text>
+
+<text id="meme_10046_name">0元购</text><text id="meme_10046_desc">3级模因-无流派</text><text id="meme_10046_special_desc">商店商品全部免费，但出售的模因数量减少9个，且不再刷出任何特殊模因。</text>
+
+<text id="meme_401_name">救赎</text><text id="meme_401_desc">暂无</text><text id="meme_401_special_desc">忏悔流派-下一个异想体必定是“一罪与百善”并提升忏悔饰品的获得概率（提醒：脑叶肉鸽的异想体是随机的，不一定会有善爹）</text>
+
+<text id="meme_501_name">四面骰</text><text id="meme_501_desc">1级模因-赌狗流派</text><text id="meme_501_special_desc">赌狗流派-每天开始时，扔出一个四面骰。若扔出1，则当日获得的奇思减少50%；扔出2，减少25%；扔出3，增加25%；扔出4，增加100%。本局掷骰次数每+1，扔出3或4的概率提升5%。</text>
+
+<text id="meme_502_name">六面骰</text><text id="meme_502_desc">1级模因-赌狗流派</text><text id="meme_502_special_desc">赌狗流派-每天开始时，扔出一个六面骰。若扔出1，则当日获得的所有模因变为同等级的诅咒模因；扔出2或3，当日获得的所有模因等级-1；扔出4或5，等级+1；扔出6，立刻获得一次3级模因三选一的机会。本局掷骰次数每+1，扔出4及以上的概率提升10%。</text>
+
+<text id="meme_503_name">八面骰</text><text id="meme_503_desc">1级模因-赌狗流派</text><text id="meme_503_special_desc">赌狗流派-每天开始时，扔出一个八面骰。当日，员工的属性值和造成的伤害*x*25%，x是骰子点数。本局掷骰次数每+1，扔出5及以上的概率提升15%。</text>
+
+<text id="meme_504_name">轮盘赌</text><text id="meme_504_desc">2级模因-赌狗流派</text><text id="meme_504_special_desc">赌狗流派-每天开始时，向自己开一枪，有概率被击中。如果未被击中，则本局掷骰次数视为增加5次。如果被击中，立刻结束游戏。</text>
+
+<text id="meme_505_name">All In</text><text id="meme_505_desc">3级模因-赌狗流派</text><text id="meme_505_special_desc">赌狗流派-完成任务时，奖励选项中出现2级模因的概率变为99%；商店中售卖2级模因的概率变为99%；合成模因时，99%概率额外获得一个随机的1级模因。“轮盘赌”的死亡效果触发时，立刻摧毁该模因，免疫本次死亡。</text>
+
+<text id="meme_601_name">组织赋能</text><text id="meme_601_desc">1级模因-文职流派</text><text id="meme_601_special_desc">文职流派：文职将不再陷入恐慌。</text>
+
+<text id="meme_602_name">资源动员</text><text id="meme_602_desc">1级模因-文职流派</text><text id="meme_602_special_desc">文职流派：文职将依次造成四种类型的伤害，造成的伤害提升至200%。</text>
+
+<text id="meme_603_name">协同治理</text><text id="meme_603_desc">2级模因-文职流派</text><text id="meme_603_special_desc">文职流派：文职的血量、精神值提升至60，移速提升至10，受到的伤害减免85%。</text>
+
+<text id="meme_604_name">参与式治理</text><text id="meme_604_desc">2级模因-文职流派</text><text id="meme_604_special_desc">文职流派：文职造成伤害时，30%概率为目标添加与造成的伤害类型相对应的30%易伤效果，持续5秒，该效果可叠加，但持续时长不可叠加。</text>
+
+<text id="meme_605_name">能力建设</text><text id="meme_605_desc">3级模因-文职流派</text><text id="meme_605_special_desc">文职流派：文职将主动追击敌对单位，手枪命中率提升至100%。每隔15秒，在随机敌对单位旁生成一个文职；如果没有敌对单位，则不生成文职。</text>
+
+<text id="meme_606_name">组织整合</text><text id="meme_606_desc">3级模因-文职流派</text><text id="meme_606_special_desc">文职流派：文职造成的伤害改为真实伤害。</text>
+
+<text id="meme_1064_name">桥接节点a</text><text id="meme_1064_desc">2级模因-附伤献祭流派联动</text><text id="meme_1064_special_desc">附伤献祭流派联动-本局游戏中每有一名综合属性超过450的员工死亡，所有【附加伤害】提升2点。</text>
+
+<text id="meme_1065_name">桥接节点b</text><text id="meme_1065_desc">2级模因-附伤赌狗流派联动</text><text id="meme_1065_special_desc">附伤赌狗流派联动-本局每掷一次骰，则造成【附加伤害】时，有2%的概率将其伤害类型转化为真伤。</text>
+
+<text id="meme_1066_name">桥接节点c</text><text id="meme_1066_desc">2级模因-暴击文职流派联动</text><text id="meme_1066_special_desc">暴击文职流派联动-公司内每有一个存活的文职，暴击概率提升0.6%。</text>
+
+<text id="meme_1067_name">桥接节点d</text><text id="meme_1067_desc">2级模因-暴击附伤流派联动</text><text id="meme_1067_special_desc">暴击附伤流派联动-造成【附加伤害】时，有概率再造成一次相同的【暴击伤害】。【附加伤害】的数值越高，造成【暴击伤害】的概率越高。</text>
+
+<text id="meme_701_name">损伤容限</text><text id="meme_701_desc">1级模因-限伤流派</text><text id="meme_701_special_desc">限伤流派：职员受到伤害时，若本次伤害超过200点，则将其【限制】为100点。【限制】：将超出阈值的伤害降低为固定值，该效果在抗性结算前生效。若多个【限制】同时触发，则选取【限制】结果最低的那一个触发。</text>
+
+<text id="meme_702_name">止裂</text><text id="meme_702_desc">1级模因-限伤流派</text><text id="meme_702_special_desc">限伤流派：职员受到伤害时，若血量或精神值低于20%，且本次伤害超过20点，则将本次伤害【限制】为20点。</text>
+
+<text id="meme_703_name">自愈合</text><text id="meme_703_desc">1级模因-限伤流派</text><text id="meme_703_special_desc">限伤流派：职员触发【限制】时，恢复与【限制】值等量的血量和精神值。该效果有20秒CD。</text>
+
+<text id="meme_704_name">裂纹钝化</text><text id="meme_704_desc">2级模因-限伤流派</text><text id="meme_704_special_desc">限伤流派：职员受到伤害时，若本次伤害超过40点，则有30%概率将其【限制】为40点。</text>
+
+<text id="meme_705_name">塑性耗能</text><text id="meme_705_desc">2级模因-限伤流派</text><text id="meme_705_special_desc">限伤流派：职员累计触发10次【限制】时，获得一层80点的全属性护盾，该护盾持续60秒。</text>
+
+<text id="meme_706_name">相变增韧</text><text id="meme_706_desc">3级模因-限伤流派</text><text id="meme_706_special_desc">限伤流派：职员受到伤害时，将本次伤害类型改为真实伤害，同时【限制】为1点。所有员工的血量上限和精神上限固定为15点，即使上限超过15点，其血量和精神值也不会超过15点。因此而损失的勇气与谨慎【永久属性】按照1：4的比例分配到自律属性和正义属性上。获得该模因时，其余所有限伤流派的模因将转化为同等级的随机模因。</text>
+
+<text id="meme_801_name">漫反射</text><text id="meme_801_desc">1级模因-反伤流派</text><text id="meme_801_special_desc">反伤流派：职员受到伤害时，对伤害来源造成所受伤害20%的【反击伤害】，且伤害类型与原伤害一致。</text>
+
+<text id="meme_802_name">镜面反射</text><text id="meme_802_desc">1级模因-反伤流派</text><text id="meme_802_special_desc">反伤流派：职员受到伤害时，10%概率完全格挡本次伤害，同时对伤害来源造成所受伤害100%的【反击伤害】，且伤害类型随机。</text>
+
+<text id="meme_803_name">受击辐射</text><text id="meme_803_desc">1级模因-反伤流派</text><text id="meme_803_special_desc">反伤流派：职员造成【反击伤害】时，使伤害来源其获得20%的全属性易伤效果，持续5秒。该效果不可叠加。</text>
+
+<text id="meme_804_name">聚焦</text><text id="meme_804_desc">2级模因-反伤流派</text><text id="meme_804_special_desc">反伤流派：职员造成的【反击伤害】+300%。</text>
+
+<text id="meme_805_name">光学增益</text><text id="meme_805_desc">2级模因-反伤流派</text><text id="meme_805_special_desc">反伤流派：职员造成【反击伤害】时，为同一区域内所有职员治疗本次伤害10%的血量和精神值。</text>
+
+<text id="meme_806_name">逆反射</text><text id="meme_806_desc">3级模因-反伤流派</text><text id="meme_806_special_desc">反伤流派：职员受到伤害时，对伤害来源造成所受伤害100%的【反击伤害】，且伤害类型为【真实伤害】。</text>
+
+<text id="meme_901_name">力矩放大</text><text id="meme_901_desc">1级模因-属性流派</text><text id="meme_901_special_desc">属性流派：员工造成伤害（含附加伤害、暴击伤害、反击伤害等……）时，获得伤害值/50点随机类型的【永久属性】。【永久属性】：在员工信息页中，使用黄色字体标出的属性就是【永久属性】。在脑叶肉鸽模组中，这一属性可以突破原版的上限。</text>
+
+<text id="meme_902_name">负载分担</text><text id="meme_902_desc">1级模因-属性流派</text><text id="meme_902_special_desc">属性流派：员工受到伤害时，获得伤害值/10点随机类型的【永久属性】。</text>
+
+<text id="meme_903_name">姿态协调</text><text id="meme_903_desc">1级模因-属性流派</text><text id="meme_903_special_desc">属性流派：员工的自律【永久属性】立刻降低至130点，减少的自律【永久属性】将被平均分配给其余3种【永久属性】。</text>
+
+<text id="meme_904_name">机械适应</text><text id="meme_904_desc">2级模因-属性流派</text><text id="meme_904_special_desc">属性流派：所有员工的【永久属性】中，勇气属性和谨慎属性立刻翻倍。</text>
+
+<text id="meme_905_name">肌肉协同</text><text id="meme_905_desc">2级模因-属性流派</text><text id="meme_905_special_desc">属性流派：结束1天时，为所有员工增加x*3点全类型【永久属性】，x是当前持有的模因总数。</text>
+
+<text id="meme_906_name">骨骼重塑</text><text id="meme_906_desc">3级模因-属性流派</text><text id="meme_906_special_desc">属性流派：第35天开始时，摧毁此模因，所有员工的全类型【永久属性】翻倍。</text>
+
+<text id="meme_1047_name">腱鞘炎</text><text id="meme_1047_desc">1级模因-无流派</text><text id="meme_1047_special_desc">点击异想体时对其造成1点真伤，暂停状态下无效。（连点器警告）</text>
+
+<text id="meme_1048_name">洗牌</text><text id="meme_1048_desc">2级模因-无流派</text><text id="meme_1048_special_desc">获得此模因时，立刻使持有的奇思在0-1000之间随机变化。</text>
+
+<text id="meme_1049_name">大洗牌！</text><text id="meme_1049_desc">2级模因-无流派</text><text id="meme_1049_special_desc">获得此模因时，立刻失去所有模因，并获得等量的同等级的随机模因，且诅咒模因数量不变。</text>
+
+<text id="meme_1050_name">云中行走</text><text id="meme_1050_desc">3级模因-无流派</text><text id="meme_1050_special_desc">获得的奇思数量翻倍，获得模因时额外获得一个同等级的随机模因，商店刷新次数增加一次，但接下来的每一帧都有0.003%的概率使游戏立刻结束，还有0.003%的概率获得一个0级模因。</text>
+
+<text id="meme_1052_name">第7颗</text><text id="meme_1052_desc">暂无</text><text id="meme_1052_special_desc">将处决弹替换为魔弹。</text>
+
+<text id="meme_9901_name">飞矢不动悖论</text><text id="meme_9901_desc">2级模因-诅咒</text><text id="meme_9901_special_desc">暂停失效。</text>
+
+<text id="meme_9902_name">双生子悖论</text><text id="meme_9902_desc">2级模因-诅咒</text><text id="meme_9902_special_desc">每隔1分钟，游戏速度随机地在1倍速、1.5倍速、2倍速中切换，有2%概率切换为10倍速。</text>
+
+<text id="meme_9903_name">连锁店悖论</text><text id="meme_9903_desc">1级模因-诅咒</text><text id="meme_9903_special_desc">某收容单元的计数器归零时，将导致另一随机收容单元的计数器减1。（我嘞个连锁啊）</text>
+
+<text id="meme_9904_name">奶酪悖论</text><text id="meme_9904_desc">1级模因-诅咒</text><text id="meme_9904_special_desc">共同参与镇压的员工越多，造成伤害越低。</text>
+
+<text id="meme_9905_name">黑洞信息悖论</text><text id="meme_9905_desc">1级模因-诅咒</text><text id="meme_9905_special_desc">部长的通报和左下角工作日志全部变为乱码。</text>
+
+<text id="meme_9906_name">视角悖论</text><text id="meme_9906_desc">2级模因-诅咒</text><text id="meme_9906_special_desc">监控屏幕的四角将永远变黑。</text>
+
+<text id="meme_9907_name">观察者悖论</text><text id="meme_9907_desc">2级模因-诅咒</text><text id="meme_9907_special_desc">情报部核心抑制效果持续存在。</text>
+
+<text id="meme_9908_name">贝特朗悖论</text><text id="meme_9908_desc">1级模因-诅咒</text><text id="meme_9908_special_desc">每隔30秒，镜头将被随机放大缩小，并移动到随机位置。</text>
+
+<text id="meme_9909_name">费米悖论</text><text id="meme_9909_desc">2级模因-诅咒</text><text id="meme_9909_special_desc">隐藏所有异想体形象。</text>
+
+<text id="meme_9910_name">宽容悖论</text><text id="meme_9910_desc">3级模因-诅咒</text><text id="meme_9910_special_desc">异想体出逃不再出现红框和血条，员工不会主动镇压异想体。</text>
+
+<text id="meme_9911_name">节俭悖论</text><text id="meme_9911_desc">1级模因-诅咒</text><text id="meme_9911_special_desc">拥有的奇思越多，员工正义属性越低。</text>
+
+<text id="meme_9912_name">布雷斯悖论</text><text id="meme_9912_desc">2级模因-诅咒</text><text id="meme_9912_special_desc">每天开始时，随机一个部门将陷入大停电，其中所有异想体的工作成功率降低50%。</text>
+
+<text id="meme_9913_name">海岸线悖论</text><text id="meme_9913_desc">2级模因-诅咒</text><text id="meme_9913_special_desc">所有异想体的恐惧等级提升3级。（包括数删）</text>
+
+<text id="meme_9914_name">三门悖论</text><text id="meme_9914_desc">2级模因-诅咒</text><text id="meme_9914_special_desc">正义恐慌的员工破坏收容单元大门时，扣除逆卡巴拉计数器的概率提升至100%。</text>
+
+<text id="meme_9915_name">芝诺悖论</text><text id="meme_9915_desc">1级模因-诅咒</text><text id="meme_9915_special_desc">所有移速低于6的异想体的移速提升至6。</text>
+
+<text id="meme_9916_name">电车悖论</text><text id="meme_9916_desc">2级模因-诅咒</text><text id="meme_9916_special_desc">一天开始后，每过6分钟，该模因将自行复制并随机代替一个原有的非诅咒模因。</text>
+
+<text id="meme_9917_name">死刑犯悖论</text><text id="meme_9917_desc">1级模因-诅咒</text><text id="meme_9917_special_desc">每隔2分钟，警报等级将随机升高或降低，同时部长播报虚假的出逃/死亡信息。</text>
+
+<text id="meme_9918_name">颜色悖论</text><text id="meme_9918_desc">1级模因-诅咒</text><text id="meme_9918_special_desc">将所有护甲贴图替换为西装。</text>
+
+
+
+<text id="meme_1053_name">行光</text><text id="meme_1053_desc">暂无</text><text id="meme_1053_special_desc">行光知道你不喜欢全抗0.1的锁妈，所以贴心地发动代码之力，帮你把所有职员造成的伤害都转化成了真伤，这样就不怕高抗性了。快说：谢谢行光！</text>
+
+<text id="meme_1054_name">疯狂星期四</text><text id="meme_1054_desc">暂无</text><text id="meme_1054_special_desc">只有系统时间为星期四时才能获得，否则会转化成另一个4级模因。你的职员吃了香喷喷的肯德基，非常满意，勇气和谨慎属性提升了10倍！但是奇思会-50）</text>
+
+<text id="meme_1055_name">华莱士全家桶</text><text id="meme_1055_desc">暂无</text><text id="meme_1055_special_desc">异想体吃了华莱士全家桶导致窜稀，出逃期间会随时停顿5秒并响亮地放屁</text>
+
+<text id="meme_1056_name">语冰</text><text id="meme_1056_desc">暂无</text><text id="meme_1056_special_desc">语冰猜测你可能想看个烟花，所以送给你一把每日第一次攻击能造成9999蓝伤的镇爆棍！快说，谢谢语冰</text>
+
+<text id="meme_1057_name">星语</text><text id="meme_1057_desc">暂无</text><text id="meme_1057_special_desc">星语和他们不一样，星语只想整活，让你的员工和异想体们受到的伤害都变成1～99的随机伤害，去玩吧孩子们！赞美星语！</text>
+
+<text id="meme_1059_name">Kronos</text><text id="meme_1059_desc">暂无</text><text id="meme_1059_special_desc">Kronos心心念念的忏悔流派终将迎来曙光，将所有忏悔ego（武器和护甲）转化为失乐园。</text>
+
+<text id="meme_1061_name">发光的皮鼓</text><text id="meme_1061_desc">暂无</text><text id="meme_1061_special_desc">行光的皮鼓会发光，很酷！虽然没有任何作用，但你可以拍一拍它</text>
+
+<text id="meme_1063_name">三夕</text><text id="meme_1063_desc">暂无</text><text id="meme_1063_special_desc">你个菜鸡））））））你的员工死亡时将会被嘲讽</text>
+
+
+<text id="meme_1001_name">受力重分配</text>
+<text id="meme_1001_desc">1级模因-强抗流派</text>
+<text id="meme_1001_special_desc">强抗流派：使护甲最低的一项抗性减半，若存在多种最低的抗性，则按照蓝抗＞黑抗＞白抗＞红抗的优先级减半。</text>
+<text id="meme_1002_name">延性设计</text>
+<text id="meme_1002_desc">1级模因-强抗流派</text>
+<text id="meme_1002_special_desc">强抗流派：使护甲的所有抗性-0.2,最低为0。</text>
+<text id="meme_1003_name">刚度优化</text>
+<text id="meme_1003_desc">1级模因-强抗流派</text>
+<text id="meme_1003_special_desc">强抗流派：使护甲的所有抗性变为其平均值。若结果为2位小数，则向下取整为1位。</text>
+<text id="meme_1004_name">约束效应</text>
+<text id="meme_1004_desc">2级模因-强抗流派</text>
+<text id="meme_1004_special_desc">强抗流派：使护甲的随机抗性-0.8，允许抗性降为负值。</text>
+<text id="meme_1005_name">拱效应</text>
+<text id="meme_1005_desc">2级模因-强抗流派</text>
+<text id="meme_1005_special_desc">强抗流派：护甲每有一项抗性小于等于0，穿戴该护甲的员工造成的伤害就+100%。</text>
+<text id="meme_1006_name">多道防线</text>
+<text id="meme_1006_desc">3级模因-强抗流派</text>
+<text id="meme_1006_special_desc">强抗流派：使所有护甲的随机一项抗性变为已有护甲中的最高值。</text>
+</localize>

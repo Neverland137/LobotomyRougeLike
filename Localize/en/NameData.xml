@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="Rouge_Title_Start_Button">Explore Branch</text>
+  <text id="Rouge_Title_Continue_Button">Continue Exploration</text>
+  <text id="Rouge_EscapeUI_MemeScene">View Memes</text>
+  <text id="ResultScreen_Title">Today's Summary</text>
+  <text id="ResultScreen_Text0">Agents obtained</text>
+  <text id="ResultScreen_Text1">ALEPH-class E.G.O. obtained</text>
+  <text id="ResultScreen_Text2">Missions completed</text>
+  <text id="ResultScreen_Text3">Memes obtained</text>
+  <text id="ResultScreen_Text4">Wonder obtained</text>
+  <text id="RandomEvent_Fail">There is no event for you to resolve at this Meltdown level. Please hurry and gather Enkephalin.</text>
+  <text id="RandomEvent_SuppressHE">An HE-class Abnormality has breached containment. I need 60 seconds to repair the containment facilities.
+If you suppress it before then, I will provide Memes and Wonder as a reward.</text>
+  <text id="RandomEvent_SuppressWAW">A WAW-class Abnormality has breached containment. I need 120 seconds to repair the containment facilities.
+If you suppress it before then, I will provide high-grade Memes and more Wonder as a reward.</text>
+  <text id="RandomEvent_PanicAgent">We have found an Agent whose mind has collapsed, wandering around.
+You may execute them outright, or bring them back to their senses and recruit them.</text>
+  <text id="RandomEvent_MissionStart">HQ has issued an additional mission. Please check the upper right corner for mission details.</text>
+  <text id="RandomEvent_MissionStart_Level3">HQ has issued an extremely difficult additional mission. Please act within your means.</text>
+  <text id="RandomEvent_MissionEnd">Please choose a reward.</text>
+  <text id="RandomEvent_AwardEnd">The reward has been issued. Please collect it after ending this day.</text>
+  <text id="RandomAward_GetEquipment">With the help of the Research Department, we additionally obtained E.G.O.: </text>
+  <text id="RandomAward_GetEquipment_Fail">The Research Department's attempt to extract E.G.O. failed.</text>
+  <text id="RandomAward_GetAgent">An Agent from another branch has arrived. Agents obtained: </text>
+  <text id="RandomAward_GetLOB">The personnel training manual from HQ has been distributed, and we obtained some LOB points. LOB+</text>
+  <text id="RandomAward_GetWonder">Scattered thoughts collided and sparked inspiration; we obtained some Wonder. Wonder+</text>
+  <text id="RandomAward_GetMeme">Wandering inspirations combined and coalesced; we obtained a Meme: </text>
+  <text id="RandomAward_GetMeme_Fail">Inspiration was fleeting; we failed to seize the chance.</text>
+  <text id="RougeLikeMission">Random Mission</text>
+  <text id="RougeLikeMissionLevel_1">Level 1 Mission</text>
+  <text id="RougeLikeMissionLevel_2">Level 2 Mission</text>
+  <text id="RougeLikeMissionLevel_3">Level 3 Mission</text>
+  <text id="RougeLikeMissionText_E10">Gather Enkephalin</text>
+  <text id="RougeLikeMissionText_E23">Suppress an HE-class Abnormality</text>
+  <text id="RougeLikeMissionText_E24">Suppress a WAW-class Abnormality</text>
+  <text id="RougeLikeMissionText_E25">Suppress an ALEPH-class Abnormality</text>
+  <text id="RougeLikeMissionText_E30">Perform Work</text>
+  <text id="RougeLikeMissionText_E40">Unlock Observation Info</text>
+  <text id="RougeLikeAwardText_Equipment1">HE/WAW-class E.G.O</text>
+  <text id="RougeLikeAwardText_Equipment2">WAW/ALEPH-class E.G.O</text>
+  <text id="RougeLikeAwardText_Agent1">Experienced Agent</text>
+  <text id="RougeLikeAwardText_Agent2">Highly Experienced Agent</text>
+  <text id="RougeLikeAwardText_LOB1">Some LOB points</text>
+  <text id="RougeLikeAwardText_LOB2">Many LOB points</text>
+  <text id="RougeLikeAwardText_Wonder1">Some Wonder</text>
+  <text id="RougeLikeAwardText_Wonder2">Lots of Wonder</text>
+  <text id="RougeLikeAwardText_Meme1">Low-grade Meme</text>
+  <text id="RougeLikeAwardText_Meme2">High-grade Meme</text>
+  <text id="RougeLikeAwardTooltip_Equipment1">30% chance to obtain an HE-class E.G.O., 70% chance to obtain a WAW-class E.G.O.</text>
+  <text id="RougeLikeAwardTooltip_Equipment2">50% chance to obtain a WAW-class E.G.O., 50% chance to obtain an ALEPH-class E.G.O.</text>
+  <text id="RougeLikeAwardTooltip_Agent1">Obtain an Agent whose stats all range from 90 to 100.</text>
+  <text id="RougeLikeAwardTooltip_Agent2">Obtain an Agent with all four stats at 130.</text>
+  <text id="RougeLikeAwardTooltip_LOB1">Gain 30 LOB points.</text>
+  <text id="RougeLikeAwardTooltip_LOB2">Gain 50 LOB points.</text>
+  <text id="RougeLikeAwardTooltip_Wonder1">Gain 70 base Wonder, affected by current gain multipliers.</text>
+  <text id="RougeLikeAwardTooltip_Wonder2">Gain 150 base Wonder, affected by current gain multipliers.</text>
+  <text id="RougeLikeAwardTooltip_Meme1">70% chance to obtain a Grade 1 Meme, 30% chance to obtain a Grade 2 Meme.</text>
+  <text id="RougeLikeAwardTooltip_Meme2">Obtain a Grade 2 Meme.</text>
+  <text id="Meme_ExitButton">Close Page</text>
+  <text id="Meme_Wonder">Wonder</text>
+  <text id="Shop_ExitButton">Leave Shop</text>
+  <text id="Shop_Buy">Buy:</text>
+  <text id="Shop_Refresh">Refresh:</text>
+  <text id="Furnace_ExitButton">Exit Furnace</text>
+  <text id="Furnace_InputMeme">Insert a Meme</text>
+  <text id="Furnace_InputMemeGrade1">Grade 1</text>
+  <text id="Furnace_InputMemeGrade2">Grade 2</text>
+  <text id="Furnace_InputMemeGrade3">Grade 3</text>
+  <text id="s1ui_seed_label">Seed:</text>
+  <text id="s1ui_minister_malkuth_effect">【+】Control Efficiency: Agent movement speed and attack speed +20%.
+【-】Overwork: Independent PE-box gained -10%.</text>
+  <text id="s1ui_minister_yesod_effect">【+】Intel Relay: When an Abnormality's detailed information is fully unlocked, select 3 contained random Abnormalities whose detailed information is not fully unlocked, and randomly unlock 1 arbitrary detail for each.
+【-】Frayed Nerves: When an alarm of level 2 or higher sounds in the company, immediately destroy 1 Grade 1 Meme. This effect triggers only once per day.</text>
+  <text id="s1ui_minister_hod_effect">【+】Training Program: Gain 3 additional starting Agents.
+【-】Informant: The panic type of all panicking Agents is forcibly changed to Prudence Panic. The suicide countdown of Prudence Panic is reduced from 30-59 seconds to 20 seconds, but no longer deals mental damage on suicide.</text>
+  <text id="s1ui_minister_netzach_effect">【+】Security Upgrade: Corridor regeneration reactor efficiency becomes 75% of the department main break room regeneration reactor efficiency.
+【-】Mental Fog: Wonder gained -10%.</text>
+  <text id="s1ui_difficulty_01_effect">· Enkephalin cap -75%
+· Work speed +200%
+· Independent PEBOX required to extract equipment -25%</text>
+  <text id="s1ui_difficulty_02_effect">· Shop item prices +10%</text>
+  <text id="s1ui_difficulty_03_effect">· Independent PEBOX required to extract equipment -15%
+· Shop item prices +10%</text>
+  <text id="s1ui_difficulty_04_effect">· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -15%
+· Shop item prices +10%</text>
+  <text id="s1ui_difficulty_05_effect">· Damage taken by Agents +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -15%
+· Shop item prices +10%</text>
+  <text id="s1ui_difficulty_06_effect">· Damage taken by Agents +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -15%
+· Shop item prices +10%
+· Furnace explosion chance +5%, success chance -5%</text>
+  <text id="s1ui_difficulty_07_effect">· Damage taken by Agents +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -15%
+· Shop item prices +10%
+· Furnace explosion chance +5%, success chance -5%
+· Axiom exchange slots -1</text>
+  <text id="s1ui_difficulty_08_effect">· Damage taken by Agents +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +10%
+· Furnace explosion chance +5%, success chance -5%
+· Axiom exchange slots -1</text>
+  <text id="s1ui_difficulty_09_effect">· Damage taken by Agents +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +5%, success chance -5%
+· Axiom exchange slots -1</text>
+  <text id="s1ui_difficulty_10_effect">· Damage taken by Agents +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
+· Axiom exchange slots -1</text>
+  <text id="s1ui_difficulty_11_effect">· Damage taken by Agents +20%
+· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
+· Axiom exchange slots -1</text>
+  <text id="s1ui_difficulty_12_effect">· Starting Agent count -2
+· Damage taken by Agents +20%
+· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
+· Axiom exchange slots -1</text>
+  <text id="s1ui_difficulty_13_effect">· Starting Agent count -2
+· Damage taken by Agents +20%
+· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
+· Axiom exchange slots -2</text>
+  <text id="s1ui_difficulty_14_effect">· Starting Agent count -4
+· Damage taken by Agents +20%
+· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
+· Axiom exchange slots -2</text>
+  <text id="s1ui_difficulty_15_effect">· Starting Agent count -4
+· Damage taken by Agents +30%
+· Abnormalities', Ordeals', and Sephirah's HP and max HP +30%
+· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
+· Independent PEBOX required to extract equipment -0%
+· Shop item prices +20%
+· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
+· Axiom exchange slots -2</text>
+  <text id="s1ui_start">Depart</text>
+  <text id="s1ui_start_replace">Confirm Replace</text>
+  <text id="s1ui_start_unavailable">Not Available</text>
+  <text id="rlui_meme_dice4">The four-sided die rolled {0}.</text>
+  <text id="rlui_meme_dice6">The six-sided die rolled {0}.</text>
+  <text id="rlui_meme_dice8">The eight-sided die rolled {0}.</text>
+  <text id="rlui_meme_roulette_blank">The roulette result was a blank.</text>
+  <text id="rlui_meme_roulette_hit">The roulette result was a live round.</text>
+  <text id="rlui_meme_bone_destroyed">Bone Remodeling has been destroyed; all Agents' permanent stats doubled.</text>
+  <text id="Rouge_Title_Tutorial_Button">View Tutorial</text>
+  <text id="rlui_tutorial_author">ykmt</text>
+  <text id="Rouge_Title_Compat_Button">Compatibility Check</text>
+</localize>

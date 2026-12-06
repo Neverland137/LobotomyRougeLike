@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localize>
+  <text id="s1r05_time_name">惜时</text>
+  <text id="s1r05_time_goal">切换游戏速度次数小于99次</text>
+  <text id="s1r05_silence_name">沉默的代价</text>
+  <text id="s1r05_silence_desc">3级模因-无流派</text>
+  <text id="s1r05_silence_effect">持有该模因时，玩家将走向Hokma结局。职员受到来源于白夜和使徒的恐惧伤害时，恐惧等级统一为“轻松”级；获得该模因时，若收容“一罪与百善”，将其移除。</text>
+  <!-- AI-authored functional state labels, not user-supplied descriptive text. -->
+  <text id="s1r05_state_active">进行中</text>
+  <text id="s1r05_state_failed">失败</text>
+  <text id="s1r05_state_completed">完成</text>
+  <text id="s1r06_urban_name">都市禁令</text>
+  <text id="s1r06_urban_desc">3级模因-无流派</text>
+  <text id="s1r06_urban_effect">持有该模因时，玩家将走向Binah结局。</text>
+
+</localize>

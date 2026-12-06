@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localize>
+  <text id="s1r05_time_name">시간 아끼기</text>
+  <text id="s1r05_time_goal">게임 속도 전환 횟수가 99회 미만</text>
+  <text id="s1r05_silence_name">침묵의 대가</text>
+  <text id="s1r05_silence_desc">3급 밈 - 계열 없음</text>
+  <text id="s1r05_silence_effect">이 밈을 보유하면 플레이어는 Hokma 결말로 향합니다. 직원이 백야와 사도로부터 공포 피해를 받을 때 공포 등급은 항상 '쉬움'으로 처리됩니다. 이 밈을 획득할 때 '일죄와 백선'을 수용하고 있다면 제거합니다.</text>
+  <text id="s1r05_state_active">진행 중</text>
+  <text id="s1r05_state_failed">실패</text>
+  <text id="s1r05_state_completed">완료</text>
+  <text id="s1r06_urban_name">도시 금지령</text>
+  <text id="s1r06_urban_desc">3급 밈 - 계열 없음</text>
+  <text id="s1r06_urban_effect">이 밈을 보유하면 플레이어는 Binah 결말로 향합니다.</text>
+</localize>

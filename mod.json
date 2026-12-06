@@ -1,0 +1,11 @@
+{
+  "id": "ykmt.LobotomyRougeLike",
+  "folderName": "ykmt_LobotomyRougeLike",
+  "name": "LobotomyRougeLike",
+  "assemblyName": "NewGameMode",
+  "sourceDir": "src",
+  "outputDir": "build",
+  "description": "A Rouge mode for Lobotomy Corporation: explore a Branch from the title screen."
+}
+
+

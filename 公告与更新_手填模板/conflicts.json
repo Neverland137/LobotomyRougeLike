@@ -1,0 +1,7 @@
+{
+  "_comment": "PUBLIC compatibility library template. Publish as conflicts.json next to channel.json. Only status=confirmed entries are shown to players. Never put player data here.",
+  "schema": 1,
+  "updatedAt": "2026-12-04T00:00:00Z",
+  "version": "2026-12-04.1",
+  "entries": []
+}

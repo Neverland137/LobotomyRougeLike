@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="s1r05_time_name">Cherish Time</text>
+  <text id="s1r05_time_goal">Switch the game speed fewer than 99 times</text>
+  <text id="s1r05_silence_name">Price of Silence</text>
+  <text id="s1r05_silence_desc">Grade 3 Meme - No School</text>
+  <text id="s1r05_silence_effect">While holding this Meme, the player will head toward the Hokma ending. When employees take fear damage from WhiteNight or its apostles, the fear level is always treated as "Easy"; when this Meme is obtained, if One Sin and Hundreds of Good Deeds is contained, remove it.</text>
+  <text id="s1r05_state_active">In Progress</text>
+  <text id="s1r05_state_failed">Failed</text>
+  <text id="s1r05_state_completed">Completed</text>
+  <text id="s1r06_urban_name">City Ban</text>
+  <text id="s1r06_urban_desc">Grade 3 Meme - No School</text>
+  <text id="s1r06_urban_effect">While holding this Meme, the player will head toward the Binah ending.</text>
+</localize>

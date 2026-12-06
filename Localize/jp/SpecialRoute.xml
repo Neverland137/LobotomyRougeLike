@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<localize>
+  <text id="s1r05_time_name">時を惜しむ</text>
+  <text id="s1r05_time_goal">ゲーム速度の切り替え回数が99回未満</text>
+  <text id="s1r05_silence_name">沈黙の代償</text>
+  <text id="s1r05_silence_desc">レベル3ミーム - 無流派</text>
+  <text id="s1r05_silence_effect">このミームを所持していると、プレイヤーはHokmaの結末へ進む。職員が白夜と使徒から恐怖ダメージを受けた場合、恐怖レベルは一律で「軽い」として扱われる。このミームを獲得した時、「一罪と百善」を収容している場合はそれを除去する。</text>
+  <text id="s1r05_state_active">進行中</text>
+  <text id="s1r05_state_failed">失敗</text>
+  <text id="s1r05_state_completed">完了</text>
+  <text id="s1r06_urban_name">都市禁令</text>
+  <text id="s1r06_urban_desc">レベル3ミーム - 無流派</text>
+  <text id="s1r06_urban_effect">このミームを所持していると、プレイヤーはBinahの結末へ進む。</text>
+</localize>
