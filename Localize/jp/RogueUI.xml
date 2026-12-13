@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <localize>
   <text id="rlui_mood_rage">激怒</text>
   <text id="rlui_mood_anger">怒り</text>
@@ -6,8 +6,8 @@
   <text id="rlui_mood_leisure">悠遊</text>
   <text id="rlui_mood_rage_desc">融解4で惨白の黄昏または紫の真夜中を生成する。試練が強化され、勝利報酬はワンダー300、さらに90%の確率でレベル2ミーム3つから2つ、10%の確率でレベル3ミーム2つから1つを選べる。</text>
   <text id="rlui_mood_anger_desc">融解4で惨白の黄昏または紫の真夜中を生成する。勝利報酬はワンダー200、さらにランダムなレベル2ミーム3つから1つを選べる。</text>
-  <text id="rlui_mood_peace_desc">その日は試練が生成されない。その日に獲得する独立PEboxが200%になる。</text>
-  <text id="rlui_mood_leisure_desc">その日は試練が生成されない。融解5でショップが開く時、同時にアクシオムも開く。</text>
+  <text id="rlui_mood_peace_desc">その日は試練が生成されない。その日に獲得する独立PEboxが150%になる。</text>
+  <text id="rlui_mood_leisure_desc">融解4で惨白の黄昏または紫色の午夜が生成されるが、そのHPは50%になる。融解5でショップが開く時、同時にアクシオムも開く。</text>
   <text id="rlui_mood_prompt">その日の感情を選択してください。選択が完了するまでゲームは停止します。</text>
   <text id="rlui_setup_replace_prompt">現在の探索を置き換えますか？</text>
   <text id="rlui_setup_seed_prompt">支部を探索
@@ -86,10 +86,14 @@
   <text id="rlui_update_verified">検証に成功しました。外部アップデータに引き渡す準備をしています……</text>
   <text id="rlui_update_no_updater">外部アップデータが利用できません</text>
   <text id="rlui_update_old_unchanged">{0} 旧バージョンは変更されていません。</text>
+  <text id="rlui_update_nexus_hint">オンライン更新が何度も失敗する場合は、
+Nexusまたは交流グループ150247945から更新をダウンロードしてください。この方法を使う場合、古いMODを完全に削除する必要があります。
+https://www.nexusmods.com/lobotomycorporation/mods/1565</text>
+  <text id="rlui_console_seed_copied">シードをクリップボードにコピーしました：{0}</text>
   <text id="rlui_link">リンク</text>
   <text id="rlui_update_confirm">アップデートを確認</text>
-  <text id="rlui_update_skip">アップデートをスキップ
-しnexusリンクをコピー</text>
+  <text id="rlui_update_skip">更新をスキップ
+Nexusリンクをコピー</text>
   <text id="rlui_update_later">後で更新</text>
   <text id="rlui_update_generic">MODを更新</text>
   <text id="rlui_grade_format">{0} - {1}</text>

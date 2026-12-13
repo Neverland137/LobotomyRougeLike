@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 
 
 <localize>
@@ -48,7 +48,7 @@
 
 <text id="meme_10008_name">人为财死</text>
 <text id="meme_10008_desc">2级模因-无流派</text>
-<text id="meme_10008_special_desc">每拥有50奇思，员工造成的伤害提升2%，受到的伤害降低2%。</text>
+<text id="meme_10008_special_desc">每拥有50奇思，员工造成的伤害提升2%，受到的伤害降低2%，上限20%。</text>
 
 <text id="meme_10009_name">TT2协议失调</text>
 <text id="meme_10009_desc">1级模因-无流派</text>
@@ -67,8 +67,8 @@
 <text id="meme_10013_special_desc">职员造成【特殊伤害】时，恢复伤害量10%的血量和精神值。特殊伤害：附加伤害，暴击伤害，反击伤害。</text>
 
 <text id="meme_10014_name">岂曰无衣</text>
-<text id="meme_10014_desc">3级模因-无流派</text>
-<text id="meme_10014_special_desc">每经过10秒钟，同一区域内的员工将均分血量和精神值。</text>
+<text id="meme_10014_desc">2级模因-无流派</text>
+<text id="meme_10014_special_desc">员工受到致死或致疯伤害时，公司内最健康的员工将代替其承担本次伤害。</text>
 
 <text id="meme_10015_name">众志成城</text>
 <text id="meme_10015_desc">2级模因-无流派</text>
@@ -93,7 +93,7 @@
 
 <text id="meme_10020_name">降本增效</text>
 <text id="meme_10020_desc">2级模因-无流派</text>
-<text id="meme_10020_special_desc">每拥有一个诅咒模因，职员受到的红/白/黑色伤害减免10%，受到的蓝色伤害减免15%。免伤上限为60%。</text>
+<text id="meme_10020_special_desc">每拥有一个诅咒模因，职员受到的伤害减免3%，上限30%。</text>
 
 <text id="meme_10021_name">扁平化管理</text>
 <text id="meme_10021_desc">没填文本</text>
@@ -190,7 +190,7 @@
 <text id="meme_10038_special_desc">结束一天时，如果当天从未使用暂停，则获得50奇思。</text>
 
 <text id="meme_10039_name">风险溢价</text>
-<text id="meme_10039_desc">1级模因-无流派</text>
+<text id="meme_10039_desc">2级模因-无流派</text>
 <text id="meme_10039_special_desc">结束一天时，每收容1个ALEPH级异想体，获得50奇思。</text>
 
   <text id="meme_102_name">反应选择性</text>
@@ -292,7 +292,7 @@
 
 <text id="meme_602_name">资源动员</text><text id="meme_602_desc">1级模因-文职流派</text><text id="meme_602_special_desc">文职流派：文职将依次造成四种类型的伤害，造成的伤害提升至200%。</text>
 
-<text id="meme_603_name">协同治理</text><text id="meme_603_desc">2级模因-文职流派</text><text id="meme_603_special_desc">文职流派：文职的血量、精神值提升至60，移速提升至10，受到的伤害减免85%。</text>
+<text id="meme_603_name">协同治理</text><text id="meme_603_desc">2级模因-文职流派</text><text id="meme_603_special_desc">文职流派：文职的血量、精神值提升至80，移速提升至10，受到的伤害减免30%。</text>
 
 <text id="meme_604_name">参与式治理</text><text id="meme_604_desc">2级模因-文职流派</text><text id="meme_604_special_desc">文职流派：文职造成伤害时，30%概率为目标添加与造成的伤害类型相对应的30%易伤效果，持续5秒，该效果可叠加，但持续时长不可叠加。</text>
 
@@ -308,15 +308,15 @@
 
 <text id="meme_1067_name">桥接节点d</text><text id="meme_1067_desc">2级模因-暴击附伤流派联动</text><text id="meme_1067_special_desc">暴击附伤流派联动-造成【附加伤害】时，有概率再造成一次相同的【暴击伤害】。【附加伤害】的数值越高，造成【暴击伤害】的概率越高。</text>
 
-<text id="meme_701_name">损伤容限</text><text id="meme_701_desc">1级模因-限伤流派</text><text id="meme_701_special_desc">限伤流派：职员受到伤害时，若本次伤害超过200点，则将其【限制】为100点。【限制】：将超出阈值的伤害降低为固定值，该效果在抗性结算前生效。若多个【限制】同时触发，则选取【限制】结果最低的那一个触发。</text>
+<text id="meme_701_name">损伤容限</text><text id="meme_701_desc">1级模因-限伤流派</text><text id="meme_701_special_desc">限伤流派：职员受到伤害时，若本次伤害超过100点，则将其【限制】为40点。【限制】：将超出阈值的伤害降低为固定值，该效果在抗性结算前生效。若多个【限制】同时触发，则选取【限制】结果最低的那一个触发。</text>
 
-<text id="meme_702_name">止裂</text><text id="meme_702_desc">1级模因-限伤流派</text><text id="meme_702_special_desc">限伤流派：职员受到伤害时，若血量或精神值低于20%，且本次伤害超过20点，则将本次伤害【限制】为20点。</text>
+<text id="meme_702_name">止裂</text><text id="meme_702_desc">1级模因-限伤流派</text><text id="meme_702_special_desc">限伤流派：职员受到伤害时，若血量或精神值低于20%，且本次伤害超过血量或精神值的4%，则将本次伤害【限制】为血量或精神值的4%。</text>
 
 <text id="meme_703_name">自愈合</text><text id="meme_703_desc">1级模因-限伤流派</text><text id="meme_703_special_desc">限伤流派：职员触发【限制】时，恢复与【限制】值等量的血量和精神值。该效果有20秒CD。</text>
 
-<text id="meme_704_name">裂纹钝化</text><text id="meme_704_desc">2级模因-限伤流派</text><text id="meme_704_special_desc">限伤流派：职员受到伤害时，若本次伤害超过40点，则有30%概率将其【限制】为40点。</text>
+<text id="meme_704_name">裂纹钝化</text><text id="meme_704_desc">2级模因-限伤流派</text><text id="meme_704_special_desc">限伤流派：职员受到伤害时，若本次伤害超过40点，则将其【限制】为30点。</text>
 
-<text id="meme_705_name">塑性耗能</text><text id="meme_705_desc">2级模因-限伤流派</text><text id="meme_705_special_desc">限伤流派：职员累计触发10次【限制】时，获得一层80点的全属性护盾，该护盾持续60秒。</text>
+<text id="meme_705_name">塑性耗能</text><text id="meme_705_desc">2级模因-限伤流派</text><text id="meme_705_special_desc">限伤流派：职员累计触发10次【限制】时，获得一层200点的全属性护盾，该护盾持续60秒。</text>
 
 <text id="meme_706_name">相变增韧</text><text id="meme_706_desc">3级模因-限伤流派</text><text id="meme_706_special_desc">限伤流派：职员受到伤害时，将本次伤害类型改为真实伤害，同时【限制】为1点。所有员工的血量上限和精神上限固定为15点，即使上限超过15点，其血量和精神值也不会超过15点。因此而损失的勇气与谨慎【永久属性】按照1：4的比例分配到自律属性和正义属性上。获得该模因时，其余所有限伤流派的模因将转化为同等级的随机模因。</text>
 
@@ -350,7 +350,7 @@
 
 <text id="meme_1049_name">大洗牌！</text><text id="meme_1049_desc">2级模因-无流派</text><text id="meme_1049_special_desc">获得此模因时，立刻失去所有模因，并获得等量的同等级的随机模因，且诅咒模因数量不变。</text>
 
-<text id="meme_1050_name">云中行走</text><text id="meme_1050_desc">3级模因-无流派</text><text id="meme_1050_special_desc">获得的奇思数量翻倍，获得模因时额外获得一个同等级的随机模因，商店刷新次数增加一次，但接下来的每一帧都有0.003%的概率使游戏立刻结束，还有0.003%的概率获得一个0级模因。</text>
+<text id="meme_1050_name">云中行走</text><text id="meme_1050_desc">3级模因-无流派</text><text id="meme_1050_special_desc">获得的奇思数量翻倍，获得模因时额外获得一个同等级的随机模因，商店刷新次数增加一次，但接下来的每一帧都有0.001%的概率使游戏立刻结束，还有0.001%的概率获得一个0级模因。</text>
 
 <text id="meme_1052_name">第7颗</text><text id="meme_1052_desc">暂无</text><text id="meme_1052_special_desc">将处决弹替换为魔弹。</text>
 
@@ -411,19 +411,19 @@
 
 <text id="meme_1001_name">受力重分配</text>
 <text id="meme_1001_desc">1级模因-强抗流派</text>
-<text id="meme_1001_special_desc">强抗流派：使护甲最低的一项抗性减半，若存在多种最低的抗性，则按照蓝抗＞黑抗＞白抗＞红抗的优先级减半。</text>
+<text id="meme_1001_special_desc">强抗流派：使护甲最低的一项抗性-0.3，若存在多种最低的抗性，则按照蓝抗＞黑抗＞白抗＞红抗的优先级选择。</text>
 <text id="meme_1002_name">延性设计</text>
 <text id="meme_1002_desc">1级模因-强抗流派</text>
-<text id="meme_1002_special_desc">强抗流派：使护甲的所有抗性-0.2,最低为0。</text>
+<text id="meme_1002_special_desc">强抗流派：使护甲的所有抗性-0.1,最低为0。</text>
 <text id="meme_1003_name">刚度优化</text>
 <text id="meme_1003_desc">1级模因-强抗流派</text>
-<text id="meme_1003_special_desc">强抗流派：使护甲的所有抗性变为其平均值。若结果为2位小数，则向下取整为1位。</text>
+<text id="meme_1003_special_desc">强抗流派：使护甲的所有抗性变为其平均值+0.1。若结果为2位小数，则向下取整为1位。</text>
 <text id="meme_1004_name">约束效应</text>
 <text id="meme_1004_desc">2级模因-强抗流派</text>
-<text id="meme_1004_special_desc">强抗流派：使护甲的随机抗性-0.8，允许抗性降为负值。</text>
+<text id="meme_1004_special_desc">强抗流派：使护甲的随机抗性-0.6，允许抗性降为负值。</text>
 <text id="meme_1005_name">拱效应</text>
 <text id="meme_1005_desc">2级模因-强抗流派</text>
-<text id="meme_1005_special_desc">强抗流派：护甲每有一项抗性小于等于0，穿戴该护甲的员工造成的伤害就+100%。</text>
+<text id="meme_1005_special_desc">强抗流派：护甲每有一项抗性小于等于0，穿戴该护甲的员工造成的伤害就+50%。</text>
 <text id="meme_1006_name">多道防线</text>
 <text id="meme_1006_desc">3级模因-强抗流派</text>
 <text id="meme_1006_special_desc">强抗流派：使所有护甲的随机一项抗性变为已有护甲中的最高值。</text>

@@ -26,8 +26,10 @@ namespace NewGameMode
         public static int GetBuffCount(MemeInfo info)
         {
             if (info == null) return BuffCountDisabled;
-            if (info.id == 10008) return WonderModel.instance.money / 50;
-            if (info.id == 10020 || info.id == 10037)
+            if (info.id == 10008) return Math.Min(10, WonderModel.instance.money / 50);
+            if (info.id == 10020)
+                return Math.Min(10, MemeManager.instance.current_list.Count(m => m != null && m.metaInfo != null && m.metaInfo.curse));
+            if (info.id == 10037)
                 return MemeManager.instance.current_list.Count(m => m != null && m.metaInfo != null && m.metaInfo.curse);
             if (info.id == 10039)
                 return CreatureManager.instance == null ? 0 : CreatureManager.instance.GetCreatureList().Count(c => c != null && c.metaInfo != null && c.metaInfo.GetRiskLevel() == RiskLevel.ALEPH);
@@ -132,6 +134,7 @@ namespace NewGameMode
         }
 
         public virtual bool TryPreventDeath(AgentModel agent) { return false; }
+        public virtual bool TryRedirectFatalDamage(UnitModel actor, WorkerModel victim, DamageInfo dmg) { return false; }
 
         public virtual void CreatureTakeDamage(UnitModel actor, UnitModel victim, ref DamageInfo dmg)//在异想体被扣减血量后才生效
         {

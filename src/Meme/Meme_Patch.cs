@@ -216,6 +216,43 @@ namespace NewGameMode
                     (bool)typeof(ConsoleScript).GetField("systemLogEnter", flags).GetValue(__instance) ||
                     (bool)typeof(ConsoleScript).GetField("angelaLogEnter", flags).GetValue(__instance)) return;
                 var parts = command.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length == 2 && parts[0].Equals("huashu", StringComparison.OrdinalIgnoreCase))
+                {
+                    bool dugou = parts[1].Equals("dugou", StringComparison.OrdinalIgnoreCase);
+                    bool meibi = parts[1].Equals("meibi", StringComparison.OrdinalIgnoreCase);
+                    if (!dugou && !meibi) return;
+                    command = "huashu handled";
+                    if (!ConsoleRunReady()) return;
+                    if (dugou)
+                    {
+                        GrantConsoleMeme(10050, true); // 云中行走
+                        GrantConsoleMeme(504, true);   // 轮盘赌
+                    }
+                    else
+                    {
+                        GrantConsoleMeme(505, false);  // All In
+                    }
+                    S1Flow.SaveDayLoopChanges();
+                    S1Flow.Trigger("console.huashu." + (dugou ? "dugou" : "meibi"),
+                        dugou ? "meme=10050,504 furnaceLocked=true" : "meme=505 furnaceLocked=false");
+                    return;
+                }
+                if (parts.Length == 3 && parts[0].Equals("ykmt", StringComparison.OrdinalIgnoreCase) &&
+                    parts[1].Equals("check", StringComparison.OrdinalIgnoreCase) && parts[2].Equals("seed", StringComparison.OrdinalIgnoreCase))
+                {
+                    command = "ykmt handled";
+                    if (!ConsoleRunReady()) return;
+                    string seed = S1Flow.Run.seed.ToString();
+                    try { GUIUtility.systemCopyBuffer = seed; }
+                    catch (Exception copyError)
+                    {
+                        Harmony_Patch.LogWarning("[LobotomyRougeLike] console check seed clipboard failed " + copyError.GetType().Name);
+                    }
+                    EnergyAndOverload_Patch.AddRougeLikeConversation(string.Format(
+                        LocalizeTextDataModel.instance.GetText("rlui_console_seed_copied"), seed));
+                    S1Flow.Trigger("console.check.seed", "seed=" + seed + " copied=true angela=true");
+                    return;
+                }
                 if (parts.Length >= 2 && parts[0].Equals("feiju", StringComparison.OrdinalIgnoreCase))
                 {
                     if (parts.Length > 3 || !parts[1].Equals("allcurse", StringComparison.OrdinalIgnoreCase)) return;
@@ -269,6 +306,23 @@ namespace NewGameMode
                 Harmony_Patch.LogError("[LobotomyRougeLike] console command failed: " + ex);
                 if (S1Flow.SessionActive && S1Flow.Run != null) S1Flow.Fail(ex);
             }
+        }
+
+        static bool ConsoleRunReady()
+        {
+            if (ModeSafety.IsRogue && S1Flow.SessionActive && S1Flow.Run != null && !S1Flow.Restoring && S1Flow.TechnicalError == null) return true;
+            Harmony_Patch.LogWarning("[LobotomyRougeLike] console: no active roguelike run");
+            return false;
+        }
+
+        static MemeModel GrantConsoleMeme(int id, bool furnaceLocked)
+        {
+            if (MemeManager.GetMemeInfo(id) == null)
+                throw new InvalidOperationException("Console meme definition missing: " + id);
+            var added = MemeManager.instance.CreateMemeModelForConsole(id, furnaceLocked);
+            if (added == null || added.metaInfo == null || added.metaInfo.id != id || added.script == null || !MemeManager.instance.current_list.Contains(added))
+                throw new InvalidOperationException("Console meme grant failed: " + id);
+            return added;
         }
 
         static void GrantAllCurses(bool easy)
@@ -888,7 +942,7 @@ namespace NewGameMode
 
         [HPHelper(typeof(WorkerModel), "TakeDamage", typeof(UnitModel), typeof(DamageInfo))]
         [HPPrefix]
-        public static void Meme_WorkerTakeDamage(WorkerModel __instance, UnitModel actor, ref DamageInfo dmg, out SpecialDamageState __state)
+        public static bool Meme_WorkerTakeDamage(WorkerModel __instance, UnitModel actor, ref DamageInfo dmg, out SpecialDamageState __state)
         {
             __state = null;
             try
@@ -907,19 +961,30 @@ namespace NewGameMode
                     if (special != null) { converted.outgoingDispatched = special.outgoingDispatched; converted.generatedDirect = special.generatedDirect; converted.chainMask = special.chainMask; }
                     dmg = converted;
                 }
+                if (ModeSafety.IsRogue && MemeManager.instance.TryRedirectFatalDamage(actor, __instance, dmg))
+                {
+                    __state = null;
+                    return false;
+                }
                 __state = BeginSpecial(actor, __instance, ref dmg);
                 MemeManager.instance.WorkerTakeDamage(actor, __instance, dmg);
                 if (__state != null && __state.dispatchAfter) dmg.min = dmg.max = dmg.GetDamage();
+                return true;
             }
-            catch (Exception ex) { AbortSpecial(__state); __state = null; Harmony_Patch.logger.Error(ex); }
+            catch (Exception ex) { AbortSpecial(__state); __state = null; Harmony_Patch.logger.Error(ex); return true; }
         }
 
         [HPHelper(typeof(WorkerModel), "TakeDamageWithoutEffect", typeof(UnitModel), typeof(DamageInfo))]
         [HPPrefix]
-        public static void Meme_WorkerTakeDamageWithoutEffect(WorkerModel __instance, UnitModel actor, ref DamageInfo dmg)
+        public static bool Meme_WorkerTakeDamageWithoutEffect(WorkerModel __instance, UnitModel actor, ref DamageInfo dmg)
         {
-            try { NormalizeAdditionalForWorker(ref dmg); }
-            catch (Exception ex) { Harmony_Patch.logger.Error(ex); }
+            try
+            {
+                NormalizeAdditionalForWorker(ref dmg);
+                if (ModeSafety.IsRogue && MemeManager.instance.TryRedirectFatalDamage(actor, __instance, dmg)) return false;
+                return true;
+            }
+            catch (Exception ex) { Harmony_Patch.logger.Error(ex); return true; }
         }
 
         [HPHelper(typeof(WorkerModel), "TakeDamage", typeof(UnitModel), typeof(DamageInfo))]

@@ -40,7 +40,7 @@ namespace BaseMeme
             }
 
             float rate = 0;//减伤率
-            rate = Math.Min(cnt * ((dmg.type == RwbpType.R || dmg.type == RwbpType.W || dmg.type == RwbpType.B) ? 0.1f : 0.15f), 0.6f);
+            rate = Math.Min(cnt * 0.03f, 0.30f);
 
             dmg.min -= dmg.min * rate;
             dmg.max -= dmg.max * rate;

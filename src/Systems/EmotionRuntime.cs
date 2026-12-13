@@ -37,6 +37,10 @@ namespace NewGameMode
             run.daily.emotionRewardGrade = 0; run.daily.emotionRewardRemaining = 0;
         }
         public static bool HasOrdeal(RogueRun run) { return run != null && run.emotionSelected && (run.emotionChoice == (int)EmotionChoice.Anger || run.emotionChoice == (int)EmotionChoice.Rage); }
+        static OrdealBase leisureOrdeal;
+        public static OrdealBase LeisureOrdeal { get { return leisureOrdeal; } }
+        public static void SetLeisureOrdeal(OrdealBase ordeal) { leisureOrdeal = ordeal; }
+        public static void ClearLeisureOrdeal() { leisureOrdeal = null; }
         public static int WonderReward(RogueRun run) { return run != null && run.emotionChoice == (int)EmotionChoice.Rage ? 300 : 200; }
         public static int MemeGrade(RogueRun run) { return run != null && run.daily != null && run.daily.emotionRewardGrade > 0 ? run.daily.emotionRewardGrade : run != null && run.emotionChoice == (int)EmotionChoice.Rage ? 3 : 2; }
         public static bool Complete(RogueRun run)

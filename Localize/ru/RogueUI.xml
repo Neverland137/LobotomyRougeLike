@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <localize>
   <text id="rlui_mood_rage">Ярость</text>
   <text id="rlui_mood_anger">Гнев</text>
@@ -6,8 +6,8 @@
   <text id="rlui_mood_leisure">Безмятежность</text>
   <text id="rlui_mood_rage_desc">Расплавление 4 создаёт Бледные сумерки или Пурпурную полночь; испытания усилены. За победу — 300 Чудес, а также шанс 90% выбрать 2 из 3 мемов 2-го уровня и шанс 10% выбрать 1 из 2 мемов 3-го уровня.</text>
   <text id="rlui_mood_anger_desc">Расплавление 4 создаёт Бледные сумерки или Пурпурную полночь; за победу — 200 Чудес и выбор 1 из 3 случайных мемов 2-го уровня.</text>
-  <text id="rlui_mood_peace_desc">В этот день испытания не появляются; получаемый независимый PEBOX — 200%.</text>
-  <text id="rlui_mood_leisure_desc">В этот день испытания не появляются; когда на расплавлении 5 открывается магазин, одновременно открывается «Аксиома».</text>
+  <text id="rlui_mood_peace_desc">В этот день испытания не появляются; получаемый независимый PEBOX — 150%.</text>
+  <text id="rlui_mood_leisure_desc">На расплавлении 4 появляются Бледные сумерки или Фиолетовая полночь с 50% HP; когда на расплавлении 5 открывается магазин, одновременно открывается «Аксиома».</text>
   <text id="rlui_mood_prompt">Выберите настроение дня. Игра приостановлена до завершения выбора.</text>
   <text id="rlui_setup_replace_prompt">Заменить текущее исследование?</text>
   <text id="rlui_setup_seed_prompt">Исследовать филиал
@@ -86,6 +86,10 @@
   <text id="rlui_update_verified">Проверка пройдена, передача внешнему обновщику…</text>
   <text id="rlui_update_no_updater">Внешний обновщик недоступен</text>
   <text id="rlui_update_old_unchanged">{0} старая версия не изменена.</text>
+  <text id="rlui_update_nexus_hint">Если онлайн-обновление постоянно не удаётся,
+скачайте обновление с Nexus или в сообществе 150247945. При этом способе нужно полностью удалить старую версию мода.
+https://www.nexusmods.com/lobotomycorporation/mods/1565</text>
+  <text id="rlui_console_seed_copied">Сид скопирован в буфер обмена: {0}</text>
   <text id="rlui_link">Ссылка</text>
   <text id="rlui_update_confirm">Подтвердить обновление</text>
   <text id="rlui_update_skip">Пропустить обновление

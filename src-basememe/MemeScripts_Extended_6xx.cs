@@ -61,11 +61,11 @@ namespace NewGameMode
                 foreach (var previous in old) officer.RemoveUnitBuf(previous);
                 if (!held || officer.IsDead()) continue;
                 var buf = new OfficerStatBuf();
-                buf.maxHp = 60 - officer.maxHp;
-                buf.maxMental = 60 - officer.maxMental;
+                buf.maxHp = 80 - officer.maxHp;
+                buf.maxMental = 80 - officer.maxMental;
                 buf.movementSpeed = (10f - officer.baseMovement) * 25f - officer.movement;
                 officer.AddUnitBuf(buf);
-                if (old.Length == 0) { officer.hp = 60f; officer.mental = 60f; }
+                if (old.Length == 0) { officer.hp = 80f; officer.mental = 80f; }
             }
         }
         public override void OnGet() { base.OnGet(); Refresh(); }
@@ -75,8 +75,8 @@ namespace NewGameMode
         public override void WorkerTakeDamage(UnitModel actor, UnitModel victim, ref DamageInfo dmg)
         {
             if (!ClerkMemeRules.IsClerk(victim)) return;
-            dmg.min *= .15f;
-            dmg.max *= .15f;
+            dmg.min *= .70f;
+            dmg.max *= .70f;
         }
     }
 

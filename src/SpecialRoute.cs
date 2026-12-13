@@ -29,6 +29,7 @@ namespace NewGameMode
         static MissionSlot slot;
         static MissionSlot omenSlot;
         static int lastBossLevel;
+        static int hokmaAdventAttempts;
         static bool initializing, cleaning;
         static readonly BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         static FieldInfo Field(Type type, string name)
@@ -261,6 +262,19 @@ namespace NewGameMode
                 State.whiteId = whites[0].instanceId; S1Flow.SaveDayLoopChanges();
                 Log("white.recover", "source=deployment existing=true instance=" + State.whiteId); return;
             }
+            // A mod or a native room swap can change both the instance id and the
+            // room between PrepareDeployment and the final StartGame click. If
+            // there is exactly one live WhiteNight/DeathAngel, adopt it instead
+            // of leaving whiteId/whiteRoom stale and failing at SelectBoss.
+            if (whites.Length == 1 && whites[0].script is DeathAngel)
+            {
+                var only = whites[0];
+                if (string.IsNullOrEmpty(only.entryNodeId) || MapGraph.instance.GetNodeById(only.entryNodeId) == null ||
+                    creatures.Any(c => !ReferenceEquals(c, only) && c.entryNodeId == only.entryNodeId))
+                    throw new IOException("Route WhiteNight moved to an invalid or occupied room");
+                State.whiteId = only.instanceId; State.whiteRoom = only.entryNodeId; S1Flow.SaveDayLoopChanges();
+                Log("white.recover", "source=unique-world instance=" + State.whiteId + " room=" + State.whiteRoom); return;
+            }
             if (whites.Length != 0 || creatures.Any(c => c.entryNodeId == State.whiteRoom)) throw new IOException("Route WhiteNight room is occupied or ambiguous");
             var room = SefiraManager.instance.GetOpendSefiraList().SelectMany(s => s.isolateManagement.list.Select(i => new { area = s, room = i })).FirstOrDefault(x => x.room.nodeId == State.whiteRoom);
             if (room == null || MapGraph.instance.GetNodeById(State.whiteRoom) == null) throw new IOException("Route WhiteNight room is unavailable");
@@ -284,7 +298,13 @@ namespace NewGameMode
         static CreatureModel ResolveWhite()
         {
             var candidates = CreatureManager.instance.GetCreatureList().Where(c => c.instanceId == State.whiteId && c.metadataId == 100015 && c.entryNodeId == State.whiteRoom && c.script is DeathAngel).ToArray();
-            if (State.whitePhase != "done" || candidates.Length != 1) throw new IOException("Route WhiteNight/world snapshot mismatch");
+            if (State.whitePhase != "done" || candidates.Length != 1)
+            {
+                var all = CreatureManager.instance.GetCreatureList().Where(c => c.metadataId == 100015)
+                    .Select(c => c.instanceId + "@" + (c.entryNodeId ?? "null") + ":" + (c.script == null ? "null" : c.script.GetType().Name)).ToArray();
+                Log("white.mismatch", "phase=" + State.whitePhase + " id=" + State.whiteId + " room=" + State.whiteRoom + " candidates=" + candidates.Length + " all=" + string.Join(";", all));
+                throw new IOException("Route WhiteNight/world snapshot mismatch");
+            }
             return candidates[0];
         }
         public static void SelectBoss()
@@ -294,6 +314,9 @@ namespace NewGameMode
             State.whiteKilled = false;
             if (Run.runDay == 5 && State.route == "hokma") {
                 if (State.departmentPhase != "done") throw new IOException("Hokma department was not prepared before deployment");
+                // Recover a room/instance swap that happened after the initial
+                // PrepareDeployment pass and before the player clicked Start.
+                RecoverDeploymentWhite();
                 ResolveWhite();
             }
             Log("route.holding", "day="+Run.runDay+" route="+State.route+" held="+Held(Silence));
@@ -323,6 +346,19 @@ namespace NewGameMode
         static void StartHokma()
         {
             if (!Managing || !HokmaRoute || State.startupPhase != "new" || boss == null || boss.Script == null || boss.Script.AnimScript == null) return;
+            int live = AgentManager.instance == null ? 0 : AgentManager.instance.GetAgentList().Count(a => a != null && !a.IsDead() && !Run.deadAgents.Contains(a.instanceId) && a.GetWorkerUnit() != null);
+            if (live < 12)
+            {
+                State.startupPhase = "error";
+                S1Flow.Fail(new IOException("Hokma WhiteNight requires 12 live deployed employees; have " + live + "; no retry loop"));
+                return;
+            }
+            if (hokmaAdventAttempts >= 3)
+            {
+                State.startupPhase = "error";
+                S1Flow.Fail(new IOException("Hokma WhiteNight advent failed after 3 attempts"));
+                return;
+            }
             State.startupPhase = "intent"; Intent("hokma-start");
             try {
                 initializing = true; lastBossLevel = 0;
@@ -336,12 +372,15 @@ namespace NewGameMode
                 if (State.adventPhase != "done")
                 {
                     // The native white-night component can initialize one frame
-                    // after the route boss. Defer and retry instead of turning a
-                    // transient advent failure into a permanent technical pause.
+                    // after the route boss. Defer and retry only a bounded number
+                    // of times; an endless retry replays the Hokma animation and
+                    // repeatedly rewrites the save (the source of File.Replace 1175).
+                    hokmaAdventAttempts++;
                     State.startupPhase = "new"; S1Flow.SaveDayLoopChanges();
-                    Log("route.wait_advent", "adventPhase=" + State.adventPhase + " retry=true");
+                    Log("route.wait_advent", "adventPhase=" + State.adventPhase + " retry=true attempt=" + hokmaAdventAttempts + "/3");
                     return;
                 }
+                hokmaAdventAttempts = 0;
                 ShopManager.Level(6);
                 Log("route.boss", "type=ChokhmahBossBase realInstance=true boundRun="+boundRun);
                 Log("route.level6", "level=6 nativeBossPhases=3,6 roomOverload=false");
@@ -397,7 +436,15 @@ namespace NewGameMode
             try {
                 // Every WhiteNight in this isolated run must be owned; never allow the stock direct-file fallback.
                 if (!OurWhite(__instance.model) || !Managing || cleaning) {
-                    if (!S1Flow.Restoring) S1Flow.Fail(new IOException("Unowned or inactive run WhiteNight advent rejected"));
+                    if (!S1Flow.Restoring)
+                    {
+                        if (SpecialRoute.HokmaRoute) S1Flow.Fail(new IOException("Unowned or inactive run WhiteNight advent rejected"));
+                        else
+                        {
+                            if (__instance.model != null && __instance.model.qliphothCounter <= 0) __instance.model.AddQliphothCounter();
+                            Log("white.unowned.ignored", "id=" + (__instance.model == null ? -1 : __instance.model.instanceId) + " managing=" + Managing + " cleaning=" + cleaning + " route=" + State.route);
+                        }
+                    }
                     return false;
                 }
                 if (Run.runDay < 5) {

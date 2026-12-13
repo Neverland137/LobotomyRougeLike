@@ -40,7 +40,7 @@ namespace NewGameMode
                 current.SetSummary(
                     LocalizeTextDataModel.instance.GetText(ResultTitleKey(background)),
                     S1Flow.Run.seed.ToString(),
-                    StartSetupUI.GradeLabel(S1Flow.Run.difficulty),
+                    StartSetupUI.GradeLabel(S1Flow.Run.VisibleDifficulty),
                     StartSetupUI.MinisterLabel(S1Flow.Run.ministerId),
                     (int)Math.Max(0f, S1Flow.Run.elapsedSeconds),
                     S1Flow.Run.FinalAward,

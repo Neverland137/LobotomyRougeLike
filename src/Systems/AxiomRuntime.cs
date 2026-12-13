@@ -24,7 +24,7 @@ namespace NewGameMode
         public void Validate(int runDay)
         {
             if (day < 0 || day > runDay || generation < 0 || abnormalityIds == null || memeIds == null || claimed == null ||
-                abnormalityIds.Count != memeIds.Count || claimed.Count != memeIds.Count || memeIds.Count > 10 ||
+                abnormalityIds.Count != memeIds.Count || claimed.Count != memeIds.Count || memeIds.Count > 16 ||
                 (phase != "idle" && phase != "intent" && phase != "applying" && phase != "done" && phase != "granted" && phase != "error"))
                 throw new InvalidOperationException("Invalid axiom state");
         }
@@ -63,7 +63,7 @@ namespace NewGameMode
                 S1Flow.Trigger("axiom.offer", "index=" + i + " grade=" + grade + " abnormality=" + creature.instanceId + " meme=" + meme.id);
             }
             run.axiom.generation++; run.axiom.phase = "done"; S1Flow.SaveDayLoopChanges(); S1Flow.Trigger("axiom.open", "day=" + run.runDay + " draws=" + run.axiom.memeIds.Count + " replacement=true");
-            if (DifficultyRules.Current > 0) S1Flow.Trigger("difficulty.axiom", "level=" + (DifficultyRules.Current + 1) + " offers=" + offerCount);
+            S1Flow.Trigger("difficulty.axiom", "level=" + DifficultyRules.Current + " offers=" + offerCount);
         }
         public static bool Exchange(RogueRun run, int index)
         {

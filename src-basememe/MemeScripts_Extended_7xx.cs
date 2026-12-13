@@ -17,7 +17,7 @@ namespace NewGameMode
     {
         public override float DamageLimit(UnitModel actor, WorkerModel victim, float original)
         {
-            return original > 200f ? 100f : float.PositiveInfinity;
+            return original > 100f ? 40f : float.PositiveInfinity;
         }
     }
     [Serializable]
@@ -25,8 +25,24 @@ namespace NewGameMode
     {
         public override float DamageLimit(UnitModel actor, WorkerModel victim, float original)
         {
-            if (victim != null && original > 20f && ((victim.maxHp > 0 && victim.hp / victim.maxHp < .2f) || (victim.maxMental > 0 && victim.mental / victim.maxMental < .2f))) return 20f;
-            return float.PositiveInfinity;
+            if (victim == null || original <= 0f) return float.PositiveInfinity;
+            var damage = MemeDamageContext.Current == null ? null : MemeDamageContext.Current.damage;
+            RwbpType type = damage == null ? RwbpType.R : damage.type;
+            bool affectsHp = type == RwbpType.R || type == RwbpType.B || type == RwbpType.P || type == RwbpType.N;
+            bool affectsMental = type == RwbpType.W || type == RwbpType.B;
+            float limit = float.PositiveInfinity;
+            if (affectsHp && victim.maxHp > 0 && victim.hp / victim.maxHp < .2f)
+            {
+                float cap = victim.hp * .04f;
+                if (type == RwbpType.P) cap = cap / victim.maxHp * 100f;
+                if (original > cap) limit = Math.Min(limit, cap);
+            }
+            if (affectsMental && victim.maxMental > 0 && victim.mental / victim.maxMental < .2f)
+            {
+                float cap = victim.mental * .04f;
+                if (original > cap) limit = Math.Min(limit, cap);
+            }
+            return limit;
         }
     }
     [Serializable]
@@ -48,7 +64,7 @@ namespace NewGameMode
     {
         public override float DamageLimit(UnitModel actor, WorkerModel victim, float original)
         {
-            return original > 40f && Harmony_Patch.customRandom.NextFloat() < .30f ? 40f : float.PositiveInfinity;
+            return original > 40f ? 30f : float.PositiveInfinity;
         }
     }
     [Serializable]

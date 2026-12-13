@@ -287,8 +287,8 @@
     <suit>0</suit>
     <script>Meme_10014</script>
 
-    <grade>3</grade>
-    <price>400</price>
+    <grade>2</grade>
+    <price>150</price>
 </meme>
 
 <meme id="10015">
@@ -577,8 +577,8 @@
     <suit>0</suit>
     <script>Meme_10039</script>
 
-    <grade>1</grade>
-    <price>80</price>
+    <grade>2</grade>
+    <price>150</price>
 </meme>
 
 <meme id="10030">

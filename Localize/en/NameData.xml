@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <localize>
   <text id="Rouge_Title_Start_Button">Explore Branch</text>
   <text id="Rouge_Title_Continue_Button">Continue Exploration</text>
@@ -74,89 +74,134 @@ You may execute them outright, or bring them back to their senses and recruit th
 【-】Frayed Nerves: When an alarm of level 2 or higher sounds in the company, immediately destroy 1 Grade 1 Meme. This effect triggers only once per day.</text>
   <text id="s1ui_minister_hod_effect">【+】Training Program: Gain 3 additional starting Agents.
 【-】Informant: The panic type of all panicking Agents is forcibly changed to Prudence Panic. The suicide countdown of Prudence Panic is reduced from 30-59 seconds to 20 seconds, but no longer deals mental damage on suicide.</text>
-  <text id="s1ui_minister_netzach_effect">【+】Security Upgrade: Corridor regeneration reactor efficiency becomes 75% of the department main break room regeneration reactor efficiency.
-【-】Mental Fog: Wonder gained -10%.</text>
+  <text id="s1ui_minister_netzach_effect">[+] Security Upgrade: regeneration reactors now restore 8% of staff HP and SP.
+[-] Confusion: gained Wonder -10%.</text>
   <text id="s1ui_difficulty_01_effect">· Enkephalin cap -75%
 · Work speed +200%
-· Independent PEBOX required to extract equipment -25%</text>
-  <text id="s1ui_difficulty_02_effect">· Shop item prices +10%</text>
-  <text id="s1ui_difficulty_03_effect">· Independent PEBOX required to extract equipment -15%
-· Shop item prices +10%</text>
-  <text id="s1ui_difficulty_04_effect">· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -15%
-· Shop item prices +10%</text>
-  <text id="s1ui_difficulty_05_effect">· Damage taken by Agents +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -15%
-· Shop item prices +10%</text>
-  <text id="s1ui_difficulty_06_effect">· Damage taken by Agents +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -15%
-· Shop item prices +10%
-· Furnace explosion chance +5%, success chance -5%</text>
-  <text id="s1ui_difficulty_07_effect">· Damage taken by Agents +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -15%
-· Shop item prices +10%
-· Furnace explosion chance +5%, success chance -5%
-· Axiom exchange slots -1</text>
-  <text id="s1ui_difficulty_08_effect">· Damage taken by Agents +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
-· Shop item prices +10%
-· Furnace explosion chance +5%, success chance -5%
-· Axiom exchange slots -1</text>
-  <text id="s1ui_difficulty_09_effect">· Damage taken by Agents +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
+· Independent PEBOX required for equipment extraction -25%</text>
+  <text id="s1ui_difficulty_02_effect">· Shop item prices +20%</text>
+  <text id="s1ui_difficulty_03_effect">· Independent PEBOX required for equipment extraction -0%
+· Shop item prices +20%</text>
+  <text id="s1ui_difficulty_04_effect">· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction -0%
+· Shop item prices +20%</text>
+  <text id="s1ui_difficulty_05_effect">· Staff take +30% damage
+· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction -0%
+· Shop item prices +20%</text>
+  <text id="s1ui_difficulty_06_effect">· Staff take +30% damage
+· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction -0%
 · Shop item prices +20%
-· Furnace explosion chance +5%, success chance -5%
-· Axiom exchange slots -1</text>
-  <text id="s1ui_difficulty_10_effect">· Damage taken by Agents +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
+· Furnace explosion chance +15%, success chance -15%</text>
+  <text id="s1ui_difficulty_07_effect">· Staff take +30% damage
+· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction -0%
 · Shop item prices +20%
-· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
-· Axiom exchange slots -1</text>
-  <text id="s1ui_difficulty_11_effect">· Damage taken by Agents +20%
-· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
+· Furnace explosion chance +15%, success chance -15%
+· Axiom exchange offers -2</text>
+  <text id="s1ui_difficulty_08_effect">· Staff take +30% damage
+· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction +20%
 · Shop item prices +20%
-· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
-· Axiom exchange slots -1</text>
-  <text id="s1ui_difficulty_12_effect">· Starting Agent count -2
-· Damage taken by Agents +20%
-· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
+· Furnace explosion chance +15%, success chance -15%
+· Axiom exchange offers -2</text>
+  <text id="s1ui_difficulty_09_effect">· Staff take +30% damage
+· Abnormality, Ordeal and Minister HP and max HP +30%
+· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction +20%
 · Shop item prices +20%
-· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
-· Axiom exchange slots -1</text>
+· Furnace explosion chance +15%, success chance -15%
+· Axiom exchange offers -2</text>
+  <text id="s1ui_difficulty_10_effect">· Staff take +30% damage
+· Abnormality, Ordeal and Minister HP and max HP +30%
+· In the shop, grade-1 meme chance +20%, grade-2 -20%
+· Independent PEBOX required for equipment extraction +20%
+· Shop item prices +20%
+· Furnace explosion chance +30%, success chance -30%; investing Wonder can lower explosion chance to 20%
+· Axiom exchange offers -2</text>
+  <text id="s1ui_difficulty_11_effect">· Staff take +40% damage
+· Abnormality, Ordeal and Minister HP and max HP +40%
+· In the shop, grade-1 meme chance +25%, grade-2 -25%
+· Independent PEBOX required for equipment extraction +25%
+· Shop item prices +25%
+· Furnace explosion chance +35%, success chance -35%; investing Wonder can lower explosion chance to 20%
+· Axiom exchange offers -3</text>
+  <text id="s1ui_difficulty_12_effect">· Staff take +50% damage
+· Abnormality, Ordeal and Minister HP and max HP +50%
+· In the shop, grade-1 meme chance +30%, grade-2 -30%
+· Independent PEBOX required for equipment extraction +30%
+· Shop item prices +30%
+· Furnace explosion chance +40%, success chance -40%; investing Wonder can lower explosion chance to 20%
+· Axiom exchange offers -4</text>
   <text id="s1ui_difficulty_13_effect">· Starting Agent count -2
-· Damage taken by Agents +20%
-· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
-· Shop item prices +20%
-· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
-· Axiom exchange slots -2</text>
+· Staff take +60% damage
+· Abnormality, Ordeal and Minister HP and max HP +60%
+· Abnormality, Ordeal and Minister movement speed +50%
+· In the shop, grade-1 meme chance +30%, grade-2 -30%
+· Independent PEBOX required for equipment extraction +30%
+· Shop item prices +40%
+· Furnace explosion chance +40%, success chance -40%; investing Wonder can lower explosion chance to 20%
+· Axiom exchange offers -4</text>
   <text id="s1ui_difficulty_14_effect">· Starting Agent count -4
-· Damage taken by Agents +20%
-· Abnormalities', Ordeals', and Sephirah's HP and max HP +20%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
-· Shop item prices +20%
-· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
-· Axiom exchange slots -2</text>
-  <text id="s1ui_difficulty_15_effect">· Starting Agent count -4
-· Damage taken by Agents +30%
-· Abnormalities', Ordeals', and Sephirah's HP and max HP +30%
-· In the shop, chance to roll a Grade 1 Meme +10%, Grade 2 Meme -10%
-· Independent PEBOX required to extract equipment -0%
-· Shop item prices +20%
-· Furnace explosion chance +15%, success chance -10%, great success chance -5%; by investing Wonder, the explosion chance can be reduced to as low as 10%
-· Axiom exchange slots -2</text>
+· Staff take +80% damage
+· Abnormality, Ordeal and Minister HP and max HP +80%
+· Abnormality, Ordeal and Minister movement speed +100%
+· In the shop, grade-1 meme chance +30%, grade-2 -30%
+· Independent PEBOX required for equipment extraction +30%
+· Shop item prices +40%, sellable items -1
+· Furnace explosion chance +40%, success chance -40%; investing Wonder can lower explosion chance to 20%
+· Axiom exchange offers -4</text>
+  <text id="s1ui_difficulty_15_effect">· Starting Agent count -6
+· Staff take +100% damage
+· Abnormality, Ordeal and Minister HP and max HP +100%
+· Abnormality, Ordeal and Minister movement speed +150%
+· When Violet Midnight spawns, additionally spawn one random-color monolith; when Pale Dusk spawns, additionally spawn one random-color Fixer.
+· In the shop, grade-1 meme chance +30%, grade-2 -30%
+· Independent PEBOX required for equipment extraction +30%
+· Shop item prices +40%, sellable items -2
+· Furnace explosion chance +40%, success chance -40%; investing Wonder can lower explosion chance to 20%
+· Axiom exchange offers -4</text>
+  <text id="s1ui_difficulty_neg1_effect">· Starting Agent count +2
+· Staff take -20% damage
+· Abnormality, Ordeal and Minister HP and max HP -20%
+· Abnormality, Ordeal and Minister movement speed -20%
+· In the shop, grade-1 meme chance -10%, grade-2 +10%
+· Independent PEBOX required for equipment extraction -40%
+· Shop item prices -10%
+· Axiom exchange offers +1</text>
+  <text id="s1ui_difficulty_neg2_effect">· Starting Agent count +4
+· Staff take -30% damage
+· Abnormality, Ordeal and Minister HP and max HP -30%
+· Abnormality, Ordeal and Minister movement speed -30%
+· In the shop, grade-1 meme chance -20%, grade-2 +20%
+· Independent PEBOX required for equipment extraction -50%
+· Shop item prices -20%
+· Axiom exchange offers +2</text>
+  <text id="s1ui_difficulty_neg3_effect">· Starting Agent count +6
+· Staff take -40% damage
+· Abnormality, Ordeal and Minister HP and max HP -40%
+· Abnormality, Ordeal and Minister movement speed -40%
+· In the shop, grade-1 meme chance -20%, grade-2 +20%
+· Independent PEBOX required for equipment extraction -60%
+· Shop item prices -30%
+· Axiom exchange offers +3</text>
+  <text id="s1ui_difficulty_neg4_effect">· Starting Agent count +8
+· Staff take -50% damage
+· Abnormality, Ordeal and Minister HP and max HP -50%
+· Abnormality, Ordeal and Minister movement speed -50%
+· In the shop, grade-1 meme chance -20%, grade-2 +20%
+· Independent PEBOX required for equipment extraction -70%
+· Shop item prices -40%
+· Axiom exchange offers +4</text>
+  <text id="s1ui_difficulty_neg5_effect">· Starting Agent count +10
+· Staff take -60% damage
+· Abnormality, Ordeal and Minister HP and max HP -60%
+· Abnormality, Ordeal and Minister movement speed -60%
+· In the shop, grade-1 meme chance -20%, grade-2 +20%
+· Independent PEBOX required for equipment extraction -70%
+· Shop item prices -50%
+· Axiom exchange offers +6</text>
   <text id="s1ui_start">Depart</text>
   <text id="s1ui_start_replace">Confirm Replace</text>
   <text id="s1ui_start_unavailable">Not Available</text>

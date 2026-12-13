@@ -16,6 +16,7 @@ namespace NewGameMode
         static readonly List<AgentModel> pendingAgents = new List<AgentModel>();
         static readonly HashSet<long> counterGuardsUsed = new HashSet<long>();
         static readonly HashSet<long> observationRewards = new HashSet<long>();
+        static readonly HashSet<long> enemySpeedScaled = new HashSet<long>();
         static readonly Dictionary<CreatureModel, Color> counterGuardColors = new Dictionary<CreatureModel, Color>();
         static bool difficultyDamageLogged;
         static readonly System.Reflection.MethodInfo damageClone = typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
@@ -25,7 +26,7 @@ namespace NewGameMode
         static bool Collect { get { return Active && (Run.attemptInProgress || Run.phase == "DayResult" || Run.phase == "RunResult"); } }
         static void Guard(Action action) { try { action(); } catch (Exception ex) { S1Flow.Fail(ex); } }
         public static void ClearRuntime()
-        { foreach (var pair in counterGuardColors) if (pair.Key != null && pair.Key.Unit != null && pair.Key.Unit.room != null) pair.Key.Unit.room.RoomColor = pair.Value; counterGuardColors.Clear(); counterGuardsUsed.Clear(); observationRewards.Clear(); pendingAgents.Clear(); EnergyAndOverload_Patch.panicAgentList.Clear(); DayLoop.ClearViews(); ShopManager.ClearRuntime(); SpecialRoute.ClearView(); }
+        { foreach (var pair in counterGuardColors) if (pair.Key != null && pair.Key.Unit != null && pair.Key.Unit.room != null) pair.Key.Unit.room.RoomColor = pair.Value; counterGuardColors.Clear(); counterGuardsUsed.Clear(); observationRewards.Clear(); enemySpeedScaled.Clear(); pendingAgents.Clear(); EnergyAndOverload_Patch.panicAgentList.Clear(); DayLoop.ClearViews(); ShopManager.ClearRuntime(); SpecialRoute.ClearView(); }
         public static void ResetDay()
         { ClearRuntime(); AuxiliaryEntryRuntime.ResetForDay(); difficultyDamageLogged = false; Run.dayLobEarned = Run.dayWonderEarned = 0; Run.dayRewardPaid = false; Run.dayAgentGrades.Clear(); Run.dayMemeIds.Clear(); }
         public static void FlushAgents()
@@ -112,6 +113,72 @@ namespace NewGameMode
         [HPHelper(typeof(UseSkill), "InitUseSkillAction", typeof(SkillTypeInfo), typeof(AgentModel), typeof(CreatureModel)), HPPostfix]
         public static void WorkSpeed(ref UseSkill __result)
         { if (DailyActive && __result != null && __result.skillTypeInfo != null && __result.skillTypeInfo.id != 5L) __result.workSpeed *= 3f; }
+        [HPHelper(typeof(AgentManager), "OnStageStart"), HPPrefix]
+        public static bool SafeAgentManagerStageStart(AgentManager __instance)
+        {
+            if (!ModeSafety.IsRogue || !S1Flow.SessionActive || __instance == null) return true;
+            int failed = 0;
+            foreach (var agent in new List<AgentModel>(__instance.GetAgentList()))
+            {
+                try { if (agent != null) agent.OnStageStart(); }
+                catch (Exception ex)
+                {
+                    failed++;
+                    Harmony_Patch.LogWarning("[LobotomyRougeLike] agent.stage_start.continued id=" + (agent == null ? -1 : agent.instanceId) + " " + ex.GetType().Name + " " + (ex.Message ?? "").Replace(' ', '_'));
+                }
+            }
+            foreach (var agent in __instance.GetAgentSpareList()) if (agent != null) agent.lastServiceSefira = "0";
+            if (failed > 0) S1Flow.Trigger("compat.agent_stage_start.continued", "failed=" + failed);
+            return false;
+        }
+        [HPHelper(typeof(AgentManager), "OnStageRelease"), HPPrefix]
+        public static bool SafeAgentManagerRelease(AgentManager __instance)
+        {
+            if (!ModeSafety.IsRogue || !S1Flow.SessionActive || __instance == null) return true;
+            int failed = 0, released = 0;
+            foreach (var agent in new List<AgentModel>(__instance.GetAgentList()))
+            {
+                try
+                {
+                    if (agent == null) continue;
+                    agent.OnStageRelease();
+                    released++;
+                    if (agent.IsDead())
+                    {
+                        var sefira = SefiraManager.instance == null ? null : SefiraManager.instance.GetSefira(agent.currentSefira);
+                        if (sefira != null) sefira.RemoveAgent(agent);
+                        __instance.RemoveAgent(agent.instanceId);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    Harmony_Patch.LogWarning("[LobotomyRougeLike] agent.release.continued id=" + (agent == null ? -1 : agent.instanceId) + " " + ex.GetType().Name + " " + (ex.Message ?? "").Replace(' ', '_'));
+                }
+            }
+            if (failed > 0) S1Flow.Trigger("compat.agent_release.continued", "released=" + released + " failed=" + failed);
+            return false;
+        }
+        [HPHelper(typeof(WeaponModel), "GetDummyWeapon"), HPPrefix]
+        public static bool SafeDummyWeapon(ref WeaponModel __result)
+        {
+            if (!ModeSafety.IsRogue) return true;
+            try
+            {
+                var info = EquipmentTypeInfo.GetDummyInfo();
+                var model = new WeaponModel { metaInfo = info };
+                model.script = new DummyWeapon();
+                model.script.SetModel(model);
+                __result = model;
+                S1Flow.Trigger("compat.dummy_weapon.safe", "id=" + (info == null ? -1 : info.id) + " script=" + (info == null ? "" : info.script));
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Harmony_Patch.LogWarning("[LobotomyRougeLike] dummy weapon fallback failed " + ex.GetType().Name);
+                return true;
+            }
+        }
         [HPHelper(typeof(CreatureEquipmentMakeInfo), "GetCostAfterUpgrade"), HPPostfix]
         public static void EquipmentCost(ref int __result)
         {
@@ -121,17 +188,17 @@ namespace NewGameMode
                 int original = __result;
                 __result = Math.Max(0, (int)Math.Ceiling(original * DifficultyRules.EquipmentFactor(DifficultyRules.Current)));
                 S1Flow.Trigger("equipment.cost", "base=" + original + " discounted=" + __result);
-                if (DifficultyRules.Current > 0) S1Flow.Trigger("difficulty.extract", "level=" + (DifficultyRules.Current + 1) + " base=" + original + " cost=" + __result);
+                S1Flow.Trigger("difficulty.extract", "level=" + DifficultyRules.Current + " base=" + original + " cost=" + __result);
             }
             catch (Exception ex) { S1Flow.Fail(ex); }
         }
         static void ScaleEmployeeDamage(WorkerModel worker, ref DamageInfo dmg)
         {
-            if (!Active || !(worker is AgentModel) || dmg == null) return;
+            if (!Active || worker == null || dmg == null) return;
             float factor = DifficultyRules.DamageFactor(DifficultyRules.Current);
             if (factor == 1f) return;
             dmg = (DamageInfo)damageClone.Invoke(dmg, null); dmg.min *= factor; dmg.max *= factor;
-            if (!difficultyDamageLogged) { difficultyDamageLogged = true; S1Flow.Trigger("difficulty.damage", "level=" + (DifficultyRules.Current + 1) + " factor=" + factor); }
+            if (!difficultyDamageLogged) { difficultyDamageLogged = true; S1Flow.Trigger("difficulty.damage", "level=" + DifficultyRules.Current + " factor=" + factor); }
         }
         [HPHelper(typeof(WorkerModel), "TakeDamage", typeof(UnitModel), typeof(DamageInfo)), HPPrefix]
         public static void DifficultyDamage(WorkerModel __instance, ref DamageInfo dmg)
@@ -147,7 +214,10 @@ namespace NewGameMode
             int before = creature.baseMaxHp;
             creature.baseMaxHp = (int)Math.Ceiling(before * factor);
             creature.hp *= (float)factor;
-            S1Flow.Trigger("difficulty.health", "level=" + (DifficultyRules.Current + 1) + " source=" + source + " id=" + creature.instanceId + " base=" + before + " max=" + creature.baseMaxHp);
+            float speed = DifficultyRules.EnemySpeedFactor(DifficultyRules.Current);
+            bool speedChanged = speed != 1f && enemySpeedScaled.Add(creature.instanceId);
+            if (speedChanged) creature.movementScale *= speed;
+            S1Flow.Trigger("difficulty.health", "level=" + DifficultyRules.Current + " source=" + source + " id=" + creature.instanceId + " base=" + before + " max=" + creature.baseMaxHp + " speed=" + (speedChanged ? speed.ToString() : "unchanged"));
         }
         [HPHelper(typeof(CreatureModel), "Escape"), HPPostfix]
         public static void DifficultyEscapeHealth(CreatureModel __instance)
@@ -363,6 +433,22 @@ namespace NewGameMode
             if (Collect) FlushAgents();
         }
 
+        // BUG59: filter the completed daily three-choice list, not GetAll. Patching
+        // GetAll injected a long[] postfix into a static-data call path that returns
+        // a string on this mod set; Mono aborted the process with an IEnumerable<long>
+        // assertion during GlobalGameManager.Awake. GetCreatureList is only called by
+        // the day-choice UI, after the candidate list is complete.
+        [HPHelper(typeof(CreatureSelectUI), "GetCreatureList", typeof(bool)), HPPostfix]
+        public static void FilterDailyWhiteNightChoices(CreatureSelectUI __instance)
+        {
+            if (!Active || S1Flow.Restoring || Run == null || Run.phase != "DayChoice" || Run.choiceStage != "Creature" || __instance == null) return;
+            var list = __instance.CurrentCreatures_Mod;
+            if (list == null) return;
+            int before = list.Count;
+            list.RemoveAll(id => id != null && (id.id == 100014L || id.id == 100015L));
+            if (before != list.Count)
+                S1Flow.Trigger("day.choice.white_excluded", "removed=" + (before - list.Count) + " ids=100014,100015 hokmaOnly=true source=CreatureSelectUI.GetCreatureList");
+        }
         [HPHelper(typeof(CreatureSelectUI), "CheckUIActivateCondition"), HPPostfix]
         public static void SelectionAvailable(ref bool __result) { if (Active && Run.phase == "DayChoice") __result = Run.choiceStage == "Creature"; }
         [HPHelper(typeof(CreatureSelectUI), "Init"), HPPrefix]

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <localize>
   <text id="rlui_mood_rage">盛怒</text>
   <text id="rlui_mood_anger">愤怒</text>
@@ -6,8 +6,8 @@
   <text id="rlui_mood_leisure">悠游</text>
   <text id="rlui_mood_rage_desc">融毁4生成惨白黄昏或紫色午夜；考验强化，胜利奖励300奇思，并有90%概率从3个二级模因中选2个，10%概率从2个三级模因中选1个。</text>
   <text id="rlui_mood_anger_desc">融毁4生成惨白黄昏或紫色午夜；胜利奖励200奇思，并从3个随机二级模因中选1个。</text>
-  <text id="rlui_mood_peace_desc">当天不生成考验；当天获得的独立PEbox为200%。</text>
-  <text id="rlui_mood_leisure_desc">当天不生成考验；融毁5商店开启时同时开启异想天开。</text>
+  <text id="rlui_mood_peace_desc">当天不生成考验；当天获得的独立PEbox为150%。</text>
+  <text id="rlui_mood_leisure_desc">融毁4生成惨白黄昏或紫色午夜，但其血量降低50%；融毁5商店开启时同时开启异想天开。</text>
   <text id="rlui_mood_prompt">选择当天情绪，游戏将暂停直到选择完成</text>
   <text id="rlui_setup_replace_prompt">确认替换当前探索？</text>
   <text id="rlui_setup_seed_prompt">探索支部
@@ -86,10 +86,14 @@ See the target log for details.</text>
   <text id="rlui_update_verified">校验通过，准备交给外部更新器……</text>
   <text id="rlui_update_no_updater">外部更新器不可用</text>
   <text id="rlui_update_old_unchanged">{0} 旧版本未修改。</text>
+  <text id="rlui_update_nexus_hint">如果在线更新始终失败，
+请前往Nexus或交流群150247945下载更新，但使用这种方式的话您需要完全删除旧模组。
+https://www.nexusmods.com/lobotomycorporation/mods/1565</text>
+  <text id="rlui_console_seed_copied">种子已复制到剪贴板：{0}</text>
   <text id="rlui_link">链接</text>
   <text id="rlui_update_confirm">确认更新</text>
   <text id="rlui_update_skip">跳过更新
-并复制nexus链接</text>
+并复制Nexus链接</text>
   <text id="rlui_update_later">暂不更新</text>
   <text id="rlui_update_generic">更新模组</text>
   <text id="rlui_grade_format">{0} - {1}</text>

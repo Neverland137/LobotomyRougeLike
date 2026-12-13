@@ -84,8 +84,6 @@ namespace NewGameMode
         {
             var s = Run.ministerState;
             if (s.timerDay != Run.runDay) { s.timerDay = Run.runDay; s.timers.Clear(); }
-            if (Selected("NETZACH"))
-                foreach (var a in Agents()) if (!s.timers.ContainsKey(a.instanceId)) s.timers.Add(a.instanceId, new MinisterTimer(Interval(Harmony_Patch.customRandom)));
             Run.ministerDayStart = RogueSave.Clone(s);
             Log("save.snapshot", "capturedBeforeWorld=true alarmDay=" + s.alarmDay + " observations=" + s.observedAwards.Count);
         }
@@ -147,31 +145,8 @@ namespace NewGameMode
         }
         public static void Tick()
         {
-            Guard(() => {
-                if (!Playing("NETZACH") || Time.deltaTime <= 0 || Time.timeScale <= 0 || GameManager.currentGameManager.state != GameState.PLAYING) return;
-                var agents = Agents(); var ids = new HashSet<long>(agents.Select(a => a.instanceId));
-                foreach (var pair in slows.ToArray()) if (!ids.Contains(pair.Key.instanceId)) SetSlow(pair.Key, false);
-                foreach (var id in Run.ministerState.timers.Keys.ToArray()) if (!ids.Contains(id)) Run.ministerState.timers.Remove(id);
-                foreach (var a in agents)
-                {
-                    MinisterTimer timer;
-                    if (!Run.ministerState.timers.TryGetValue(a.instanceId, out timer)) { timer = new MinisterTimer(Interval(Harmony_Patch.customRandom)); Run.ministerState.timers.Add(a.instanceId, timer); Log("netzach.timer", "newAgent=" + a.instanceId + " interval=" + timer.remaining); }
-                    if (timer.Advance(Time.deltaTime))
-                    {
-                        int roll = Harmony_Patch.customRandom.NextInt(0, 100); bool hit = AddictionRoll(roll);
-                        if (hit)
-                        {
-                            float before = EnergyModel.instance.GetEnergy(); EnergyModel.instance.SubEnergy(3); timer.slow = 10;
-                            Log("netzach.energy", "agent=" + a.instanceId + " before=" + before + " after=" + EnergyModel.instance.GetEnergy() + " insufficientStillSlow=true");
-                            Log("netzach.slow", "agent=" + a.instanceId + " seconds=10 scale=0.8");
-                        }
-                        timer.remaining = Interval(Harmony_Patch.customRandom);
-                        Log("netzach.chance", "agent=" + a.instanceId + " roll=" + roll + " hit=" + hit);
-                        Log("netzach.timer", "agent=" + a.instanceId + " next=" + timer.remaining + " independent=true");
-                    }
-                    SetSlow(a, timer.slow > 0);
-                }
-            });
+            // NETZACH's negative effect is now only the -10% wonder income multiplier
+            // in WonderModel. The old per-agent energy drain/slow is intentionally retired.
         }
         public static void AlarmNotice(params object[] args)
         {
@@ -291,19 +266,37 @@ namespace NewGameMode
                 Log("netzach.regen.gates", "sefira=" + __instance.indexString + " corridors=" + extra.Count + " coreForced=false cycleUnchanged=true");
             });
         }
-        public static float HpDivisor() { if (!Playing("NETZACH")) return 2; Log("netzach.regen.hp", "mainRatio=0.75"); return 1f / .75f; }
-        public static float SpDivisor() { if (!Playing("NETZACH")) return 2; Log("netzach.regen.sp", "mainRatio=0.75"); return 1f / .75f; }
+        public static void RecoverHp(WorkerModel worker, float amount)
+        {
+            if (worker == null) return;
+            if (!Playing("NETZACH")) { worker.RecoverHP(amount); return; }
+            float value = worker.maxHp * .08f;
+            worker.RecoverHP(value);
+            Log("netzach.regen.hp", "agent=" + worker.instanceId + " maxHp=" + worker.maxHp + " amount=" + value + " ratio=0.08 reactor=true");
+        }
+        public static void RecoverMental(WorkerModel worker, float amount)
+        {
+            if (worker == null) return;
+            if (!Playing("NETZACH")) { worker.RecoverMental(amount); return; }
+            float value = worker.maxMental * .08f;
+            worker.RecoverMental(value);
+            Log("netzach.regen.sp", "agent=" + worker.instanceId + " maxMental=" + worker.maxMental + " amount=" + value + " ratio=0.08 reactor=true");
+        }
         public static IEnumerable<CodeInstruction> RecoveryAmounts(IEnumerable<CodeInstruction> instructions)
         {
             var codes = instructions.ToList(); int changed = 0;
-            for (int i = 0; i + 2 < codes.Count; i++)
+            for (int i = 0; i < codes.Count; i++)
             {
-                var method = codes[i + 2].operand as MethodInfo;
-                if (codes[i].opcode == OpCodes.Ldc_R4 && Equals(codes[i].operand, 2f) && codes[i + 1].opcode == OpCodes.Div && method != null &&
+                var method = codes[i].operand as MethodInfo;
+                if ((codes[i].opcode == OpCodes.Call || codes[i].opcode == OpCodes.Callvirt) && method != null && method.DeclaringType == typeof(WorkerModel) &&
                     (method.Name == "RecoverHP" || method.Name == "RecoverMental"))
-                { codes[i].opcode = OpCodes.Call; codes[i].operand = typeof(MinisterEffects).GetMethod(method.Name == "RecoverHP" ? "HpDivisor" : "SpDivisor"); changed++; }
+                {
+                    codes[i].opcode = OpCodes.Call;
+                    codes[i].operand = typeof(MinisterEffects).GetMethod(method.Name == "RecoverHP" ? "RecoverHp" : "RecoverMental");
+                    changed++;
+                }
             }
-            if (changed != 2) throw new InvalidOperationException("NETZACH corridor IL mismatch: expected 2, got " + changed);
+            if (changed != 4) throw new InvalidOperationException("NETZACH reactor IL mismatch: expected 4, got " + changed);
             return codes;
         }
         public static void Cleanup()

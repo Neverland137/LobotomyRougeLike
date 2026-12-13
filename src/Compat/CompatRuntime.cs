@@ -224,6 +224,7 @@ namespace NewGameMode
                 if ((processed % 20) == 0) yield return null;
             }
             ScanCreatureGen(findings);
+            ScanEquipmentCompatibility(findings);
             watch.Stop();
             report.scanStatus = "ok";
             report.durationMs = (int)watch.ElapsedMilliseconds;
@@ -254,6 +255,7 @@ namespace NewGameMode
                 catch (Exception ex) { Harmony_Patch.LogWarning("[LobotomyRougeLike] COMPAT target failed " + TargetName(target) + " " + ex.GetType().Name); }
             }
             ScanCreatureGen(findings);
+            ScanEquipmentCompatibility(findings);
             watch.Stop();
             report.scanStatus = "ok";
             report.durationMs = (int)watch.ElapsedMilliseconds;
@@ -542,6 +544,35 @@ namespace NewGameMode
             return name + "模组";
         }
 
+        static void ScanEquipmentCompatibility(List<CompatFinding> findings)
+        {
+            try
+            {
+                var data = EquipmentTypeList.instance == null ? null : EquipmentTypeList.instance.GetAllData();
+                if (data != null)
+                {
+                    foreach (var info in data)
+                    {
+                        if (info == null || !S1Preset.IncompatibleEquipmentScripts.Contains(info.script)) continue;
+                        string folder = CompatModInventory.FolderForAssemblyName(info.modid);
+                        if (string.IsNullOrEmpty(folder)) folder = string.IsNullOrEmpty(info.modid) ? "unknown" : info.modid;
+                        AddFindingCore(findings, "equipment-script", "S1", "high", "Equipment:" + info.id,
+                            new[] { folder }, null, "known rogue-incompatible equipment script " + info.script + "; filtered from preset/rewards");
+                    }
+                }
+                var dummy = EquipmentTypeInfo.GetDummyInfo();
+                if (dummy == null)
+                    AddFindingCore(findings, "equipment-dummy", "S1", "high", "DummyWeapon",
+                        new[] { "unknown" }, null, "dummy weapon definition missing; safe fallback active");
+                else if (!S1Preset.HasUsableEquipmentScript(dummy))
+                    AddFindingCore(findings, "equipment-dummy", "S1", "high", "DummyWeapon",
+                        new[] { "unknown" }, null, "dummy weapon script unresolved: " + dummy.script + "; safe fallback active");
+            }
+            catch (Exception ex)
+            {
+                try { Harmony_Patch.LogWarning("[LobotomyRougeLike] COMPAT equipment scan failed " + ex.GetType().Name); } catch { }
+            }
+        }
         static void ScanCreatureGen(List<CompatFinding> findings)
         {
             try

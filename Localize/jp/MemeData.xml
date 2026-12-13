@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <localize>
   <text id="dummy_name">最初のミーム</text>
   <text id="dummy_desc">レベル1ミーム - 無流派</text>
@@ -35,7 +35,7 @@
   <text id="meme_10007_special_desc">エージェントが致命傷を受けた時、即座には死亡せず通常どおり行動できる。30秒以内にこの日を終了すれば生存する。</text>
   <text id="meme_10008_name">金のために死す</text>
   <text id="meme_10008_desc">レベル2ミーム - 無流派</text>
-  <text id="meme_10008_special_desc">ワンダーを50所持するごとに、エージェントが与えるダメージが2%上昇し、受けるダメージが2%減少する。</text>
+  <text id="meme_10008_special_desc">ワンダーを50所持するごとに、エージェントが与えるダメージが2%上昇し、受けるダメージが2%減少する。上限は20%。</text>
   <text id="meme_10009_name">TT2プロトコル不調</text>
   <text id="meme_10009_desc">レベル1ミーム - 無流派</text>
   <text id="meme_10009_special_desc">ゲーム速度が1倍速に固定されるが、エージェントが受けるすべてのダメージが20%減少する。</text>
@@ -49,8 +49,8 @@
   <text id="meme_10013_desc">レベル2ミーム - 無流派</text>
   <text id="meme_10013_special_desc">職員が【特殊ダメージ】を与える時、ダメージ量の10%のHPと精神値を回復する。特殊ダメージ：追加ダメージ、クリティカルダメージ、反撃ダメージ。</text>
   <text id="meme_10014_name">豈曰無衣</text>
-  <text id="meme_10014_desc">レベル3ミーム - 無流派</text>
-  <text id="meme_10014_special_desc">10秒ごとに、同じエリア内のエージェント同士でHPと精神値を均等に分け合う。</text>
+  <text id="meme_10014_desc">レベル2ミーム - 無流派</text>
+  <text id="meme_10014_special_desc">エージェントが致死ダメージまたは発狂させるダメージを受けた時、社内で最も健康なエージェントが代わりにこのダメージを引き受ける。</text>
   <text id="meme_10015_name">一致団結</text>
   <text id="meme_10015_desc">レベル2ミーム - 無流派</text>
   <text id="meme_10015_special_desc">1日の間に職員が1人も死亡しなかった場合(文官を含む)、翌日の開始時にランダムなA級装備1つかランダムなレベル2ミーム2つの中から1つを選んで獲得できる。</text>
@@ -69,7 +69,7 @@
   <text id="meme_10019_special_desc">職員が弱点耐性を突く攻撃を受けた時、移動速度が低下しなくなる。(TakeDmg内の2つのUnderAttackBuf)</text>
   <text id="meme_10020_name">コスト削減と効率化</text>
   <text id="meme_10020_desc">レベル2ミーム - 無流派</text>
-  <text id="meme_10020_special_desc">呪いミームを1つ所持するごとに、職員が受ける赤/白/黒ダメージを10%、青ダメージを15%軽減する。軽減上限は60%。</text>
+  <text id="meme_10020_special_desc">呪いミームを1つ所持するごとに、職員が受けるダメージを3%軽減する。軽減上限は30%。</text>
   <text id="meme_10021_name">フラットな管理</text>
   <text id="meme_10021_desc">テキスト未記入</text>
   <text id="meme_10021_special_desc">クリフォトレベルの上昇によって発生する融解の数-1。</text>
@@ -141,7 +141,7 @@
   <text id="meme_10038_desc">レベル1ミーム - 無流派</text>
   <text id="meme_10038_special_desc">1日を終了した時、その日のうちに一度もポーズを使用していなければワンダーを50獲得する。</text>
   <text id="meme_10039_name">リスクプレミアム</text>
-  <text id="meme_10039_desc">レベル1ミーム - 無流派</text>
+  <text id="meme_10039_desc">レベル2ミーム - 無流派</text>
   <text id="meme_10039_special_desc">1日を終了した時、ALEPH級アブノーマリティを1体収容するごとにワンダーを50獲得する。</text>
   <text id="meme_102_name">反応選択性</text>
   <text id="meme_102_desc">レベル1ミーム - 追加ダメージ流派</text>
@@ -235,7 +235,7 @@
   <text id="meme_602_special_desc">職員流派：職員が順番に4種類のダメージを与えるようになり、与えるダメージが200%に上昇する。</text>
   <text id="meme_603_name">協同治世</text>
   <text id="meme_603_desc">レベル2ミーム - 職員流派</text>
-  <text id="meme_603_special_desc">職員流派：職員のHPと精神値が60に、移動速度が10に上昇し、受けるダメージが85%軽減される。</text>
+  <text id="meme_603_special_desc">職員流派：職員のHPと精神値が80に、移動速度が10に上昇し、受けるダメージが30%軽減される。</text>
   <text id="meme_604_name">参加型統治</text>
   <text id="meme_604_desc">レベル2ミーム - 職員流派</text>
   <text id="meme_604_special_desc">職員流派：職員がダメージを与える時、30%の確率で対象に与えたダメージ種類に対応する30%の脆弱効果を付与する(5秒間)。この効果は重複するが、持続時間は重複しない。</text>
@@ -259,19 +259,19 @@
   <text id="meme_1067_special_desc">クリティカル・追加ダメージ流派連携 - 【追加ダメージ】を与える時、確率で同じ【クリティカルダメージ】を追加で与える。【追加ダメージ】の値が高いほど、【クリティカルダメージ】を与える確率が高くなる。</text>
   <text id="meme_701_name">損傷許容</text>
   <text id="meme_701_desc">レベル1ミーム - ダメージ制限流派</text>
-  <text id="meme_701_special_desc">ダメージ制限流派：職員がダメージを受ける時、このダメージが200ポイントを超えていれば100ポイントに【制限】する。【制限】：閾値を超えたダメージを固定値まで下げる効果で、耐性計算の前に発動する。複数の【制限】が同時に発動した場合、【制限】の結果が最も低いものを1つ選んで発動する。</text>
+  <text id="meme_701_special_desc">ダメージ制限流派：職員がダメージを受ける時、このダメージが100ポイントを超えていれば40ポイントに【制限】する。【制限】：閾値を超えたダメージを固定値まで下げる効果で、耐性計算の前に発動する。複数の【制限】が同時に発動した場合、【制限】の結果が最も低いものを1つ選んで発動する。</text>
   <text id="meme_702_name">亀裂停止</text>
   <text id="meme_702_desc">レベル1ミーム - ダメージ制限流派</text>
-  <text id="meme_702_special_desc">ダメージ制限流派：職員がダメージを受ける時、HPまたは精神値が20%未満で、かつこのダメージが20ポイントを超えていれば、このダメージを20ポイントに【制限】する。</text>
+  <text id="meme_702_special_desc">ダメージ制限流派：職員がダメージを受ける時、HPまたは精神値が20%未満で、かつこのダメージがHPまたは精神値の4%を超えていれば、このダメージをHPまたは精神値の4%に【制限】する。</text>
   <text id="meme_703_name">自己治癒</text>
   <text id="meme_703_desc">レベル1ミーム - ダメージ制限流派</text>
   <text id="meme_703_special_desc">ダメージ制限流派：職員が【制限】を発動した時、【制限】値と同量のHPと精神値を回復する。この効果には20秒のクールダウンがある。</text>
   <text id="meme_704_name">亀裂鈍化</text>
   <text id="meme_704_desc">レベル2ミーム - ダメージ制限流派</text>
-  <text id="meme_704_special_desc">ダメージ制限流派：職員がダメージを受ける時、このダメージが40ポイントを超えていれば、30%の確率で40ポイントに【制限】する。</text>
+  <text id="meme_704_special_desc">ダメージ制限流派：職員がダメージを受ける時、このダメージが40ポイントを超えていれば30ポイントに【制限】する。</text>
   <text id="meme_705_name">塑性エネルギー消費</text>
   <text id="meme_705_desc">レベル2ミーム - ダメージ制限流派</text>
-  <text id="meme_705_special_desc">ダメージ制限流派：職員が累計10回【制限】を発動した時、80ポイントの全属性シールドを1層獲得する。このシールドは60秒間持続する。</text>
+  <text id="meme_705_special_desc">ダメージ制限流派：職員が累計10回【制限】を発動した時、200ポイントの全属性シールドを1層獲得する。このシールドは60秒間持続する。</text>
   <text id="meme_706_name">相変態靭性</text>
   <text id="meme_706_desc">レベル3ミーム - ダメージ制限流派</text>
   <text id="meme_706_special_desc">ダメージ制限流派：職員がダメージを受ける時、このダメージ種類を確定ダメージに変え、同時に1ポイントに【制限】する。すべてのエージェントのHP上限と精神上限が15ポイントに固定され、上限が15ポイントを超えていてもHPと精神値は15ポイントを超えない。これによって失われた勇気と慎重の【永続ステータス】は1:4の比率で自律と正義のステータスに配分される。このミームを獲得した時、残りのすべてのダメージ制限流派ミームは同レベルのランダムなミームに変化する。</text>
@@ -322,7 +322,7 @@
   <text id="meme_1049_special_desc">このミームを獲得した時、すべてのミームを失い、同数・同レベルのランダムなミームを獲得する。呪いミームの数は変わらない。</text>
   <text id="meme_1050_name">雲の上の散歩</text>
   <text id="meme_1050_desc">レベル3ミーム - 無流派</text>
-  <text id="meme_1050_special_desc">獲得するワンダーが2倍になり、ミームを獲得した時に同レベルのランダムなミームを追加で1つ獲得し、ショップの更新回数が1回増える。ただし以降の毎フレーム、0.003%の確率でゲームが即座に終了し、さらに0.003%の確率でレベル0ミームを獲得する。</text>
+  <text id="meme_1050_special_desc">獲得するワンダーが2倍になり、ミームを獲得した時に同レベルのランダムなミームを追加で1つ獲得し、ショップの更新回数が1回増える。ただし以降の毎フレーム、0.001%の確率でゲームが即座に終了し、さらに0.001%の確率でレベル0ミームを獲得する。</text>
   <text id="meme_1052_name">7発目</text>
   <text id="meme_1052_desc">N/A</text>
   <text id="meme_1052_special_desc">処刑弾を魔弾に置き換える。</text>
@@ -406,19 +406,19 @@
   <text id="meme_1063_special_desc">この下手くそめ))))))エージェントが死亡すると嘲笑される</text>
   <text id="meme_1001_name">応力再配分</text>
   <text id="meme_1001_desc">レベル1ミーム - 高耐性流派</text>
-  <text id="meme_1001_special_desc">高耐性流派：防具の最も低い耐性を半減させる。最も低い耐性が複数ある場合は、青耐性&gt;黒耐性&gt;白耐性&gt;赤耐性の優先順位で半減させる。</text>
+  <text id="meme_1001_special_desc">高耐性流派：防具の最も低い耐性を-0.3する。最も低い耐性が複数ある場合は、青耐性&gt;黒耐性&gt;白耐性&gt;赤耐性の優先順位で適用する。</text>
   <text id="meme_1002_name">延性設計</text>
   <text id="meme_1002_desc">レベル1ミーム - 高耐性流派</text>
-  <text id="meme_1002_special_desc">高耐性流派：防具のすべての耐性を-0.2する(最低0)。</text>
+  <text id="meme_1002_special_desc">高耐性流派：防具のすべての耐性を-0.1する(最低0)。</text>
   <text id="meme_1003_name">剛性最適化</text>
   <text id="meme_1003_desc">レベル1ミーム - 高耐性流派</text>
-  <text id="meme_1003_special_desc">高耐性流派：防具のすべての耐性をその平均値にする。結果が小数点以下2桁になる場合は切り捨てて1桁にする。</text>
+  <text id="meme_1003_special_desc">高耐性流派：防具のすべての耐性をその平均値+0.1にする。結果が小数点以下2桁になる場合は切り捨てて1桁にする。</text>
   <text id="meme_1004_name">拘束効果</text>
   <text id="meme_1004_desc">レベル2ミーム - 高耐性流派</text>
-  <text id="meme_1004_special_desc">高耐性流派：防具のランダムな耐性を-0.8する。耐性はマイナスになることもある。</text>
+  <text id="meme_1004_special_desc">高耐性流派：防具のランダムな耐性を-0.6する。耐性はマイナスになることもある。</text>
   <text id="meme_1005_name">アーチ効果</text>
   <text id="meme_1005_desc">レベル2ミーム - 高耐性流派</text>
-  <text id="meme_1005_special_desc">高耐性流派：防具の耐性が1つ0以下になるごとに、その防具を着用しているエージェントが与えるダメージが+100%される。</text>
+  <text id="meme_1005_special_desc">高耐性流派：防具の耐性が1つ0以下になるごとに、その防具を着用しているエージェントが与えるダメージが+50%される。</text>
   <text id="meme_1006_name">多重防衛線</text>
   <text id="meme_1006_desc">レベル3ミーム - 高耐性流派</text>
   <text id="meme_1006_special_desc">高耐性流派：すべての防具のランダムな1つの耐性を、所持している防具の中で最も高い値に変える。</text>

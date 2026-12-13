@@ -12,6 +12,9 @@ namespace NewGameMode
         public MemeInfo metaInfo;
         public int instanceId;
         public MemeScriptBase script = new MemeScriptBase();
+        // Console-granted copies can be barred from the furnace without
+        // affecting a normally obtained copy of the same meme definition.
+        [System.Runtime.Serialization.OptionalField] public bool furnaceLocked;
         [NonSerialized]
         public GameObject button;
     }

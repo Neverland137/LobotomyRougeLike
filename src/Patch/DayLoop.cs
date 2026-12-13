@@ -242,10 +242,11 @@ namespace NewGameMode
             if (SpecialRoute.TryUrbanMidnight(displayed)) { Log("level.special", "kind=urban-midnight display=2 ordinaryEvent=false"); return; }
             if (displayed == 4) {
                 if (day >= 31 && day <= 34) {
-                    if (!EmotionRuntime.HasOrdeal(Run)) { Log("ordeal.emotion.none", "day=" + day + " choice=" + Run.emotionChoice + " started=false"); S1Flow.SaveDayLoopChanges(); return; }
+                    if (!EmotionRuntime.HasOrdeal(Run) && !EmotionRuntime.IsLeisure(Run)) { Log("ordeal.emotion.none", "day=" + day + " choice=" + Run.emotionChoice + " started=false"); S1Flow.SaveDayLoopChanges(); return; }
                     emotionOrdeal = PickEmotionOrdeal();
+                    if (EmotionRuntime.IsLeisure(Run)) EmotionRuntime.SetLeisureOrdeal(emotionOrdeal);
                     bool started = OrdealManager.instance.ActivateOrdeal(emotionOrdeal, true);
-                    Log("ordeal.emotion", "day=" + day + " choice=" + Run.emotionChoice + " type=" + emotionOrdeal.GetType().Name + " level=" + emotionOrdeal.level + " started=" + started + " ordinary=false");
+                    Log("ordeal.emotion", "day=" + day + " choice=" + Run.emotionChoice + " type=" + emotionOrdeal.GetType().Name + " level=" + emotionOrdeal.level + " started=" + started + " ordinary=false" + (EmotionRuntime.IsLeisure(Run) ? " leisureHalfHp=true" : ""));
                     S1Flow.SaveDayLoopChanges(); return;
                 }
                 Log("ordeal.exclusive", "day=" + day + " count=0 ordinaryEvent=false");
@@ -725,7 +726,7 @@ namespace NewGameMode
                 if (MissionUI.instance != null) MissionUI.instance.GetPrivateField<List<MissionSlot>>("missions").Remove(task.slot);
                 UnityEngine.Object.Destroy(task.slot.gameObject); task.slot = null;
             }
-            worked.Clear(); suppressed.Clear(); rewardedOrdeals.Clear(); emotionOrdeal = null;
+            worked.Clear(); suppressed.Clear(); rewardedOrdeals.Clear(); emotionOrdeal = null; EmotionRuntime.ClearLeisureOrdeal();
         }
         public static void OrdealEnded(OrdealBase ordeal, bool completed)
         {

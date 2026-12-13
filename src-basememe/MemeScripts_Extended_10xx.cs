@@ -237,7 +237,7 @@ namespace NewGameMode
         {
             var worker = actor as AgentModel; var d = MemeArmorRules.Armor(worker); if (d == null) return;
             int weak = (d.R <= 0 ? 1 : 0) + (d.W <= 0 ? 1 : 0) + (d.B <= 0 ? 1 : 0) + (d.P <= 0 ? 1 : 0);
-            if (weak > 0) { dmg.min *= 1f + weak; dmg.max *= 1f + weak; }
+            if (weak > 0) { dmg.min *= 1f + .5f * weak; dmg.max *= 1f + .5f * weak; }
         }
     }
     [Serializable] public sealed class Meme_1006 : Meme_1004 { }

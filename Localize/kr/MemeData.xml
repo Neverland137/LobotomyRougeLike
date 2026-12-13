@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <localize>
   <text id="dummy_name">첫 번째 밈</text>
   <text id="dummy_desc">1급 밈 - 계열 없음</text>
@@ -35,7 +35,7 @@
   <text id="meme_10007_special_desc">직원이 치명상을 입어도 즉시 사망하지 않고 정상적으로 행동할 수 있으며, 30초 안에 하루를 끝내면 생존합니다.</text>
   <text id="meme_10008_name">재물을 위한 죽음</text>
   <text id="meme_10008_desc">2급 밈 - 계열 없음</text>
-  <text id="meme_10008_special_desc">원더를 50 보유할 때마다 직원이 주는 피해가 2% 증가하고 받는 피해가 2% 감소합니다.</text>
+  <text id="meme_10008_special_desc">원더를 50 보유할 때마다 직원이 주는 피해가 2% 증가하고 받는 피해가 2% 감소합니다. 상한 20%.</text>
   <text id="meme_10009_name">TT2 프로토콜 이상</text>
   <text id="meme_10009_desc">1급 밈 - 계열 없음</text>
   <text id="meme_10009_special_desc">게임 속도가 1배속으로 고정되지만, 직원이 받는 모든 피해가 20% 감소합니다.</text>
@@ -49,8 +49,8 @@
   <text id="meme_10013_desc">2급 밈 - 계열 없음</text>
   <text id="meme_10013_special_desc">사무직이 【특수 피해】를 줄 때 피해량의 10%만큼 체력과 정신력을 회복합니다. 특수 피해: 추가 피해, 치명타 피해, 반격 피해.</text>
   <text id="meme_10014_name">어찌 옷이 없으랴</text>
-  <text id="meme_10014_desc">3급 밈 - 계열 없음</text>
-  <text id="meme_10014_special_desc">10초마다 같은 구역 내 직원들이 체력과 정신력을 균등하게 나눕니다.</text>
+  <text id="meme_10014_desc">2급 밈 - 계열 없음</text>
+  <text id="meme_10014_special_desc">직원이 치명적 피해 또는 정신이 붕괴될 피해를 받을 때, 회사에서 가장 건강한 직원이 대신 그 피해를 받습니다.</text>
   <text id="meme_10015_name">만인의 결의</text>
   <text id="meme_10015_desc">2급 밈 - 계열 없음</text>
   <text id="meme_10015_special_desc">하루 동안 사무직을 포함해 어떤 직원도 사망하지 않았다면, 다음 날 시작 시 무작위 A급 장비 1개와 무작위 2급 밈 2개 중 하나를 선택해 획득할 수 있습니다.</text>
@@ -69,7 +69,7 @@
   <text id="meme_10019_special_desc">사무직이 약점 저항을 노린 공격을 받아도 더 이상 감속하지 않습니다. (TakeDmg의 UnderAttackBuf 두 개)</text>
   <text id="meme_10020_name">비용 절감</text>
   <text id="meme_10020_desc">2급 밈 - 계열 없음</text>
-  <text id="meme_10020_special_desc">저주 밈을 1개 보유할 때마다 사무직이 받는 빨강/흰색/검은색 피해가 10% 감소하고 파란색 피해가 15% 감소합니다. 피해 감소 상한은 60%입니다.</text>
+  <text id="meme_10020_special_desc">저주 밈을 1개 보유할 때마다 직원이 받는 피해가 3% 감소합니다. 피해 감소 상한은 30%입니다.</text>
   <text id="meme_10021_name">평면화 관리</text>
   <text id="meme_10021_desc">텍스트 없음</text>
   <text id="meme_10021_special_desc">클리포트 등급 상승으로 발생하는 멜트다운 수가 1 감소합니다.</text>
@@ -141,7 +141,7 @@
   <text id="meme_10038_desc">1급 밈 - 계열 없음</text>
   <text id="meme_10038_special_desc">하루를 끝낼 때 그날 일시정지를 한 번도 사용하지 않았다면 원더 50을 획득합니다.</text>
   <text id="meme_10039_name">위험 프리미엄</text>
-  <text id="meme_10039_desc">1급 밈 - 계열 없음</text>
+  <text id="meme_10039_desc">2급 밈 - 계열 없음</text>
   <text id="meme_10039_special_desc">하루를 끝낼 때 ALEPH급 환상체를 1개 격리할 때마다 원더 50을 획득합니다.</text>
   <text id="meme_102_name">반응 선택성</text>
   <text id="meme_102_desc">1급 밈 - 추가 피해 계열</text>
@@ -235,7 +235,7 @@
   <text id="meme_602_special_desc">사무직 계열: 사무직이 네 가지 유형의 피해를 차례로 주며 주는 피해가 200%로 증가합니다.</text>
   <text id="meme_603_name">협력적 통치</text>
   <text id="meme_603_desc">2급 밈 - 사무직 계열</text>
-  <text id="meme_603_special_desc">사무직 계열: 사무직의 체력과 정신력이 60으로, 이동 속도가 10으로 증가하고 받는 피해가 85% 감소합니다.</text>
+  <text id="meme_603_special_desc">사무직 계열: 사무직의 체력과 정신력이 80으로, 이동 속도가 10으로 증가하고 받는 피해가 30% 감소합니다.</text>
   <text id="meme_604_name">참여형 통치</text>
   <text id="meme_604_desc">2급 밈 - 사무직 계열</text>
   <text id="meme_604_special_desc">사무직 계열: 사무직이 피해를 줄 때 30% 확률로 대상에게 준 피해 유형에 대응하는 30% 취약 효과를 5초 동안 부여합니다. 이 효과는 중첩되지만 지속 시간은 중첩되지 않습니다.</text>
@@ -259,19 +259,19 @@
   <text id="meme_1067_special_desc">치명타·추가 피해 계열 연동 - 【추가 피해】를 줄 때 확률적으로 동일한 【치명타 피해】를 한 번 더 줍니다. 【추가 피해】 수치가 높을수록 【치명타 피해】를 줄 확률이 높아집니다.</text>
   <text id="meme_701_name">손상 허용치</text>
   <text id="meme_701_desc">1급 밈 - 피해 제한 계열</text>
-  <text id="meme_701_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 이번 피해가 200을 초과하면 100으로 【제한】합니다. 【제한】: 임계값을 초과한 피해를 고정값으로 낮추며, 이 효과는 저항 계산 전에 적용됩니다. 여러 【제한】이 동시에 발동하면 【제한】 결과가 가장 낮은 것 하나만 발동합니다.</text>
+  <text id="meme_701_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 이번 피해가 100을 초과하면 40으로 【제한】합니다. 【제한】: 임계값을 초과한 피해를 고정값으로 낮추며, 이 효과는 저항 계산 전에 적용됩니다. 여러 【제한】이 동시에 발동하면 【제한】 결과가 가장 낮은 것 하나만 발동합니다.</text>
   <text id="meme_702_name">균열 정지</text>
   <text id="meme_702_desc">1급 밈 - 피해 제한 계열</text>
-  <text id="meme_702_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 체력 또는 정신력이 20% 미만이고 이번 피해가 20을 초과하면 이번 피해를 20으로 【제한】합니다.</text>
+  <text id="meme_702_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 체력 또는 정신력이 20% 미만이고 이번 피해가 체력 또는 정신력의 4%를 초과하면 이번 피해를 체력 또는 정신력의 4%로 【제한】합니다.</text>
   <text id="meme_703_name">자기 치유</text>
   <text id="meme_703_desc">1급 밈 - 피해 제한 계열</text>
   <text id="meme_703_special_desc">피해 제한 계열: 사무직이 【제한】을 발동하면 【제한】 값만큼 체력과 정신력을 회복합니다. 이 효과에는 20초 쿨다운이 있습니다.</text>
   <text id="meme_704_name">균열 둔화</text>
   <text id="meme_704_desc">2급 밈 - 피해 제한 계열</text>
-  <text id="meme_704_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 이번 피해가 40을 초과하면 30% 확률로 40으로 【제한】합니다.</text>
+  <text id="meme_704_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 이번 피해가 40을 초과하면 30으로 【제한】합니다.</text>
   <text id="meme_705_name">소성 에너지 소모</text>
   <text id="meme_705_desc">2급 밈 - 피해 제한 계열</text>
-  <text id="meme_705_special_desc">피해 제한 계열: 사무직이 【제한】을 누적 10회 발동하면 80의 전 능력치 보호막을 1중첩 얻으며 60초 동안 지속됩니다.</text>
+  <text id="meme_705_special_desc">피해 제한 계열: 사무직이 【제한】을 누적 10회 발동하면 200의 전 능력치 보호막을 1중첩 얻으며 60초 동안 지속됩니다.</text>
   <text id="meme_706_name">상변태 인성 강화</text>
   <text id="meme_706_desc">3급 밈 - 피해 제한 계열</text>
   <text id="meme_706_special_desc">피해 제한 계열: 사무직이 피해를 받을 때 이번 피해 유형을 고정 피해로 바꾸고 1로 【제한】합니다. 모든 직원의 체력 상한과 정신력 상한이 15로 고정되며, 상한이 15를 넘어도 체력과 정신력은 15를 넘지 않습니다. 이로 인해 잃은 용기와 신중 【영구 능력치】는 1:4 비율로 자제와 정의 능력치에 분배됩니다. 이 밈을 획득하면 나머지 모든 피해 제한 계열 밈이 같은 등급의 무작위 밈으로 전환됩니다.</text>
@@ -322,7 +322,7 @@
   <text id="meme_1049_special_desc">이 밈을 획득하면 즉시 모든 밈을 잃고 같은 수만큼 같은 등급의 무작위 밈을 획득하며, 저주 밈 수는 유지됩니다.</text>
   <text id="meme_1050_name">구름 위의 산책</text>
   <text id="meme_1050_desc">3급 밈 - 계열 없음</text>
-  <text id="meme_1050_special_desc">획득하는 원더 수가 두 배가 되고, 밈을 획득할 때 같은 등급의 무작위 밈 1개를 추가로 획득하며, 상점 새로고침 횟수가 1회 증가합니다. 하지만 이후 매 프레임 0.003% 확률로 게임이 즉시 종료되고, 0.003% 확률로 0급 밈 1개를 획득합니다.</text>
+  <text id="meme_1050_special_desc">획득하는 원더 수가 두 배가 되고, 밈을 획득할 때 같은 등급의 무작위 밈 1개를 추가로 획득하며, 상점 새로고침 횟수가 1회 증가합니다. 하지만 이후 매 프레임 0.001% 확률로 게임이 즉시 종료되고, 0.001% 확률로 0급 밈 1개를 획득합니다.</text>
   <text id="meme_1052_name">일곱 번째 탄환</text>
   <text id="meme_1052_desc">없음</text>
   <text id="meme_1052_special_desc">처형 탄환을 마탄으로 교체합니다.</text>
@@ -406,19 +406,19 @@
   <text id="meme_1063_special_desc">이 초보야)））））） 당신의 직원이 사망하면 조롱을 받습니다</text>
   <text id="meme_1001_name">하중 재분배</text>
   <text id="meme_1001_desc">1급 밈 - 강저항 계열</text>
-  <text id="meme_1001_special_desc">강저항 계열: 방어구에서 가장 낮은 저항 하나를 절반으로 줄입니다. 가장 낮은 저항이 여러 개라면 파란색 저항 &gt; 검은색 저항 &gt; 흰색 저항 &gt; 빨간색 저항 순으로 우선하여 절반으로 줄입니다.</text>
+  <text id="meme_1001_special_desc">강저항 계열: 방어구에서 가장 낮은 저항 하나를 -0.3합니다. 가장 낮은 저항이 여러 개라면 파란색 저항 &gt; 검은색 저항 &gt; 흰색 저항 &gt; 빨간색 저항 순으로 우선하여 적용합니다.</text>
   <text id="meme_1002_name">연성 설계</text>
   <text id="meme_1002_desc">1급 밈 - 강저항 계열</text>
-  <text id="meme_1002_special_desc">강저항 계열: 방어구의 모든 저항 -0.2, 최저 0.</text>
+  <text id="meme_1002_special_desc">강저항 계열: 방어구의 모든 저항 -0.1, 최저 0.</text>
   <text id="meme_1003_name">강성 최적화</text>
   <text id="meme_1003_desc">1급 밈 - 강저항 계열</text>
-  <text id="meme_1003_special_desc">강저항 계열: 방어구의 모든 저항을 평균값으로 바꿉니다. 결과가 소수 둘째 자리라면 내림하여 첫째 자리로 만듭니다.</text>
+  <text id="meme_1003_special_desc">강저항 계열: 방어구의 모든 저항을 평균값+0.1로 바꿉니다. 결과가 소수 둘째 자리라면 내림하여 첫째 자리로 만듭니다.</text>
   <text id="meme_1004_name">구속 효과</text>
   <text id="meme_1004_desc">2급 밈 - 강저항 계열</text>
-  <text id="meme_1004_special_desc">강저항 계열: 방어구의 무작위 저항 -0.8, 저항이 음수가 되는 것도 허용됩니다.</text>
+  <text id="meme_1004_special_desc">강저항 계열: 방어구의 무작위 저항 -0.6, 저항이 음수가 되는 것도 허용됩니다.</text>
   <text id="meme_1005_name">아치 효과</text>
   <text id="meme_1005_desc">2급 밈 - 강저항 계열</text>
-  <text id="meme_1005_special_desc">강저항 계열: 방어구의 저항 중 0 이하인 것이 하나 있을 때마다 그 방어구를 착용한 직원이 주는 피해 +100%.</text>
+  <text id="meme_1005_special_desc">강저항 계열: 방어구의 저항 중 0 이하인 것이 하나 있을 때마다 그 방어구를 착용한 직원이 주는 피해 +50%.</text>
   <text id="meme_1006_name">다중 방어선</text>
   <text id="meme_1006_desc">3급 밈 - 강저항 계열</text>
   <text id="meme_1006_special_desc">강저항 계열: 모든 방어구의 무작위 저항 하나를 보유한 방어구 중 최고값으로 바꿉니다.</text>

@@ -16,6 +16,10 @@ namespace NewGameMode
         public string runId = Guid.NewGuid().ToString("N");
         public string phase = "Deploy";
         public int runDay = 1, completedDays, retryUsed, difficulty;
+        // New runs store the visible level (-5..-1, 1..15). Old saves keep
+        // difficulty as the zero-based 0..14 value and fall back to difficulty + 1.
+        [System.Runtime.Serialization.OptionalField] public int difficultyLevel = int.MinValue;
+        public int VisibleDifficulty { get { return difficultyLevel == int.MinValue ? difficulty + 1 : difficultyLevel; } }
         public bool attemptInProgress, runSettled, success;
         public string failureReason = "";
         public uint randomState, seed;
@@ -110,9 +114,10 @@ namespace NewGameMode
             if (shop == null) throw new IOException("Missing shop state");
             shop.Validate(runDay);
             if (special == null) throw new IOException("Missing special route state");
+            special.RepairForLoad(runDay);
             special.Validate(runDay);
             axiom.Validate(runDay); furnace.Validate(); researchSupport.Validate(runDay);
-            if (specialStart != null) specialStart.Validate(runDay);
+            if (specialStart != null) { specialStart.RepairForLoad(runDay); specialStart.Validate(runDay); }
             if ((attemptInProgress || phase == "RetryRestore") && specialStart == null) throw new IOException("Missing special route day-start");
             if (shop.phase == "idle" && shop.employees.Exists(e => e.phase == "queued" && e.dueDay <= runDay)) throw new IOException("Unfinished shop arrival batch");
             if (shopStart != null) shopStart.Validate(runDay);
@@ -121,7 +126,8 @@ namespace NewGameMode
             if ((attemptInProgress || phase == "RetryRestore") && dailyStart == null) throw new IOException("Missing daily day-start");
             if (ministerDayStart != null) ministerDayStart.Validate(runDay);
             if ((attemptInProgress || phase == "RetryRestore") && (ministerDayStart == null || dayStart == null)) throw new IOException("Missing minister day-start");
-            if (schemaVersion != 2 || contractVersion != "S1-2" || generation < 0 || string.IsNullOrEmpty(runId) || runId.Length != 32 || retryUsed < 0 || retryUsed > 1 || completedDays < 0 || completedDays > 11 || difficulty < 0 || difficulty >= 15)
+            int level = VisibleDifficulty;
+            if (schemaVersion != 2 || contractVersion != "S1-2" || generation < 0 || string.IsNullOrEmpty(runId) || runId.Length != 32 || retryUsed < 0 || retryUsed > 1 || completedDays < 0 || completedDays > 11 || level < -5 || level > 15 || level == 0)
                 throw new IOException("Unsupported or invalid run");
             if (emotionUsedMask < 0 || emotionUsedMask > 15 || emotionChoice < -1 || emotionChoice > 3 || (emotionSelected && runDay <= 4 && emotionChoice < 0))
                 throw new IOException("Invalid emotion state");
@@ -168,6 +174,67 @@ namespace NewGameMode
             state.midnightDays = new List<int>(current.midnightDays);
             state.midnight2Done = current.midnight2Done; state.midnight4Done = current.midnight4Done;
             return state;
+        }
+        public void RepairForLoad(int day)
+        {
+            var fixes = new List<string>();
+            if (Array.IndexOf(new[] { "normal", "hokma", "binah" }, route) < 0) { route = "normal"; fixes.Add("route"); }
+            if (timeCount < 0) { timeCount = 0; fixes.Add("timeCount.low"); }
+            if (timeCount > 99) { timeCount = 99; fixes.Add("timeCount.high"); }
+            if (timeCount == 99 && timeState != "failed") { timeState = "failed"; fixes.Add("timeState.failed"); }
+            if (timeState == "failed" && timeCount != 99) { timeCount = 99; fixes.Add("failed.timeCount"); }
+            if (timeState == "completed" && timeCount >= 99) { timeCount = 98; fixes.Add("completed.timeCount"); }
+            if (Array.IndexOf(new[] { "active", "failed", "completed" }, timeState) < 0) { timeState = "active"; fixes.Add("timeState"); }
+            if (decisionDay < 0 || decisionDay > day || (decisionDay != 0 && decisionDay != 3 && decisionDay != 4 && decisionDay != 5 && decisionDay != 6))
+            { decisionDay = 0; fixes.Add("decisionDay"); }
+            foreach (var p in new[] { rewardPhase, whitePhase, departmentPhase, startupPhase, adventPhase })
+                if (Array.IndexOf(new[] { "new", "intent", "done", "error" }, p) < 0) fixes.Add("phase");
+            if (Array.IndexOf(new[] { "new", "intent", "done", "error" }, rewardPhase) < 0) rewardPhase = "new";
+            if (Array.IndexOf(new[] { "new", "intent", "done", "error" }, whitePhase) < 0) whitePhase = "new";
+            if (Array.IndexOf(new[] { "new", "intent", "done", "error" }, departmentPhase) < 0) departmentPhase = "new";
+            if (Array.IndexOf(new[] { "new", "intent", "done", "error" }, startupPhase) < 0) startupPhase = "new";
+            if (Array.IndexOf(new[] { "new", "intent", "done", "error" }, adventPhase) < 0) adventPhase = "new";
+            foreach (var phase in new[] { "reward", "white", "department", "startup", "advent" })
+            {
+                string value = phase == "reward" ? rewardPhase : phase == "white" ? whitePhase : phase == "department" ? departmentPhase : phase == "startup" ? startupPhase : adventPhase;
+                if (value != "intent" && value != "error") continue;
+                if (phase == "reward") rewardPhase = "new";
+                else if (phase == "white") whitePhase = "new";
+                else if (phase == "department") departmentPhase = "new";
+                else if (phase == "startup") startupPhase = "new";
+                else adventPhase = "new";
+                fixes.Add(phase + ".interrupted");
+            }
+            if (adventDay < 0) { adventDay = 0; fixes.Add("adventDay.low"); }
+            if (adventDay > day) { adventDay = day; fixes.Add("adventDay.high"); }
+            if (rewardInstance < -1) { rewardInstance = -1; fixes.Add("rewardInstance"); }
+            if (urbanRewardInstance < -1) { urbanRewardInstance = -1; fixes.Add("urbanRewardInstance"); }
+            if (whiteId < -1) { whiteId = -1; fixes.Add("whiteId"); }
+            if (whiteRoom == null) { whiteRoom = ""; fixes.Add("whiteRoom"); }
+            if (apostles == null) apostles = new List<Dictionary<string, object>>();
+            if (apostles.Count != 0 && apostles.Count != 12) { apostles.Clear(); fixes.Add("apostles"); }
+            else if (apostles.Count == 12 && apostles.Exists(a => a == null || !a.ContainsKey("isntId") || !a.ContainsKey("NameId") || !a.ContainsKey("Name") || !a.ContainsKey("HairData") || !a.ContainsKey("HairColor")))
+            { apostles.Clear(); fixes.Add("apostles.invalid"); }
+            if (adventPhase == "done" && (adventDay < 5 || apostles.Count != 12)) { adventPhase = "new"; fixes.Add("adventPhase"); }
+            if (midnightDays == null) midnightDays = new List<int>();
+            int removed = midnightDays.RemoveAll(d => d < 7 || d > 10);
+            if (removed > 0) fixes.Add("midnightDays");
+            if (rewardPhase == "done" && (day < 3 || rewardInstance < 0)) { rewardPhase = "new"; rewardInstance = -1; fixes.Add("rewardPhase.invalid"); }
+            if (rewardPhase == "done" && timeState != "completed") { timeState = "completed"; timeCount = Math.Min(timeCount, 98); fixes.Add("timeState.completed"); }
+            if (timeState == "completed" && timeCount >= 99) { timeCount = 98; fixes.Add("timeState.completed.count"); }
+            if (timeState == "completed" && rewardPhase != "done") { timeState = "active"; fixes.Add("timeState.rollback"); }
+            if (omenPhase == "done" && urbanRewardInstance < 0) { omenPhase = "new"; fixes.Add("omenPhase"); }
+            if (binahPhase == "done" && (route != "binah" || day < 5)) { binahPhase = "new"; fixes.Add("binahPhase"); }
+            if (whitePhase == "done" && (day < 4 || whiteId < 0 || string.IsNullOrEmpty(whiteRoom))) { whitePhase = "new"; whiteId = -1; whiteRoom = ""; fixes.Add("whitePhase"); }
+            if (departmentPhase == "done" && day < 4) { departmentPhase = "new"; fixes.Add("departmentPhase"); }
+            if (route == "hokma" && decisionDay < 3) { decisionDay = day >= 3 ? 3 : 0; fixes.Add("hokma.decisionDay"); }
+            if (route == "binah" && decisionDay < 4) { decisionDay = day >= 4 ? 4 : 0; fixes.Add("binah.decisionDay"); }
+            if (startupPhase == "done" && (route != "hokma" || decisionDay < 3)) { startupPhase = "new"; fixes.Add("startupPhase"); }
+            if (whiteKilled && (route != "hokma" || decisionDay < 3 || startupPhase != "done")) { whiteKilled = false; fixes.Add("whiteKilled"); }
+            if (fixes.Count > 0)
+            {
+                try { S1Flow.Trigger("special.repair", "day=" + day + " fixes=" + string.Join(",", fixes.ToArray())); } catch { }
+            }
         }
         public void Validate(int day)
         {
@@ -436,7 +503,29 @@ namespace NewGameMode
 #pragma warning restore 618
                 }
                 ReadOne<T>(temp);
-                if (File.Exists(path)) File.Replace(temp, path, path + ".previous");
+                if (File.Exists(path))
+                {
+                    string backup = path + ".previous";
+                    try
+                    {
+                        if (File.Exists(backup)) File.Delete(backup);
+                        File.Replace(temp, path, backup);
+                    }
+                    catch (IOException first)
+                    {
+                        Harmony_Patch.LogWarning("[LobotomyRougeLike] save.replace.retry " + first.GetType().Name + " win32=" + System.Runtime.InteropServices.Marshal.GetLastWin32Error() + " path=" + Path.GetFileName(path));
+                        try
+                        {
+                            if (File.Exists(backup)) File.Delete(backup);
+                            File.Replace(temp, path, backup);
+                        }
+                        catch (IOException second)
+                        {
+                            Harmony_Patch.LogWarning("[LobotomyRougeLike] save.replace.fallback copy=true " + second.GetType().Name + " win32=" + System.Runtime.InteropServices.Marshal.GetLastWin32Error() + " path=" + Path.GetFileName(path));
+                            File.Copy(temp, path, true);
+                        }
+                    }
+                }
                 else File.Move(temp, path);
             }
             finally { if (File.Exists(temp)) File.Delete(temp); }

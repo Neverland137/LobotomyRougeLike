@@ -58,27 +58,55 @@ namespace BaseMeme
     [Serializable]
     public class Meme_10014 : MemeScriptBase
     {
-        float timer = 10;
-        public override void OnFixedUpdate()
+        [ThreadStatic] static bool redirecting;
+
+        public override bool TryRedirectFatalDamage(UnitModel actor, WorkerModel victim, DamageInfo dmg)
         {
-            timer -= Time.deltaTime;
-            if (timer < 0)
+            if (redirecting || victim == null || dmg == null || !(victim is AgentModel)) return false;
+            var agent = (AgentModel)victim;
+            if (agent.IsDead() || agent.hp <= 0f) return false;
+            float incoming = IncomingDamage(agent, actor, dmg);
+            if (incoming <= 0f || !WouldEnd(agent, dmg.type, incoming)) return false;
+            var target = AgentManager.instance.GetAgentList()
+                .Concat(AgentManager.instance.GetAgentSpareList())
+                .Where(a => a != null && a != agent && !a.IsDead() && !a.IsPanic() && !a.CannotControll())
+                .GroupBy(a => a.instanceId).Select(g => g.First())
+                .OrderByDescending(a => a.hp).ThenByDescending(a => a.maxHp).ThenBy(a => a.instanceId)
+                .FirstOrDefault();
+            if (target == null) return false;
+            redirecting = true;
+            try
             {
-                timer = 10;
-                NewGameMode.Harmony_Patch.LogInfo("GestaltStart");
-                foreach (Sefira sefira in PlayerModel.instance.GetOpenedAreaList())
-                {
-                    NewGameMode.Harmony_Patch.LogInfo("Gestalt1");
-                    foreach (PassageObjectModel passage in sefira.passageList)
-                    {
-                        NewGameMode.Harmony_Patch.LogInfo("Gestalt2");
-                        List<AgentModel> agents = passage.GetEnteredTargets().Select(n => n.GetUnit()).OfType<AgentModel>().Where(a => !a.IsDead()).ToList();
-                        if (agents.Count == 0) continue;
-                        float hpAll = agents.Sum(a => a.hp), mpAll = agents.Sum(a => a.mental);
-                        foreach (AgentModel agent in agents) { agent.hp = hpAll / agents.Count; agent.mental = mpAll / agents.Count; }
-                    }
-                }
+                S1Flow.Trigger("meme.10014.redirect", "victim=" + agent.instanceId + " target=" + target.instanceId +
+                    " type=" + dmg.type + " incoming=" + incoming + " hp=" + agent.hp + " mental=" + agent.mental);
+                target.TakeDamage(actor, dmg);
             }
+            catch (Exception ex)
+            {
+                NewGameMode.Harmony_Patch.LogError("[LobotomyRougeLike] meme.10014 redirect failed " + ex);
+                return false;
+            }
+            finally { redirecting = false; }
+            return true;
+        }
+
+        static float IncomingDamage(AgentModel victim, UnitModel actor, DamageInfo dmg)
+        {
+            if (victim == null || dmg == null) return 0f;
+            float multiplier = actor == null ? 1f : UnitModel.GetDmgMultiplierByEgoLevel(actor.GetAttackLevel(), victim.GetDefenseLevel());
+            // Do not call GetBufDamageMultiplier here: UnitBuf.OnTakeDamage has side effects.
+            var special = dmg as RougeLikeDamageInfo;
+            float defense = special != null && special.realDmg ? 1f : victim.defense.GetMultiplier(dmg.type);
+            float amount = dmg.max * defense * multiplier;
+            if (dmg.type == RwbpType.P) amount = victim.maxHp * (amount / 100f);
+            return amount;
+        }
+
+        static bool WouldEnd(AgentModel victim, RwbpType type, float amount)
+        {
+            if (type == RwbpType.W) return !victim.IsPanic() && victim.mental > 0f && amount >= victim.mental;
+            if (type == RwbpType.B) return (victim.hp > 0f && amount >= victim.hp) || (!victim.IsPanic() && victim.mental > 0f && amount >= victim.mental);
+            return victim.hp > 0f && amount >= victim.hp;
         }
     }
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <localize>
   <text id="rlui_mood_rage">격노</text>
   <text id="rlui_mood_anger">분노</text>
@@ -6,8 +6,8 @@
   <text id="rlui_mood_leisure">유유자적</text>
   <text id="rlui_mood_rage_desc">멜트다운 4에서 창백한 황혼 또는 보라빛 자정을 생성합니다. 시련이 강화되며, 승리 보상은 원더 300이고 90% 확률로 2급 밈 3개 중 2개를, 10% 확률로 3급 밈 2개 중 1개를 선택합니다.</text>
   <text id="rlui_mood_anger_desc">멜트다운 4에서 창백한 황혼 또는 보라빛 자정을 생성합니다. 승리 보상은 원더 200이며 무작위 2급 밈 3개 중 1개를 선택합니다.</text>
-  <text id="rlui_mood_peace_desc">당일 시련이 생성되지 않습니다. 당일 획득하는 독립 PEbox가 200%가 됩니다.</text>
-  <text id="rlui_mood_leisure_desc">당일 시련이 생성되지 않습니다. 멜트다운 5에서 상점이 열릴 때 액시엄도 함께 열립니다.</text>
+  <text id="rlui_mood_peace_desc">당일 시련이 생성되지 않습니다. 당일 획득하는 독립 PEbox가 150%가 됩니다.</text>
+  <text id="rlui_mood_leisure_desc">멜트다운 4에서 창백한 황혼 또는 보라색 자정이 생성되지만 HP가 50% 감소합니다. 멜트다운 5에서 상점이 열릴 때 액시엄도 함께 열립니다.</text>
   <text id="rlui_mood_prompt">당일의 감정을 선택하세요. 선택이 끝날 때까지 게임이 일시정지됩니다.</text>
   <text id="rlui_setup_replace_prompt">현재 탐색을 교체하시겠습니까?</text>
   <text id="rlui_setup_seed_prompt">지부 탐색
@@ -86,10 +86,14 @@
   <text id="rlui_update_verified">검증 통과, 외부 업데이터로 넘길 준비 중……</text>
   <text id="rlui_update_no_updater">외부 업데이터를 사용할 수 없습니다</text>
   <text id="rlui_update_old_unchanged">{0} 이전 버전은 수정되지 않았습니다.</text>
+  <text id="rlui_update_nexus_hint">온라인 업데이트가 계속 실패하면,
+Nexus 또는 커뮤니티 그룹 150247945에서 업데이트를 다운로드하세요. 이 방법을 사용하려면 기존 모드를 완전히 삭제해야 합니다.
+https://www.nexusmods.com/lobotomycorporation/mods/1565</text>
+  <text id="rlui_console_seed_copied">시드를 클립보드에 복사했습니다: {0}</text>
   <text id="rlui_link">링크</text>
   <text id="rlui_update_confirm">업데이트 확인</text>
   <text id="rlui_update_skip">업데이트 건너뛰기
-및 넥서스 링크 복사</text>
+Nexus 링크 복사</text>
   <text id="rlui_update_later">나중에 업데이트</text>
   <text id="rlui_update_generic">모드 업데이트</text>
   <text id="rlui_grade_format">{0} - {1}</text>

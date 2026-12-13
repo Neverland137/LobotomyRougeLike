@@ -16,7 +16,9 @@ namespace NewGameMode
         static readonly string[] PortraitNames = { "Malkuth", "Yesod", "Hod", "Netzach" };
         static readonly string[] ColorHex = { "#22f900", "#1aa1ff", "#fff900", "#7a2ff2", "#ff0000" };
         readonly Sprite[] portraits = new Sprite[4];
-        public const int DifficultyCount = 15;
+        // Visible levels: negative difficulties then the original 1..15.
+        public static readonly int[] DifficultyLevels = { -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+        public const int DifficultyCount = 20;
         Text letter, grade, effect, ministerName, ministerEffect, startLabel, seedLabel;
         Image portrait;
         Vector2 portraitHome;
@@ -26,14 +28,15 @@ namespace NewGameMode
         Selectable[] navigation;
         Coroutine portraitTransition;
         bool bound, confirming, busy;
-        int difficulty, minister;
+        int difficulty = 5, minister;
 
         public static int Cycle(int value, int delta, int count) { return (value + delta % count + count) % count; }
         public static bool Supported(int index) { return index >= 0 && index < DifficultyCount; }
-        public static int DifficultyTier(int index) { return index / 3; }
-        public static string GradeLabel(int index) { return string.Format(Localized("rlui_grade_format"), Localized("rlui_difficulty_" + DifficultyTier(index)), index + 1); }
+        public static int DifficultyLevel(int index) { return Supported(index) ? DifficultyLevels[index] : 1; }
+        public static int DifficultyTier(int level) { return level < 1 ? 0 : Math.Min(4, (level - 1) / 3); }
+        public static string GradeLabel(int level) { return string.Format(Localized("rlui_grade_format"), Localized("rlui_difficulty_" + DifficultyTier(level)), level); }
         public static string MinisterLabel(string id) { if (string.IsNullOrEmpty(id)) return ""; string upper = id.ToUpperInvariant(); return Array.Exists(PortraitNames, n => n.ToUpperInvariant() == upper) ? Localized("rlui_minister_" + upper.ToLowerInvariant()) : id; }
-        public static string DifficultyEffectKey(int index) { return "s1ui_difficulty_" + (index + 1).ToString("00") + "_effect"; }
+        public static string DifficultyEffectKey(int level) { return level < 0 ? "s1ui_difficulty_neg" + (-level) + "_effect" : "s1ui_difficulty_" + level.ToString("00") + "_effect"; }
         public static string MinisterEffectKey(int index) { return "s1ui_minister_" + PortraitNames[index].ToLowerInvariant() + "_effect"; }
         static string Localized(string key) { return LocalizeTextDataModel.instance.GetText(key); }
         public static uint ResolveSeed(string raw, uint emptySeed)
@@ -198,20 +201,22 @@ namespace NewGameMode
         }
         void LogPresentation()
         {
-            Log("difficulty", "grade=" + (difficulty + 1) + " label=" + GradeLabel(difficulty) + " effectKey=" + DifficultyEffectKey(difficulty) + " gameplaySupported=" + Supported(difficulty));
-            S1Flow.Trigger("difficulty.text", "level=" + (difficulty + 1) + " key=" + DifficultyEffectKey(difficulty));
+            int level = DifficultyLevel(difficulty);
+            Log("difficulty", "grade=" + level + " label=" + GradeLabel(level) + " effectKey=" + DifficultyEffectKey(level) + " gameplaySupported=" + Supported(difficulty));
+            S1Flow.Trigger("difficulty.text", "level=" + level + " key=" + DifficultyEffectKey(level));
             Log("minister", "selected=" + MinisterEffects.Names[minister] + " name=" + ministerName.text + " effectKey=" + MinisterEffectKey(minister) + " worldDraws=0");
         }
         void Refresh()
         {
             if (!bound) return;
-            int tier = DifficultyTier(difficulty);
-            grade.text = GradeLabel(difficulty); letter.text = Localized("rlui_difficulty_letter_" + tier); Color color;
+            int level = DifficultyLevel(difficulty);
+            int tier = DifficultyTier(level);
+            grade.text = GradeLabel(level); letter.text = Localized("rlui_difficulty_letter_" + tier); Color color;
             if (!ColorUtility.TryParseHtmlString(ColorHex[tier], out color)) throw new IOException("Difficulty color invalid");
             letter.color = color; if (portraitTransition == null) { portrait.sprite = portraits[minister]; if (portraitHomeSet) portrait.rectTransform.anchoredPosition = portraitHome; }
             ministerName.text = MinisterLabel(PortraitNames[minister]);
             ministerEffect.text = Localized(MinisterEffectKey(minister));
-            effect.text = Localized(DifficultyEffectKey(difficulty));
+            effect.text = Localized(DifficultyEffectKey(level));
             seedLabel.text = Localized("s1ui_seed_label");
             bool ready = TitleEntry.SetupOpen && TitleEntry.Ready && !busy;
             start.interactable = ready && Supported(difficulty);
@@ -230,8 +235,9 @@ namespace NewGameMode
             {
                 uint value = ResolveSeed(seed.text, unchecked((uint)DateTime.UtcNow.Ticks));
                 Log("seed", "source=start rawEmpty=" + string.IsNullOrEmpty(seed.text) + " numericSeed=" + value + " worldDraws=0");
-                bool accepted = TitleEntry.ConfirmMinisterStart(value, confirmed, MinisterEffects.Names[minister], difficulty);
-                Log("start", "source=provided-prefab accepted=" + accepted + " difficulty=" + (difficulty + 1) + " minister=" + MinisterEffects.Names[minister]);
+                int level = DifficultyLevel(difficulty);
+                bool accepted = TitleEntry.ConfirmMinisterStart(value, confirmed, MinisterEffects.Names[minister], level);
+                Log("start", "source=provided-prefab accepted=" + accepted + " difficulty=" + level + " minister=" + MinisterEffects.Names[minister]);
                 if (accepted) Log("discard", "confirmed=" + confirmed + " source=validated-start");
             }
             finally { busy = false; confirming = false; Refresh(); }

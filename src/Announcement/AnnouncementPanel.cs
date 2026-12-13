@@ -8,6 +8,12 @@ namespace NewGameMode
 {
     public sealed class AnnouncementPanel : MonoBehaviour
     {
+        public const string NexusUrl = "https://www.nexusmods.com/lobotomycorporation/mods/1565";
+        void CopyNexusLink()
+        {
+            try { GUIUtility.systemCopyBuffer = NexusUrl; Log("update.nexus.copy url=" + NexusUrl); }
+            catch (Exception ex) { Log("update.nexus.copy_failed=" + ex.GetType().Name); }
+        }
         static AnnouncementPanel current;
         GameObject announcementRoot;
         GameObject updateRoot;
@@ -260,7 +266,7 @@ namespace NewGameMode
             if (confirm != null) { var label = confirm.GetComponentInChildren<Text>(true); if (label != null) label.text = LocalizeTextDataModel.instance.GetText("rlui_update_confirm"); }
             if (skip != null) { var label = skip.GetComponentInChildren<Text>(true); if (label != null) label.text = LocalizeTextDataModel.instance.GetText("rlui_update_skip"); }
             if (confirm != null) { confirm.onClick = new Button.ButtonClickedEvent(); confirm.onClick.AddListener(() => { if (UpdateClicked != null) UpdateClicked(); }); }
-            if (skip != null) { skip.onClick = new Button.ButtonClickedEvent(); skip.onClick.AddListener(() => { if (DeferClicked != null) DeferClicked(); }); }
+            if (skip != null) { skip.onClick = new Button.ButtonClickedEvent(); skip.onClick.AddListener(() => { CopyNexusLink(); if (DeferClicked != null) DeferClicked(); }); }
             if (updateFailure != null) updateFailure.gameObject.SetActive(false);
             if (updateProgress != null) updateProgress.gameObject.SetActive(false);
             Log("update_bind prompt=" + (updatePrompt != null) + " progress=" + (updateProgress != null) + " failure=" + (updateFailure != null) + " confirm=" + (confirm != null) + " skip=" + (skip != null));
@@ -304,8 +310,8 @@ namespace NewGameMode
             updateFailure.gameObject.SetActive(false);
             Button confirm = AddButton(updateRoot.transform, "ConfirmButton", LocalizeTextDataModel.instance.GetText("rlui_update_confirm"), new Vector2(20, -220));
             confirm.onClick.AddListener(() => { if (UpdateClicked != null) UpdateClicked(); });
-            Button skip = AddButton(updateRoot.transform, "SkipButton", LocalizeTextDataModel.instance.GetText("rlui_update_later"), new Vector2(120, -220));
-            skip.onClick.AddListener(() => { if (DeferClicked != null) DeferClicked(); });
+            Button skip = AddButton(updateRoot.transform, "SkipButton", LocalizeTextDataModel.instance.GetText("rlui_update_skip"), new Vector2(120, -220));
+            skip.onClick.AddListener(() => { CopyNexusLink(); if (DeferClicked != null) DeferClicked(); });
         }
 
         public void ShowMessage(string title, string subtitle, string body, bool canUpdate, bool canDefer, string status)
@@ -329,7 +335,8 @@ namespace NewGameMode
             if (updateRoot != null) { updateRoot.SetActive(true); var effect = updateRoot.GetComponent<PageTransition>(); if (effect != null) effect.Reopen(); }
             Canvas.ForceUpdateCanvases();
             LogPageDiagnostics("show_update", updateRoot);
-            if (updatePrompt != null) updatePrompt.text = (title ?? LocalizeTextDataModel.instance.GetText("rlui_update_generic")) + "\n" + (subtitle ?? "") + "\n" + (body ?? "");
+            string hint = LocalizeTextDataModel.instance.GetText("rlui_update_nexus_hint");
+            if (updatePrompt != null) updatePrompt.text = (title ?? LocalizeTextDataModel.instance.GetText("rlui_update_generic")) + "\n" + (subtitle ?? "") + "\n" + (body ?? "") + (string.IsNullOrEmpty(hint) ? "" : "\n\n" + hint);
             if (updateProgress != null) updateProgress.gameObject.SetActive(false);
             if (updateFailure != null) updateFailure.gameObject.SetActive(false);
             Button confirm = Find<Button>(updateRoot, "Actions/ConfirmButton");

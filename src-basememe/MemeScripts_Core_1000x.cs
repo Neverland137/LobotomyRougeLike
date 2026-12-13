@@ -290,14 +290,14 @@ namespace BaseMeme
         public override void OnGiveDamage(UnitModel actor, UnitModel target, ref DamageInfo dmg)
         {
             if (!(actor is AgentModel)) return;
-            int cnt = WonderModel.instance.money / 50;
+            int cnt = Math.Min(10, WonderModel.instance.money / 50);
             dmg.min += dmg.min * 0.02f * cnt;
             dmg.max += dmg.max * 0.02f * cnt;
         }
         public override void WorkerTakeDamage(UnitModel actor, UnitModel victim, ref DamageInfo dmg)
         {
             if (!(victim is AgentModel)) return;
-            int cnt = WonderModel.instance.money / 50;
+            int cnt = Math.Min(10, WonderModel.instance.money / 50);
             dmg.min *= Math.Max(0f, 1f - 0.02f * cnt);
             dmg.max *= Math.Max(0f, 1f - 0.02f * cnt);
         }

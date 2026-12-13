@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <localize>
   <text id="rlui_mood_rage">Rage</text>
   <text id="rlui_mood_anger">Anger</text>
@@ -6,8 +6,8 @@
   <text id="rlui_mood_leisure">Leisure</text>
   <text id="rlui_mood_rage_desc">Meltdown 4 spawns Pale Dusk or Purple Midnight; Ordeals are strengthened. Victory rewards 300 Wonder and gives a 90% chance to choose 2 of 3 Grade 2 Memes, and a 10% chance to choose 1 of 2 Grade 3 Memes.</text>
   <text id="rlui_mood_anger_desc">Meltdown 4 spawns Pale Dusk or Purple Midnight; victory rewards 200 Wonder and lets you choose 1 of 3 random Grade 2 Memes.</text>
-  <text id="rlui_mood_peace_desc">No Ordeals spawn today; Independent PE-box gained today is 200%.</text>
-  <text id="rlui_mood_leisure_desc">No Ordeals spawn today; Axiom opens together with the Meltdown 5 shop.</text>
+  <text id="rlui_mood_peace_desc">No Ordeals spawn today; Independent PE-box gained today is 150%.</text>
+  <text id="rlui_mood_leisure_desc">Meltdown 4 spawns Pale Dusk or Violet Midnight at 50% HP; when the Meltdown 5 shop opens, Axiom opens too.</text>
   <text id="rlui_mood_prompt">Choose today's mood. The game will pause until the choice is made.</text>
   <text id="rlui_setup_replace_prompt">Confirm replacing the current exploration?</text>
   <text id="rlui_setup_seed_prompt">Explore Branch
@@ -86,10 +86,14 @@ See the target log for details.</text>
   <text id="rlui_update_verified">Verification passed. Preparing to hand over to the external updater...</text>
   <text id="rlui_update_no_updater">External updater unavailable</text>
   <text id="rlui_update_old_unchanged">{0} old version left unchanged.</text>
+  <text id="rlui_update_nexus_hint">If online updates keep failing,
+please download the update from Nexus or the community group 150247945. Note that this method requires completely deleting the old mod.
+https://www.nexusmods.com/lobotomycorporation/mods/1565</text>
+  <text id="rlui_console_seed_copied">Seed copied to clipboard: {0}</text>
   <text id="rlui_link">Link</text>
   <text id="rlui_update_confirm">Confirm Update</text>
   <text id="rlui_update_skip">Skip update
-and copy nexus link</text>
+and copy Nexus link</text>
   <text id="rlui_update_later">Not Now</text>
   <text id="rlui_update_generic">Update Mod</text>
   <text id="rlui_grade_format">{0} - {1}</text>

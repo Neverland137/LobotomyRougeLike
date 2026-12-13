@@ -111,6 +111,8 @@ namespace NewGameMode
             Patch(h, typeof(Sefira), "OnAgentCannotControll", null, "GameOverPostfix");
             Patch(h, typeof(AgentModel), "OnDie", "DeathPrefix", "DeathPostfix");
             Patch(h, typeof(CreatureModel), "AddCreatureSuccessCube", "PeaceCubePrefix", "PeaceCubePostfix");
+            Patch(h, typeof(OrdealManager), "AddCreature_Mod", null, "LeisureOrdealCreaturePostfix");
+            Patch(h, typeof(OrdealManager), "ActivateOrdeal", null, "DifficultyOrdealExtra");
             Patch(h, typeof(InventoryModel), "RemoveEquipment", "DestroyPrefix");
             Patch(h, typeof(InventoryModel), "CheckEquipmentCount_Mod", "CheckEquipmentCountSafePrefix");
             Patch(h, typeof(StageTypeInfo), "GetEnergyNeed", null, "EnergyPostfix");
@@ -245,10 +247,64 @@ namespace NewGameMode
             return false;
         }
         public static void TitleReady()
-        { try { S1Panel.Ensure(); TitleEntry.Ensure(); AnnouncementEntry.Ensure(); Trigger("title.ready", "scene=" + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + " day50Required=false endingRequired=false"); } catch (Exception ex) { Fail(ex); } }
+        { try { ApplyTitleVersion(); S1Panel.Ensure(); TitleEntry.Ensure(); AnnouncementEntry.Ensure(); Trigger("title.ready", "scene=" + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + " day50Required=false endingRequired=false modVersion=" + Harmony_Patch.VERSION); } catch (Exception ex) { Fail(ex); } }
+        static readonly HashSet<int> titleVersionAdjusted = new HashSet<int>();
+        static bool titleVersionWaitLogged;
+        public static void ApplyTitleVersion()
+        {
+            string version = Harmony_Patch.VERSION;
+            if (string.IsNullOrEmpty(version)) version = "unknown";
+            string line = "RougeLike v" + version;
+            var title = NewTitleScript.instance;
+            if (title != null) AppendTitleVersion(title.GameVersionChecker, line);
+            var alter = AlterTitleController.Controller;
+            if (alter != null) AppendTitleVersion(alter.GameVersionChecker, line);
+        }
+        static bool HasTitleVersion(string text)
+        {
+            return text.Contains("RougeLike v");
+        }
+        static void AppendTitleVersion(UnityEngine.UI.Text label, string line)
+        {
+            // Start can be skipped or overwritten by another mod's title patch.
+            // S1Panel.Update calls this every frame at the title as a fallback.
+            if (label == null || string.IsNullOrEmpty(label.text) || HasTitleVersion(label.text)) return;
+            // GameVersionChecker uses Best Fit. Appending a third line without
+            // locking the current used size makes Unity shrink the whole label.
+            // Capture the size actually used for the native two-line text, then
+            // disable Best Fit so the original text keeps its size. The version
+            // line is allowed to wrap naturally.
+            if (label.resizeTextForBestFit)
+            {
+                var generator = label.cachedTextGenerator;
+                int used = generator == null ? 0 : generator.fontSizeUsedForBestFit;
+                if (used <= 0)
+                {
+                    // Wait for the native two-line text to be generated. Using
+                    // label.fontSize here is wrong: Best Fit uses resizeTextMaxSize,
+                    // so the fallback can be much smaller than the original.
+                    if (!titleVersionWaitLogged)
+                    {
+                        titleVersionWaitLogged = true;
+                        Trigger("title.version.wait", "fontSize=" + label.fontSize + " min=" + label.resizeTextMinSize + " max=" + label.resizeTextMaxSize + " used=" + used);
+                    }
+                    return;
+                }
+                label.resizeTextForBestFit = false;
+                label.fontSize = used;
+            }
+            label.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow;
+            if (titleVersionAdjusted.Add(label.GetInstanceID()))
+            {
+                label.rectTransform.sizeDelta += new Vector2(0f, 25f);
+                label.rectTransform.localPosition += new Vector3(0f, -12.5f, 0f);
+            }
+            label.text += "\n" + line;
+            Trigger("title.version", "label=" + line + " appended=true source=title-start-or-update fontSize=" + label.fontSize + " bestFit=" + label.resizeTextForBestFit);
+        }
         // 新开局前调用原版 stage 释放链（下一天 / 重开本日 / 返回标题 / 退出游戏共用 GameManager.Release）。
         // 返标题时 GameManager 可能已被销毁，此时直接对原版静态管理器调用同一批 OnStageRelease。
-        static void ReleasePreviousStage()
+        static void ReleasePreviousStage(string source = "new-run")
         {
             try
             {
@@ -257,29 +313,40 @@ namespace NewGameMode
                 var method = typeof(GameManager).GetMethod("Release", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
                 if (manager != null && method != null)
                 {
-                    method.Invoke(manager, null);
-                    Trigger("stage.release", "source=new-run method=GameManager.Release");
-                    return;
+                    try
+                    {
+                        method.Invoke(manager, null);
+                        Trigger("stage.release", "source=" + source + " method=GameManager.Release");
+                        return;
+                    }
+                    catch (TargetInvocationException ex)
+                    {
+                        var inner = ex.InnerException ?? ex;
+                        Harmony_Patch.LogWarning("[LobotomyRougeLike] stage.release.manager_failed " + inner.GetType().Name + " " + (inner.Message ?? "").Replace(' ', '_') + "; staticFallback=true source=" + source);
+                    }
                 }
-                // 管理器已随旧场景销毁：逐个调用原版静态单例的释放入口，顺序与 GameManager.Release 一致。
-                int released = 0;
-                try { if (CreatureManager.instance != null) { CreatureManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] creature release failed " + e.GetType().Name); }
-                try { if (OrdealManager.instance != null) { OrdealManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] ordeal release failed " + e.GetType().Name); }
-                try { if (SpecialEventManager.instance != null) { SpecialEventManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] event release failed " + e.GetType().Name); }
-                try { if (AgentManager.instance != null) { AgentManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] agent release failed " + e.GetType().Name); }
-                try { if (OfficerManager.instance != null) { OfficerManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] officer release failed " + e.GetType().Name); }
-                try { if (RabbitManager.instance != null) { RabbitManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] rabbit release failed " + e.GetType().Name); }
-                // 警报等级/紧急状态
-                try { if (PlayerModel.emergencyController != null) { PlayerModel.emergencyController.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] emergency release failed " + e.GetType().Name); }
-                try { if (BgmManager.instance != null) { BgmManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] bgm release failed " + e.GetType().Name); }
-                try { if (GlobalBullet.GlobalBulletManager.instance != null) { GlobalBullet.GlobalBulletManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] bullet release failed " + e.GetType().Name); }
-                // 异想体/模因叠加的全屏遮罩
-                try { if (OverlayManager.Instance != null) { OverlayManager.Instance.ClearOverlay(); OverlayManager.Instance.SaveState(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] overlay reset failed " + e.GetType().Name); }
-                try { if (CameraMover.instance != null) { CameraMover.instance.SetSettingToDefault(); } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] camera reset failed " + e.GetType().Name); }
-                try { Notice.instance.Send(NoticeName.OnReleaseGameManager, new object[0]); } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] release notice failed " + e.GetType().Name); }
-                Trigger("stage.release", "source=new-run method=static-managers released=" + released);
+                // 管理器已随旧场景销毁或外部模组在 Release 中抛错：逐个调用原版静态单例的释放入口。
+                int released = ReleaseStaticManagers();
+                Trigger("stage.release", "source=" + source + " method=static-managers released=" + released);
             }
             catch (Exception ex) { Harmony_Patch.LogWarning("[LobotomyRougeLike] stage release failed " + ex); }
+        }
+        static int ReleaseStaticManagers()
+        {
+            int released = 0;
+            try { if (CreatureManager.instance != null) { CreatureManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] creature release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (OrdealManager.instance != null) { OrdealManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] ordeal release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (SpecialEventManager.instance != null) { SpecialEventManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] event release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (AgentManager.instance != null) { AgentManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] agent release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (OfficerManager.instance != null) { OfficerManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] officer release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (RabbitManager.instance != null) { RabbitManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] rabbit release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (PlayerModel.emergencyController != null) { PlayerModel.emergencyController.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] emergency release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (BgmManager.instance != null) { BgmManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] bgm release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (GlobalBullet.GlobalBulletManager.instance != null) { GlobalBullet.GlobalBulletManager.instance.OnStageRelease(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] bullet release failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (OverlayManager.Instance != null) { OverlayManager.Instance.ClearOverlay(); OverlayManager.Instance.SaveState(); released++; } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] overlay reset failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { if (CameraMover.instance != null) { CameraMover.instance.SetSettingToDefault(); } } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] camera reset failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            try { Notice.instance.Send(NoticeName.OnReleaseGameManager, new object[0]); } catch (Exception e) { Harmony_Patch.LogWarning("[LobotomyRougeLike] release notice failed " + e.GetType().Name + " " + (e.Message ?? "").Replace(' ', '_')); }
+            return released;
         }
 
         static void EnterSession()
@@ -308,7 +375,7 @@ namespace NewGameMode
         public static bool HasRun { get { return File.Exists(RunPath) || File.Exists(RunPath + ".previous"); } }
         public static bool Begin(uint seed, bool discardConfirmed)
         { Trigger("entry.rejected", "reason=minister-selection-required draws=0"); return false; }
-        public static bool BeginWithMinister(uint seed, bool discardConfirmed, string minister, int difficulty = 0)
+        public static bool BeginWithMinister(uint seed, bool discardConfirmed, string minister, int difficulty = 1)
         {
             uint entryRandom=Harmony_Patch.customRandom.ExportState();
             bool committed=false;
@@ -316,13 +383,13 @@ namespace NewGameMode
             {
                 if (SessionActive) { Trigger("entry.rejected", "reason=active-session"); return false; }
                 if (!MinisterEffects.IsMinister(minister)) { Trigger("entry.rejected", "reason=invalid-minister draws=0"); return false; }
-                if (difficulty < 0 || difficulty >= 15) { Trigger("entry.rejected", "reason=invalid-difficulty draws=0"); return false; }
+                if (difficulty < -5 || difficulty > 15 || difficulty == 0) { Trigger("entry.rejected", "reason=invalid-difficulty draws=0"); return false; }
                 if (!CheckEntryEligibility("new")) return false;
                 if (HasRun && !discardConfirmed) { Trigger("entry.rejected", "reason=active-run-confirmation"); StartTrigger("seed.noop", "action=new-confirmation draws=0"); return false; }
                 ReleasePreviousStage();
                 EnterSession();
-                Run = new RogueRun { seed = seed, initializationRevision = RogueRun.StartupRevision, ministerId = minister, difficulty = difficulty };
-                Trigger("difficulty.selection", "level=" + (difficulty + 1) + " saved=true");
+                Run = new RogueRun { seed = seed, initializationRevision = RogueRun.StartupRevision, ministerId = minister, difficulty = Math.Max(0, Math.Min(14, difficulty - 1)), difficultyLevel = difficulty };
+                Trigger("difficulty.selection", "level=" + difficulty + " saved=true");
                 // Synchronous native notices must not save a partially generated new world.
                 restoring=true;
                 try { S1Preset.Create(seed); }
@@ -497,11 +564,89 @@ namespace NewGameMode
             {
                 if (__state < 0 || __instance == null || __instance.observeInfo == null) return;
                 int gained = Math.Max(0, __instance.observeInfo.cubeNum - __state);
-                __instance.observeInfo.cubeNum = Math.Min(999, __state + gained * 2);
-                Trigger("emotion.peace.pebox", "day=" + (Run == null ? 0 : Run.runDay) + " creature=" + __instance.instanceId + " baseDelta=" + gained + " multiplier=200%");
+                int bonus = gained <= 0 ? 0 : Math.Max(0, (int)Math.Round(gained * 1.5f, MidpointRounding.AwayFromZero));
+                __instance.observeInfo.cubeNum = Math.Min(999, __state + bonus);
+                Trigger("emotion.peace.pebox", "day=" + (Run == null ? 0 : Run.runDay) + " creature=" + __instance.instanceId + " baseDelta=" + gained + " bonusDelta=" + bonus + " multiplier=150%");
             }
             catch (Exception ex) { Harmony_Patch.LogError("[LobotomyRougeLike] emotion.peace postfix failed " + ex); }
         }
+        public static void LeisureOrdealCreaturePostfix(OrdealBase ordealBase, OrdealCreatureModel __result)
+        {
+            try
+            {
+                if (EmotionRuntime.LeisureOrdeal == null || !ReferenceEquals(EmotionRuntime.LeisureOrdeal, ordealBase) || __result == null) return;
+                int before = __result.baseMaxHp;
+                __result.baseMaxHp = Math.Max(1, before / 2);
+                __result.hp = Math.Min(__result.hp, __result.baseMaxHp);
+                Trigger("emotion.leisure.ordeal_half", "creature=" + __result.instanceId + " beforeMax=" + before + " afterMax=" + __result.baseMaxHp + " hp=" + __result.hp);
+            }
+            catch (Exception ex) { Harmony_Patch.LogWarning("[LobotomyRougeLike] leisure ordeal half-hp failed " + ex.GetType().Name); }
+        }
+
+        public static void DifficultyOrdealExtra(OrdealBase ordeal, bool __result)
+        {
+            try
+            {
+                if (!__result || !SessionActive || Run == null || ordeal == null || DifficultyRules.Current != 15) return;
+                if (ordeal is OutterGodMidnightOrdeal) AddExtraTombstone(ordeal);
+                else if (ordeal is FixerOrdeal && ordeal.level == OrdealLevel.DUSK) AddExtraFixer(ordeal);
+            }
+            catch (Exception ex) { Harmony_Patch.LogWarning("[LobotomyRougeLike] difficulty 15 extra ordeal spawn failed " + ex.GetType().Name); }
+        }
+
+        static MapNode RandomOrdealNode()
+        {
+            var nodes = new List<MapNode>();
+            foreach (var area in PlayerModel.instance.GetOpenedAreaList())
+            {
+                if (area == null || area.passageList == null) continue;
+                foreach (var passage in area.passageList)
+                {
+                    if (passage == null || !passage.isActivate || passage.GetPassageType() != PassageType.HORIZONTAL) continue;
+                    var view = SefiraMapLayer.instance.GetPassageObject(passage);
+                    if (view == null || view.type == SpaceObjectType.HUBSHORT) continue;
+                    var list = passage.GetNodeList();
+                    if (list != null) foreach (var node in list) if (node != null) nodes.Add(node);
+                }
+            }
+            return nodes.Count == 0 ? null : nodes[Harmony_Patch.customRandom.NextInt(0, nodes.Count)];
+        }
+
+        static void AddToOrdealList(OrdealBase ordeal, OrdealCreatureModel model)
+        {
+            for (var type = ordeal.GetType(); type != null; type = type.BaseType)
+            {
+                var field = type.GetField("_curOrdealCreatureList", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (field == null) continue;
+                var list = field.GetValue(ordeal) as List<OrdealCreatureModel>;
+                if (list != null) list.Add(model);
+                return;
+            }
+        }
+
+        static void AddExtraTombstone(OrdealBase ordeal)
+        {
+            var node = RandomOrdealNode(); if (node == null) return;
+            int type = Harmony_Patch.customRandom.NextInt(1, 5);
+            var model = OrdealManager.instance.AddCreature(2000120L + type, node, ordeal);
+            var script = model == null ? null : model.script as OutterGodOrdealCreature;
+            if (script != null) script.SetOrdeal((OutterGodOrdeal)ordeal, OrdealLevel.MIDNIGHT);
+            if (model != null) AddToOrdealList(ordeal, model);
+            Trigger("difficulty.15.tombstone", "type=" + type + " creature=" + (model == null ? -1 : model.instanceId) + " extra=true");
+        }
+
+        static void AddExtraFixer(OrdealBase ordeal)
+        {
+            var node = RandomOrdealNode(); if (node == null) return;
+            int type = Harmony_Patch.customRandom.NextInt(1, 5);
+            var model = OrdealManager.instance.AddCreature(200020L + type, node, ordeal);
+            var script = model == null ? null : model.script as FixerCreature;
+            string[] names = { "fixer_red", "fixer_white", "fixer_black", "fixer_pale" };
+            if (script != null) script.SetOrdeal((FixerOrdeal)ordeal, RiskLevel.WAW, names[type - 1]);
+            if (model != null) AddToOrdealList(ordeal, model);
+            Trigger("difficulty.15.fixer", "type=" + type + " creature=" + (model == null ? -1 : model.instanceId) + " extra=true");
+        }
+
         public static bool StartAttempt()
         {
             if (!SessionActive) return true;
@@ -631,7 +776,7 @@ namespace NewGameMode
                 if (CanOpenResult) { OpenRunResult(); return false; }
                 if (TechnicalError != null || Run.phase != "DayResult" || (Run.runDay >= 5 && !SpecialRoute.BinahRoute) || Run.runDay >= 6) return false;
                 MinisterEffects.Cleanup();
-                typeof(GameManager).GetMethod("Release", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(GameManager.currentGameManager, null);
+                ReleasePreviousStage("next-day");
                 Run.runDay++; Run.emotionSelected = false; Run.emotionChoice = -1; Run.phase = "DayChoice"; Run.choiceStage="Creature"; Run.dayDeathBaseline=Run.deadAgents.Count; Run.dayGearBaseline=Run.destroyedEquipment.Count; PlayerModel.instance.SetDay(RogueRun.InternalDay(Run.runDay));
                 ShopManager.DeliverEmployees();
                 Run.world = S1Preset.Capture(); Save(); boundBoss = null; boundRun = null;

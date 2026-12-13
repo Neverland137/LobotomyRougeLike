@@ -65,8 +65,24 @@ namespace NewGameMode
         {
             try
             {
-                if (__instance.state == GameState.PLAYING && Has(10050) && S1Flow.Run != null && S1Flow.Run.attemptInProgress && Harmony_Patch.customRandom.NextFloat() < .00003f)
+                if (__instance.state != GameState.PLAYING || !Has(10050) || S1Flow.Run == null || !S1Flow.Run.attemptInProgress) return;
+                if (Harmony_Patch.customRandom.NextFloat() < .00001f)
+                {
                     ForceFailure("damocles-frame");
+                    return;
+                }
+                if (Harmony_Patch.customRandom.NextFloat() < .00001f)
+                {
+                    var pool = MemeManager.instance.all_dic.Values.Where(m => m != null && m.grade == 0 && !m.story_sp && !m.boss && m.CheckRequire()).OrderBy(m => m.id).ToList();
+                    if (pool.Count == 0)
+                    {
+                        S1Flow.Trigger("meme.10050.zero", "definitions=0 skipped=true");
+                        return;
+                    }
+                    var pick = pool[Harmony_Patch.customRandom.NextInt(0, pool.Count)];
+                    if (MemeManager.instance.CreateMemeModelExact(pick.id) != null)
+                        S1Flow.Trigger("meme.10050.zero", "meme=" + pick.id + " granted=true");
+                }
             }
             catch (Exception ex) { Harmony_Patch.LogError("[LobotomyRougeLike] meme.10050 " + ex); }
         }

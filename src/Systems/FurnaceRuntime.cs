@@ -153,7 +153,7 @@ namespace NewGameMode
             if (category == "meme")
             {
                 // 结局专属模因（剧情模因）不进入熔炉列表。
-                if (MemeManager.instance != null) result.AddRange(MemeManager.instance.current_list.Where(m => m != null && m.metaInfo != null && !m.metaInfo.story_sp).Select(m => new FurnaceInput { kind = "meme", meme = m }));
+                if (MemeManager.instance != null) result.AddRange(MemeManager.instance.current_list.Where(m => m != null && m.metaInfo != null && !m.metaInfo.story_sp && !m.furnaceLocked).Select(m => new FurnaceInput { kind = "meme", meme = m }));
             }
             else if (category == "employee")
             {
@@ -499,7 +499,7 @@ namespace NewGameMode
         {
             double boom, success, great; Probabilities(wonder, operation, grade, out boom, out success, out great);
             S1Flow.Trigger("tune.furnace", "operation=" + operation + " grade=" + grade + " wonder=" + wonder + " boom=" + boom + " great=" + great);
-            if (DifficultyRules.Current > 0) S1Flow.Trigger("difficulty.furnace", "level=" + (DifficultyRules.Current + 1) + " operation=" + operation + " grade=" + grade + " wonder=" + wonder + " boom=" + boom + " success=" + success + " great=" + great);
+            S1Flow.Trigger("difficulty.furnace", "level=" + DifficultyRules.Current + " operation=" + operation + " grade=" + grade + " wonder=" + wonder + " boom=" + boom + " success=" + success + " great=" + great);
             double draw = Harmony_Patch.customRandom.NextFloat();
             lastOutcome = draw < boom ? Outcome.Boom : draw < boom + success ? Outcome.Success : Outcome.GreatSuccess;
             return lastOutcome;
@@ -651,7 +651,6 @@ namespace NewGameMode
             else if (operation == "carve") { if (grade == 1) { baseGreat = .15; baseBoom = .20; } else if (grade == 2) baseBoom = .60; }
             int difficulty = DifficultyRules.Current;
             baseBoom += DifficultyRules.FurnaceBoomBonus(difficulty);
-            if (difficulty >= 9) baseGreat = Math.Max(0, baseGreat - .05);
             int bounded = Math.Max(0, Math.Min(300, wonder));
             double minimum = DifficultyRules.FurnaceMinimum(difficulty);
             double zeroWonder = baseBoom <= minimum ? 0 : Math.Ceiling((baseBoom - minimum) / .10) * 25;

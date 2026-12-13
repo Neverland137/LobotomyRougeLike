@@ -99,8 +99,8 @@ namespace NewGameMode
 
     public sealed class MemeLimitShieldBuf : BarrierBuf
     {
-        float remaining = 80f;
-        public MemeLimitShieldBuf() : base(RwbpType.A, 80f, 60f) { duplicateType = BufDuplicateType.UNLIMIT; }
+        float remaining = 200f;
+        public MemeLimitShieldBuf() : base(RwbpType.A, 200f, 60f) { duplicateType = BufDuplicateType.UNLIMIT; }
         public float Absorb(float damage)
         {
             if (damage <= 0f || remaining <= 0f) return damage;
@@ -213,30 +213,31 @@ namespace NewGameMode
             int redistribution = held.Count(m => m.metaInfo != null && m.metaInfo.id == 1001);
             if (redistribution > 0)
             {
-                float min = Math.Max(Math.Max(d.R, d.W), Math.Max(d.B, d.P));
-                float multiplier = Math.Max(0f, 1f - .5f * redistribution);
-                if (d.P == min) d.P *= multiplier;
-                else if (d.B == min) d.B *= multiplier;
-                else if (d.W == min) d.W *= multiplier;
-                else d.R *= multiplier;
+                float min = Math.Min(Math.Min(d.R, d.W), Math.Min(d.B, d.P));
+                float amount = .3f * redistribution;
+                if (d.P == min) d.P -= amount;
+                else if (d.B == min) d.B -= amount;
+                else if (d.W == min) d.W -= amount;
+                else d.R -= amount;
             }
             int ductility = held.Count(m => m.metaInfo != null && m.metaInfo.id == 1002);
             if (ductility > 0)
             {
-                float reduction = .2f * ductility;
+                float reduction = .1f * ductility;
                 d.R = Math.Max(0f, d.R - reduction); d.W = Math.Max(0f, d.W - reduction);
                 d.B = Math.Max(0f, d.B - reduction); d.P = Math.Max(0f, d.P - reduction);
             }
             if (held.Any(m => m.metaInfo != null && m.metaInfo.id == 1003))
             {
-                float avg = (float)Math.Floor((d.R + d.W + d.B + d.P) * 2.5f) / 10f;
+                decimal sum = (decimal)d.R + (decimal)d.W + (decimal)d.B + (decimal)d.P;
+                float avg = (float)(Math.Floor(sum * 2.5m) / 10m + .1m);
                 d.R = d.W = d.B = d.P = avg;
             }
             var constraint = held.FirstOrDefault(m => m.metaInfo != null && m.metaInfo.id == 1004);
             var script = constraint == null ? null : constraint.script as Meme_1004;
             if (script != null)
             {
-                switch (script.IndexFor(armor)) { case 0: d.R -= .8f; break; case 1: d.W -= .8f; break; case 2: d.B -= .8f; break; default: d.P -= .8f; break; }
+                switch (script.IndexFor(armor)) { case 0: d.R -= .6f; break; case 1: d.W -= .6f; break; case 2: d.B -= .6f; break; default: d.P -= .6f; break; }
             }
             if (held.Any(m => m.metaInfo != null && m.metaInfo.id == 10011))
             {

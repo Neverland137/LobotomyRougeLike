@@ -555,9 +555,11 @@ namespace NewGameMode
             return CreateMemeModelInternal(id, false, false);
         }
 
-        public MemeModel CreateMemeModelForConsole(int id)
+        public MemeModel CreateMemeModelForConsole(int id, bool furnaceLocked = false)
         {
-            return CreateMemeModelInternal(id, false, true);
+            var model = CreateMemeModelInternal(id, false, true);
+            if (model != null && furnaceLocked) model.furnaceLocked = true;
+            return model;
         }
 
         MemeModel CreateMemeModelInternal(int id, bool applyDice, bool throwOnError)
@@ -1019,6 +1021,17 @@ namespace NewGameMode
         {
             if (!ModeSafety.IsRogue || agent == null) return false;
             foreach (var meme in current_list) if (meme.script.TryPreventDeath(agent)) return true;
+            return false;
+        }
+
+        public bool TryRedirectFatalDamage(UnitModel actor, WorkerModel victim, DamageInfo dmg)
+        {
+            if (!ModeSafety.IsRogue || victim == null || dmg == null) return false;
+            foreach (var meme in current_list.ToArray())
+            {
+                if (meme == null || meme.script == null) continue;
+                if (meme.script.TryRedirectFatalDamage(actor, victim, dmg)) return true;
+            }
             return false;
         }
 

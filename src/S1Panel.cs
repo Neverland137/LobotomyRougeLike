@@ -232,7 +232,7 @@ namespace NewGameMode
                 S1Flow.Pump();
                 string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
                 bool title = scene == "NewTitleScene" || scene == "AlterTitleScene";
-                if (title) { TitleEntry.Ensure(); LogoRuntime.Pump(true); } else { LogoRuntime.Pump(scene == "Intro"); }
+                if (title) { S1Flow.ApplyTitleVersion(); TitleEntry.Ensure(); LogoRuntime.Pump(true); } else { LogoRuntime.Pump(scene == "Intro"); }
                 var r = S1Flow.Run; bool active = S1Flow.SessionActive && r != null; bool ready = GlobalGameManager.instance != null && !GlobalGameManager.instance.loadingScreen.isLoading && !GlobalGameManager.instance.isLoaded;
                 if (infoRoot != null && infoRoot.activeSelf && (scene != "Main" || S1Flow.TechnicalError != null)) infoRoot.SetActive(false);
                 // Final settlement owns its own canvas. Keeping this legacy panel alive

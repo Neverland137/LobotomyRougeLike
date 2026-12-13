@@ -237,7 +237,7 @@ namespace NewGameMode
             if (continued) { SetupOpen = false; S1Panel.HideSetup(); }
             return continued;
         }
-        public static bool ConfirmMinisterStart(uint seed, bool discardConfirmed, string minister, int difficulty = 0)
+        public static bool ConfirmMinisterStart(uint seed, bool discardConfirmed, string minister, int difficulty = 1)
         {
             if (!SetupOpen || !Ready) { S1Flow.Trigger("title.setup_rejected", "reason=confirm-without-open-or-ready"); return false; }
             S1Flow.Trigger("title.setup_confirm", "source=前往支部 seed=" + seed);

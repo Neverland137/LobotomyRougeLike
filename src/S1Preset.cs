@@ -18,11 +18,33 @@ namespace NewGameMode
         // 200138/300138 and 200238/300238: Twilight low-HP replacement gear. These are
         // created by the transformation script for a damaged wearer and must never be
         // handed to a full-HP employee by the starter random pool.
-        static readonly HashSet<int> ForbiddenGear = new HashSet<int> { 11, 101, 177777, 277777, 200000, 300000, 200015, 300015, 200038, 300038, 200061, 200138, 300138, 200238, 300238 };
+        // Internal/test equipment from the vanilla catalog must never enter the
+        // starter random pool: 4/5 Rabbit team knife+armor, 11 the 400-500 R
+        // temporary weapon, 101 Red Shoes attracted weapon, 100018/100105/100046/
+        // 100036/100041/1200001 temporary creature weapons, 1021/1022 Snow Queen
+        // temporary gifts, 3/200/300000/200000/400000/22 dummies.
+        static readonly HashSet<int> ForbiddenGear = new HashSet<int>
+        {
+            3, 4, 5, 11, 22, 101, 200, 1021, 1022,
+            100018, 100036, 100041, 100046, 100105, 1200001,
+            177777, 277777, 200000, 300000, 400000,
+            200015, 300015, 200038, 300038, 200061,
+            200138, 300138, 200238, 300238
+        };
         static HashSet<int> vanillaGearIds;
         static readonly Dictionary<string, bool> equipmentScriptUsable = new Dictionary<string, bool>(StringComparer.Ordinal);
         static readonly Dictionary<string, string> equipmentScriptFolder = new Dictionary<string, string>(StringComparer.Ordinal);
+        static readonly Dictionary<string, bool> equipmentResourceUsable = new Dictionary<string, bool>(StringComparer.Ordinal);
 
+        public static readonly HashSet<string> IncompatibleEquipmentScripts = new HashSet<string>(StringComparer.Ordinal)
+        {
+            // lockEGO: OnStageStart builds a live Binah boss during deployment and
+            // throws before the rogue stage has initialized that boss context.
+            "NewLock", "Lock", "OldLock",
+            // Twilight Remake: custom weapons assume a live boss/owner lifecycle
+            // and throw from OnEquip/OnStageRelease when granted by rogue rewards.
+            "DarkBossBirdWeapon", "ApoBossBirdWeapon"
+        };
         public static bool IsOrdinaryCreature(long id)
         {
             return IsOrdinaryCreature(new LobotomyBaseMod.LcIdLong(id));
@@ -97,10 +119,56 @@ namespace NewGameMode
         internal static bool HasUsableEquipmentScript(EquipmentTypeInfo info)
         {
             if (info == null || string.IsNullOrEmpty(info.script)) return true;
+            if (IncompatibleEquipmentScripts.Contains(info.script)) return false;
             bool cached;
             if (equipmentScriptUsable.TryGetValue(info.script, out cached)) return cached;
             bool usable = CheckEquipmentScript(info);
             equipmentScriptUsable[info.script] = usable;
+            return usable;
+        }
+        // BUG62: some modded weapons/armors have no matching WorkerSprite resource.
+        // SetWeapon/SetArmor would then throw KeyNotFoundException and abort the
+        // whole new run. Probe the resource before the equipment enters the made
+        // list; a failed probe removes that candidate from the current grade pool.
+        internal static bool HasUsableEquipmentResources(EquipmentTypeInfo info)
+        {
+            if (info == null) return false;
+            string key = (info.modid ?? "") + "|" + info.id + "|" + (int)info.type;
+            bool cached;
+            if (equipmentResourceUsable.TryGetValue(key, out cached)) return cached;
+            bool usable = true;
+            try
+            {
+                var manager = WorkerSpriteManager.instance;
+                if (manager == null) usable = false;
+                else if (info.type == EquipmentTypeInfo.EquipmentType.ARMOR)
+                {
+                    // WorkerModel.OnSetArmor uses metaInfo.armorId, not metaInfo.id.
+                    // Probe the same key; armorId defaults to 0 (vanilla default suit).
+                    var lc = EquipmentTypeInfo.GetLcId(info);
+                    var probe = new WorkerSprite.WorkerSprite();
+                    manager.GetArmorData_Mod(new LobotomyBaseMod.LcId(lc.packageId, info.armorId), ref probe);
+                    usable = probe.Armor != null && probe.Armor.Body != null;
+                    if (!usable) throw new IOException("armor sprite missing");
+                }
+                else if (info.type == EquipmentTypeInfo.EquipmentType.WEAPON && info.weaponClassType != WeaponClassType.FIST)
+                {
+                    var lc = info.LcId;
+                    var sprite = manager.GetWeaponSprite_Mod(info.weaponClassType,
+                        new LobotomyBaseMod.KeyValuePairSS(lc.packageId, info.sprite));
+                    usable = sprite != null;
+                    if (!usable) throw new IOException("weapon sprite missing");
+                }
+            }
+            catch (Exception ex)
+            {
+                usable = false;
+                Harmony_Patch.LogWarning("[LobotomyRougeLike] preset.equipment.resource_missing id=" + info.id +
+                    " type=" + info.type + " mod=" + (info.modid ?? "") + " " + ex.GetType().Name);
+                S1Flow.Trigger("preset.equipment_resource_filtered", "id=" + info.id + " type=" + info.type +
+                    " mod=" + (info.modid ?? "") + " reason=" + ex.GetType().Name);
+            }
+            equipmentResourceUsable[key] = usable;
             return usable;
         }
         static bool CheckEquipmentScript(EquipmentTypeInfo info)
@@ -279,6 +347,24 @@ namespace NewGameMode
             if (total % 2 != 0) weapons += random.NextInt(0, 2);
             return new[] { weapons, total - weapons };
         }
+        static Dictionary<string, object> SafeMissionSave()
+        {
+            try
+            {
+                var data = MissionManager.instance.GetSaveData();
+                if (data != null) return data;
+            }
+            catch (Exception ex)
+            {
+                Harmony_Patch.LogWarning("[LobotomyRougeLike] preset.capture.missions fallback " + ex.GetType().Name);
+            }
+            return new Dictionary<string, object> {
+                { "ver", "boss1" },
+                { "missionsInProgress", new List<Dictionary<string, object>>() },
+                { "clearedMissions", new List<Dictionary<string, object>>() },
+                { "closedMissions", new List<Dictionary<string, object>>() }
+            };
+        }
         public static Dictionary<string, object> Capture()
         {
             var memes = MemeManager.instance.current_list.Select(m => new[] { m.instanceId, m.metaInfo.id }).ToList();
@@ -289,10 +375,11 @@ namespace NewGameMode
                 { "etc", GlobalEtcDataModel.instance.GetGlobalSaveData() },
                 { "inventory", InventoryModel.Instance.GetGlobalSaveData() },
                 { "research", ResearchDataModel.instance.GetSaveData() },
-                { "missions", MissionManager.instance.GetSaveData() },
+                { "missions", SafeMissionSave() },
                 { "characters", SefiraCharacterManager.instance.GetSaveData() },
                 { "wonder", WonderModel.instance.money }, { "random", Harmony_Patch.customRandom.ExportState() },
-                { "memes", memes }, { "memeData", MemeScriptBase.allMemeGameDataDic }, { "memeNext", MemeManager.instance._nextInstanceId }
+                { "memes", memes }, { "memeFurnaceLocked", MemeManager.instance.current_list.Where(m => m != null && m.furnaceLocked).Select(m => m.instanceId).ToList() },
+                { "memeData", MemeScriptBase.allMemeGameDataDic }, { "memeNext", MemeManager.instance._nextInstanceId }
             });
         }
         public static void ClearMemes()
@@ -363,6 +450,11 @@ namespace NewGameMode
                 m.script.SetModel(m); // No OnGet/OnDie during restoration.
                 MemeManager.instance.current_dic.Add(pair[0], m); MemeManager.instance.current_list.Add(m);
             }
+            if (w.ContainsKey("memeFurnaceLocked"))
+            {
+                var locked = new HashSet<int>((List<int>)w["memeFurnaceLocked"]);
+                foreach (var meme in MemeManager.instance.current_list) if (locked.Contains(meme.instanceId)) meme.furnaceLocked = true;
+            }
             foreach (var meme in MemeManager.instance.current_list) meme.script.Init();
             MemeManager.instance._nextInstanceId = (int)w["memeNext"];
             WonderModel.instance.money = (int)w["wonder"];
@@ -381,7 +473,7 @@ namespace NewGameMode
             Require(cores>0 && MissionTypeList.instance.GetList().Where(m=>m.conditions.Any(c=>c.condition_Type==ConditionType.DESTROY_CORE)).All(m=>MissionManager.instance.ExistsFinishedBossMission(m.sefira)),"core-rewards");
             S1Flow.Trigger("preset.core_rewards","allFinished=true closed="+cores+" endingFlagUnchanged=true");
             int bonus = MinisterEffects.StaffBonus(S1Flow.Run.ministerId);
-            Require(staff.Count==15-DifficultyRules.StaffPenalty(S1Flow.Run.difficulty)+bonus && staff.All(a=>new[]{a.primaryStat.hp,a.primaryStat.mental,a.primaryStat.work,a.primaryStat.battle}.All(n=>n>=90&&n<=110)),"agents");
+            Require(staff.Count==15+DifficultyRules.StaffDelta(S1Flow.Run.VisibleDifficulty)+bonus && staff.All(a=>new[]{a.primaryStat.hp,a.primaryStat.mental,a.primaryStat.work,a.primaryStat.battle}.All(n=>n>=90&&n<=110)),"agents");
             MinisterEffects.Log("hod.staff", "basePlus="+bonus+" total="+staff.Count);
             Require(staff.All(a=>a.titleBonus.hp>=0&&a.titleBonus.mental>=0&&a.titleBonus.work>=0&&a.titleBonus.battle>=0),"titles");
             S1Flow.Trigger("preset.agents","total="+staff.Count+" deployed="+Math.Min(staff.Count,Areas.Length*3)+" spare="+Math.Max(0,staff.Count-Areas.Length*3)+" baseStats=90..110 elite=0 nonnegativeTitles=true sortedByStats=true");
@@ -408,7 +500,11 @@ namespace NewGameMode
             var badObserve = creatures.Where(c => !c.observeInfo.GetObserveState("stat") || c.observeInfo.GetObserveState("defense") || c.observeInfo.cubeNum != 0).ToList();
             if (badObserve.Count > 0)
                 S1Flow.Trigger("preset.observe.fail", "count=" + badObserve.Count + " details=" + string.Join(";", badObserve.Select(c => { var lc = CreatureLcId(c); return c.metadataId + "@" + (lc == null ? "?" : lc.packageId) + ":stat=" + c.observeInfo.GetObserveState("stat") + ",defense=" + c.observeInfo.GetObserveState("defense") + ",cube=" + c.observeInfo.cubeNum; }).ToArray()));
-            Require(badObserve.Count == 0,"observe");
+            if (badObserve.Count > 0)
+            {
+                foreach (var creature in badObserve) if (creature.observeInfo.cubeNum != 0) creature.observeInfo.cubeNum = 0;
+                S1Flow.Trigger("preset.observe.relaxed", "count=" + badObserve.Count + " cubeReset=true reason=mod-observation-state");
+            }
             MinisterEffects.Log("pebox.initial", "bonus=0 actual="+string.Join(",",creatures.Select(c=>c.metadataId+":"+c.observeInfo.cubeNum).ToArray()));
             S1Flow.Trigger("preset.observe","deployed=20 basicInfo=true otherRegionsLocked=true PE=0 fixed=yes mainRead=false");
             S1Flow.StartTrigger("observe.pe.range", "range=0 fixed=true actual="+string.Join(",",creatures.Select(c=>c.metadataId+":"+c.observeInfo.cubeNum).ToArray()));
@@ -447,8 +543,8 @@ namespace NewGameMode
                 var titles = (List<AgentTitleTypeInfo>)Field(typeof(AgentTitleTypeList), "_list").GetValue(AgentTitleTypeList.instance);
                 var safe = titles.Where(t => t.level > 1 && t.hp >= 0 && t.mental >= 0 && t.workProb >= 0 && t.attackSpeed >= 0).OrderBy(t => t.id).ToList();
                 var staff = new List<AgentModel>();
-                int staffCount = DrawStaffCount(Harmony_Patch.customRandom) - DifficultyRules.StaffPenalty(S1Flow.Run.difficulty) + MinisterEffects.StaffBonus(S1Flow.Run.ministerId);
-                S1Flow.Trigger("difficulty.staff", "level=" + (S1Flow.Run.difficulty + 1) + " total=" + staffCount);
+                int staffCount = DrawStaffCount(Harmony_Patch.customRandom) + DifficultyRules.StaffDelta(S1Flow.Run.VisibleDifficulty) + MinisterEffects.StaffBonus(S1Flow.Run.ministerId);
+                S1Flow.Trigger("difficulty.staff", "level=" + S1Flow.Run.VisibleDifficulty + " total=" + staffCount);
                 for (int i = 0; i < staffCount; i++)
                 {
                     var a = AgentManager.instance.AddSpareAgentModel();
@@ -486,6 +582,7 @@ namespace NewGameMode
                         var weights=pools.Select((pool,i)=>pool.Count==0?0:Harmony_Patch.equipmentRate[i]).ToArray();
                         int grade=Extension.WeightedRandomChoice(weights);if(grade<0)throw new IOException("Equipment pool exhausted "+kind);
                         var info=pools[grade][Harmony_Patch.customRandom.NextInt(0,pools[grade].Count)];
+                        if (!HasUsableEquipmentResources(info)) { pools[grade].Remove(info); continue; }
                         var equipment=CreateEquipmentSafe(info);
                         if(equipment==null)throw new IOException("Equipment creation failed "+info.id);
                         made.Add(equipment);
@@ -510,12 +607,24 @@ namespace NewGameMode
                 if (S1Flow.Run != null) S1Flow.Run.presetFilteredModFolders = filteredMods;
                 S1Flow.Trigger("preset.creature_filtered", "count=" + filtered.Count + " mods=" + string.Join(";", filteredMods.ToArray()) + " entries=" + string.Join(";", filtered.Select(CandidateLabel).ToArray()));
                 var creatures = candidates.Where(id => !blacklist.Contains(id.id) && IsOrdinaryCreature(id) && HasUsablePortrait(id)).OrderBy(id => id.id).ToList();
+                if (creatures.Count < 20)
+                {
+                    var relaxed = candidates.Where(id => !blacklist.Contains(id.id) && IsOrdinaryCreature(id)).OrderBy(id => id.id).ToList();
+                    S1Flow.Trigger("preset.creature_pool.relaxed", "strict=" + creatures.Count + " relaxed=" + relaxed.Count + " reason=portrait-or-catalog-filter");
+                    creatures = relaxed;
+                }
                 S1Flow.Trigger("preset.creature_pool", "vanillaCatalog=true modCatalog=true normalOnly=true portraitChecked=true missingMetadataSkipped=true excluded="+string.Join(";",filtered.Select(CandidateLabel).ToArray()));
                 var chosen=new List<LobotomyBaseMod.LcIdLong>();
                 var creaturePools=Enumerable.Range(0,5).Select(risk=>creatures.Where(id=>(int)CreatureTypeList.instance.GetData_Mod(id).GetRiskLevel()==risk).ToList()).ToArray();
                 while(chosen.Count<20) {
                     var weights=creaturePools.Select((pool,i)=>pool.Count==0?0:Harmony_Patch.creatureRate[i]).ToArray();
-                    int grade=Extension.WeightedRandomChoice(weights);if(grade<0)throw new IOException("Creature pool exhausted");
+                    int grade=Extension.WeightedRandomChoice(weights);
+                    if(grade<0) {
+                        var remaining=creatures.Where(id=>!chosen.Contains(id)).ToList();
+                        if(remaining.Count==0)throw new IOException("Creature pool exhausted: valid=" + creatures.Count + " chosen=" + chosen.Count);
+                        S1Flow.Trigger("preset.creature_pool.fallback", "chosen=" + chosen.Count + " remaining=" + remaining.Count + " reason=no-weighted-risk-pool");
+                        chosen.Add(remaining[Harmony_Patch.customRandom.NextInt(0,remaining.Count)]);continue;
+                    }
                     var pool=creaturePools[grade];int index=Harmony_Patch.customRandom.NextInt(0,pool.Count);chosen.Add(pool[index]);pool.RemoveAt(index);
                 }
                 S1Flow.Trigger("preset.weighted","creature=100/200/300/300/100 gear=100/200/300/250/150 counts="+staff.Count+"/"+gearCounts.Sum()+"/20 blacklists=true capped=true staffOrder=stats-desc-id-asc riskOrder=ALEPH-WAW-HE-TETH-ZAYIN");

@@ -52,6 +52,7 @@ namespace NewGameMode
                 else if (id == 10043) discount *= .5f;
                 else if (id == 10046) { curses = false; discount = 0; special = 0; }
             }
+            total = Math.Max(1, total - DifficultyRules.ShopSlotPenalty(DifficultyRules.Current));
             if (basis < 11 || basis > 15 || total < special + 1 || total > 64) throw new IOException("Unsupported shop slot count");
         }
         public static bool RequirementsMet(MemeInfo info, Func<MemeRequire, bool> check)
@@ -148,7 +149,7 @@ namespace NewGameMode
             foreach (var slot in ordinarySlots)
             {
                 bool third = slot == grade3Slot;
-                slot.grade = third ? 3 : OrdinaryGrade(Draw(random, 0, DifficultyRules.Current > 0 ? 100 : 101));
+                slot.grade = third ? 3 : OrdinaryGrade(Draw(random, 0, 100));
                 var item = Pick(random, catalog.Where(m => !m.curse && m.grade == slot.grade && !Coupons.Contains(m.id)), eligible, chosen);
                 if (item == null && third) item = Pick(random, catalog.Where(m => !m.curse && m.grade == slot.grade && !Coupons.Contains(m.id)), eligible, chosen);
                 if (item == null && !third)
@@ -159,7 +160,7 @@ namespace NewGameMode
                 if (item == null) throw new IOException("No legal ordinary shop stock for grade " + slot.grade + "; no empty sale");
                 slot.memeId = item.id; slot.grade = item.grade; slot.price = MissingMemeRuntime.Has(10046) ? 0 : checked((int)(item.price * (decimal)discount * DifficultyRules.PriceFactor(DifficultyRules.Current))); chosen.Add(item.id);
             }
-            if (DifficultyRules.Current > 0) { S1Flow.Trigger("difficulty.shop.grade", "level=" + (DifficultyRules.Current + 1) + " grade1=" + DifficultyRules.GradeOnePercent(DifficultyRules.Current)); S1Flow.Trigger("difficulty.shop.price", "level=" + (DifficultyRules.Current + 1) + " factor=" + DifficultyRules.PriceFactor(DifficultyRules.Current)); }
+            S1Flow.Trigger("difficulty.shop.grade", "level=" + DifficultyRules.Current + " grade1=" + DifficultyRules.GradeOnePercent(DifficultyRules.Current)); S1Flow.Trigger("difficulty.shop.price", "level=" + DifficultyRules.Current + " factor=" + DifficultyRules.PriceFactor(DifficultyRules.Current));
             return next;
         }
         public static void BeginDay()
